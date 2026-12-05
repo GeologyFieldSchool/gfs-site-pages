@@ -1,0 +1,559 @@
+<!-- Geology Field School — Participant registration (/partinfo) · v1.5 · 2026-12-03 -->
+<!-- Page title: Participant Registration. Replaces the old form Code Block on /partinfo. Delete the heading block above it (the page title is inside this block now). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+<div id="gfs-sq-partinfo" data-gfs-pasty-version="1.5">
+<style>
+#gfs-sq-partinfo,#gfs-sq-partinfo *,#gfs-sq-partinfo *::before,#gfs-sq-partinfo *::after{box-sizing:border-box}
+#gfs-sq-partinfo{
+  --pi-red:#D00000;--pi-red-dk:#D00000;--pi-ink:#0B0B0C;--pi-grey:#6B655E;--pi-line:rgba(11,11,12,0.16);--pi-line-strong:rgba(11,11,12,0.38);
+  --pi-soft:#FFFFFF;--pi-tint:color-mix(in srgb,#D00000 2.9%,#FFFFFF);--pi-ok:#0E7A3B;
+  --pi-display:"Oswald",system-ui,sans-serif;--pi-body:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  width:100%;max-width:920px;margin:0 auto;padding:clamp(8px,2vw,24px) clamp(10px,3vw,24px) 56px;
+  font-family:var(--pi-body);font-size:16px;line-height:1.55;color:var(--pi-ink);-webkit-font-smoothing:antialiased;
+}
+#gfs-sq-partinfo .pi-sheet{background:#FFFFFF;border-top:6px solid var(--pi-red);border-radius:4px;padding:clamp(20px,4.5vw,44px) clamp(16px,4.5vw,44px) clamp(24px,4.5vw,40px)}
+#gfs-sq-partinfo h1,#gfs-sq-partinfo h2,#gfs-sq-partinfo h3{font-family:var(--pi-display);font-weight:500;letter-spacing:.01em;margin:0;color:var(--pi-ink)}
+#gfs-sq-partinfo p{margin:0}
+#gfs-sq-partinfo a{color:inherit}
+#gfs-sq-partinfo [hidden]{display:none!important}
+
+/* head */
+#gfs-sq-partinfo .pi-kicker{margin:0 0 .6rem;color:var(--pi-red);font-family:var(--pi-display);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#gfs-sq-partinfo .pi-h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.04;text-transform:uppercase;letter-spacing:.015em}
+#gfs-sq-partinfo .pi-lede{margin-top:.9rem;max-width:60ch;font-size:1.05rem;color:#2E3134}
+#gfs-sq-partinfo .pi-rail{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;gap:0;border-top:1px solid var(--pi-line);border-bottom:1px solid var(--pi-line)}
+#gfs-sq-partinfo .pi-rail li{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:.6rem;padding:.8rem .6rem .8rem 0;font-size:.86rem;font-weight:600;line-height:1.25;color:var(--pi-grey)}
+#gfs-sq-partinfo .pi-rail li+li{padding-left:.9rem;border-left:1px solid var(--pi-line)}
+#gfs-sq-partinfo .pi-rail .pi-dot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--pi-line-strong);display:inline-grid;place-items:center;font-family:var(--pi-display);font-size:.82rem;font-weight:500;color:var(--pi-grey);background:#FFFFFF}
+#gfs-sq-partinfo .pi-rail em{display:block;font-style:normal;font-weight:500;font-size:.78rem;color:var(--pi-grey)}
+#gfs-sq-partinfo .pi-rail li.is-done{color:var(--pi-ink)}
+#gfs-sq-partinfo .pi-rail li.is-done .pi-dot{background:var(--pi-ink);border-color:var(--pi-ink);color:#FFFFFF}
+#gfs-sq-partinfo .pi-rail li.is-now{color:var(--pi-ink)}
+#gfs-sq-partinfo .pi-rail li.is-now .pi-dot{background:var(--pi-red);border-color:var(--pi-red);color:#FFFFFF}
+@media (max-width:560px){
+  #gfs-sq-partinfo .pi-rail li{flex-direction:column;align-items:flex-start;gap:.35rem;font-size:.78rem}
+  #gfs-sq-partinfo .pi-rail li+li{padding-left:.7rem}
+  #gfs-sq-partinfo .pi-rail em{display:none}
+}
+
+/* cards */
+#gfs-sq-partinfo form{margin-top:1.6rem}
+#gfs-sq-partinfo .pi-card{border:1px solid var(--pi-line);border-radius:4px;padding:clamp(16px,3.4vw,28px);margin:0 0 16px;background:#FFFFFF}
+#gfs-sq-partinfo .pi-card-h{display:flex;align-items:center;gap:.8rem;font-size:1.35rem;line-height:1.15}
+#gfs-sq-partinfo .pi-n{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;background:var(--pi-red);color:#FFFFFF;font-size:.95rem;font-weight:500}
+#gfs-sq-partinfo .pi-card.is-done .pi-n{background:var(--pi-ink)}
+#gfs-sq-partinfo .pi-card.is-done .pi-n::before{content:"\2713";font-size:1rem}
+#gfs-sq-partinfo .pi-card.is-done .pi-n span{display:none}
+#gfs-sq-partinfo .pi-tag{margin-left:auto;font-family:var(--pi-body);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pi-grey);border:1px solid var(--pi-line);border-radius:999px;padding:.15rem .6rem;white-space:nowrap}
+#gfs-sq-partinfo .pi-card-sub{margin:.55rem 0 0 calc(32px + .8rem);color:var(--pi-grey);font-size:.93rem;max-width:62ch}
+#gfs-sq-partinfo .pi-body{margin-top:1.2rem}
+@media (max-width:560px){#gfs-sq-partinfo .pi-card-sub{margin-left:0}#gfs-sq-partinfo .pi-card-h{font-size:1.2rem}}
+
+/* fields */
+#gfs-sq-partinfo .pi-grid{display:grid;grid-template-columns:1fr;gap:1.1rem 1.2rem}
+@media (min-width:640px){#gfs-sq-partinfo .pi-grid.two{grid-template-columns:1fr 1fr}#gfs-sq-partinfo .pi-span{grid-column:1/-1}}
+#gfs-sq-partinfo .pi-field{min-width:0}
+#gfs-sq-partinfo .pi-field+.pi-field{margin-top:0}
+#gfs-sq-partinfo .pi-stack>*+*{margin-top:1.1rem}
+#gfs-sq-partinfo label.pi-l,#gfs-sq-partinfo .pi-l{display:block;margin:0 0 .4rem;font-size:.93rem;font-weight:600;line-height:1.35}
+#gfs-sq-partinfo .pi-req{color:var(--pi-red);font-weight:700;margin-left:.15rem}
+#gfs-sq-partinfo .pi-opt{color:var(--pi-grey);font-weight:500;font-size:.82rem;margin-left:.35rem}
+#gfs-sq-partinfo .pi-hint{margin:.4rem 0 0;font-size:.84rem;color:var(--pi-grey);line-height:1.45}
+#gfs-sq-partinfo .pi-in,#gfs-sq-partinfo .pi-ta,#gfs-sq-partinfo .pi-sel{
+  display:block;width:100%;min-height:48px;margin:0;padding:.7rem .85rem;font:inherit;font-size:16px;line-height:1.35;color:var(--pi-ink);background:#FFFFFF;
+  border:1.5px solid var(--pi-line-strong);border-radius:4px;box-shadow:none;-webkit-appearance:none;appearance:none;transition:border-color .12s,box-shadow .12s}
+#gfs-sq-partinfo .pi-ta{min-height:104px;resize:vertical}
+#gfs-sq-partinfo .pi-sel{padding-right:2.4rem;background-image:linear-gradient(45deg,transparent 50%,#0B0B0C 50%),linear-gradient(135deg,#0B0B0C 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;text-overflow:ellipsis}
+#gfs-sq-partinfo .pi-in:hover,#gfs-sq-partinfo .pi-ta:hover,#gfs-sq-partinfo .pi-sel:hover{border-color:var(--pi-ink)}
+#gfs-sq-partinfo .pi-in:focus,#gfs-sq-partinfo .pi-ta:focus,#gfs-sq-partinfo .pi-sel:focus{outline:2px solid transparent;border-color:var(--pi-red);box-shadow:0 0 0 3px rgba(208,0,0,0.2)}
+#gfs-sq-partinfo [aria-invalid="true"]{border-color:var(--pi-red);border-width:2px;background:color-mix(in srgb,#D00000 4%,#FFFFFF)}
+#gfs-sq-partinfo .pi-err{display:none;margin:.4rem 0 0;font-size:.85rem;font-weight:600;color:var(--pi-red-dk)}
+#gfs-sq-partinfo .pi-err.is-on{display:block}
+#gfs-sq-partinfo .pi-note{margin-top:.5rem;padding:.55rem .75rem;border-left:3px solid var(--pi-red);background:var(--pi-tint);font-size:.88rem}
+
+/* check + radio cards */
+#gfs-sq-partinfo .pi-check,#gfs-sq-partinfo .pi-radio{position:relative;display:flex;align-items:flex-start;gap:.8rem;padding:.9rem 1rem;border:1.5px solid var(--pi-line);border-radius:4px;background:#FFFFFF;cursor:pointer;font-size:.95rem;line-height:1.45;transition:border-color .12s,background .12s}
+#gfs-sq-partinfo .pi-check:hover,#gfs-sq-partinfo .pi-radio:hover{border-color:var(--pi-line-strong)}
+#gfs-sq-partinfo .pi-check.is-on,#gfs-sq-partinfo .pi-radio.is-on{border-color:var(--pi-red);background:var(--pi-tint)}
+#gfs-sq-partinfo .pi-check.is-bad{border-color:var(--pi-red);border-width:2px;background:color-mix(in srgb,#D00000 4%,#FFFFFF)}
+#gfs-sq-partinfo .pi-check input,#gfs-sq-partinfo .pi-radio input{position:absolute;left:1rem;top:.9rem;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+#gfs-sq-partinfo .pi-box{flex:0 0 auto;width:24px;height:24px;border:2px solid var(--pi-ink);border-radius:3px;background:#FFFFFF;position:relative;margin-top:1px}
+#gfs-sq-partinfo .pi-radio .pi-box{border-radius:50%}
+#gfs-sq-partinfo .pi-check input:checked+.pi-box{background:var(--pi-red);border-color:var(--pi-red)}
+#gfs-sq-partinfo .pi-check input:checked+.pi-box::after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid #FFFFFF;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#gfs-sq-partinfo .pi-radio input:checked+.pi-box{border-color:var(--pi-red)}
+#gfs-sq-partinfo .pi-radio input:checked+.pi-box::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--pi-red)}
+#gfs-sq-partinfo .pi-check input:focus-visible+.pi-box,#gfs-sq-partinfo .pi-radio input:focus-visible+.pi-box{outline:3px solid var(--pi-ink);outline-offset:3px}
+#gfs-sq-partinfo .pi-radios{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+#gfs-sq-partinfo .pi-clear{margin-top:.55rem;padding:0;border:0;background:none;font:inherit;font-size:.84rem;font-weight:600;color:var(--pi-grey);text-decoration:underline;cursor:pointer}
+#gfs-sq-partinfo .pi-locked{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.1rem 1rem;min-height:48px;padding:.4rem .85rem;background:var(--pi-soft);border:1.5px solid var(--pi-line-strong);border-radius:4px}
+#gfs-sq-partinfo .pi-locked-name{font-weight:600;color:var(--pi-ink);line-height:1.35;padding:.3rem 0}
+#gfs-sq-partinfo .pi-linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:.86rem;font-weight:600;color:var(--pi-grey);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#gfs-sq-partinfo .pi-linkbtn:hover{color:var(--pi-red)}
+#gfs-sq-partinfo .pi-linkbtn:focus-visible{outline:2px solid var(--pi-red);outline-offset:2px}
+#gfs-sq-partinfo .pi-clear:hover{color:var(--pi-ink)}
+
+/* buttons */
+#gfs-sq-partinfo .pi-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.8rem 1.3rem;border-radius:4px;border:1.5px solid transparent;font-family:var(--pi-display);font-weight:500;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none!important;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-appearance:none;appearance:none}
+#gfs-sq-partinfo .pi-btn:focus-visible,#gfs-sq-partinfo .pi-in:focus-visible,#gfs-sq-partinfo .pi-clear:focus-visible{outline:3px solid var(--pi-ink);outline-offset:3px}
+#gfs-sq-partinfo .pi-btn-primary{background:var(--pi-red);border-color:var(--pi-red);color:#FFFFFF!important}
+#gfs-sq-partinfo .pi-btn-primary:hover{background:var(--pi-red-dk);border-color:var(--pi-red-dk)}
+#gfs-sq-partinfo .pi-btn-primary:disabled{background:#6B655E;border-color:#6B655E;cursor:wait}
+#gfs-sq-partinfo .pi-btn-ghost{background:#FFFFFF;border-color:var(--pi-ink);color:var(--pi-ink)!important}
+#gfs-sq-partinfo .pi-btn-ghost:hover{background:var(--pi-ink);color:#FFFFFF!important}
+
+/* paperwork items */
+#gfs-sq-partinfo .pi-docs>*+*{margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid var(--pi-line)}
+#gfs-sq-partinfo .pi-doc-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.4rem 1rem;margin-bottom:.9rem}
+#gfs-sq-partinfo .pi-doc-n{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--pi-ink);display:inline-grid;place-items:center;font-family:var(--pi-display);font-size:.85rem}
+#gfs-sq-partinfo .pi-doc-t{font-family:var(--pi-display);font-weight:500;font-size:1.1rem;line-height:1.2}
+#gfs-sq-partinfo .pi-doc-d{grid-column:2;color:var(--pi-grey);font-size:.9rem;line-height:1.45;max-width:58ch}
+#gfs-sq-partinfo .pi-doc-top .pi-btn{grid-column:3;grid-row:1/span 2;align-self:center}
+@media (max-width:640px){
+  #gfs-sq-partinfo .pi-doc-top{grid-template-columns:auto 1fr}
+  #gfs-sq-partinfo .pi-doc-top .pi-btn{grid-column:1/-1;grid-row:auto;width:100%}
+  #gfs-sq-partinfo .pi-doc-d{grid-column:1/-1}
+}
+#gfs-sq-partinfo .pi-video{position:relative;aspect-ratio:16/9;background:#000000;border-radius:4px;overflow:hidden;margin-bottom:.9rem}
+#gfs-sq-partinfo .pi-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* submit */
+#gfs-sq-partinfo .pi-submit{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--pi-line)}
+#gfs-sq-partinfo .pi-count{font-size:.9rem;font-weight:600}
+#gfs-sq-partinfo .pi-bar{height:6px;margin:.55rem 0 1.1rem;background:color-mix(in srgb,#0B0B0C 10.2%,#FFFFFF);border-radius:3px;overflow:hidden}
+#gfs-sq-partinfo .pi-bar i{display:block;height:100%;width:0;background:var(--pi-red);transition:width .2s}
+#gfs-sq-partinfo .pi-msg{display:none;margin:0 0 1rem;padding:.8rem 1rem;border:1.5px solid var(--pi-red);border-radius:4px;background:color-mix(in srgb,#D00000 4%,#FFFFFF);font-size:.93rem}
+#gfs-sq-partinfo .pi-msg.is-on{display:block}
+#gfs-sq-partinfo .pi-msg strong{display:block;margin-bottom:.15rem}
+#gfs-sq-partinfo .pi-submit .pi-btn{min-width:260px}
+@media (max-width:560px){#gfs-sq-partinfo .pi-submit .pi-btn{width:100%;min-width:0}}
+#gfs-sq-partinfo .pi-fine{margin-top:.9rem;font-size:.82rem;color:var(--pi-grey)}
+
+/* confirmation */
+#gfs-sq-partinfo .pi-done{margin-top:1.6rem}
+#gfs-sq-partinfo .pi-done h2.pi-done-h{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.08;text-transform:uppercase;outline:none}
+#gfs-sq-partinfo .pi-done-lead{margin-top:.7rem;font-size:1.05rem;max-width:60ch}
+#gfs-sq-partinfo .pi-next{margin-top:1.4rem;border:1px solid var(--pi-line);border-top:4px solid var(--pi-red);border-radius:4px;padding:clamp(16px,3.4vw,26px)}
+#gfs-sq-partinfo .pi-next h3{font-size:1.3rem}
+#gfs-sq-partinfo .pi-next p{margin-top:.6rem;max-width:60ch}
+#gfs-sq-partinfo .pi-next .pi-btn{margin-top:1rem}
+#gfs-sq-partinfo .pi-pw{font-size:.93rem;color:#2E3134}
+#gfs-sq-partinfo .pi-done-links{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;font-size:.93rem}
+
+/* document viewer */
+#gfs-sq-partinfo .pi-modal{display:none;position:fixed;inset:0;z-index:99999;background:#0B0B0C;flex-direction:column}
+#gfs-sq-partinfo .pi-modal.is-open{display:flex}
+#gfs-sq-partinfo .pi-modal-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#000000;color:#FFFFFF}
+#gfs-sq-partinfo .pi-modal-t{font-family:var(--pi-display);font-size:1rem;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gfs-sq-partinfo .pi-modal-a{display:flex;align-items:center;gap:8px}
+#gfs-sq-partinfo .pi-modal-a a,#gfs-sq-partinfo .pi-modal-a button{color:#FFFFFF;background:#2E3134;border:0;border-radius:4px;padding:9px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+#gfs-sq-partinfo .pi-modal-a button{background:var(--pi-red)}
+#gfs-sq-partinfo .pi-modal-a a:focus-visible,#gfs-sq-partinfo .pi-modal-a button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+#gfs-sq-partinfo .pi-modal iframe{flex:1 1 auto;width:100%;border:0;background:#FFFFFF}
+body.gfs-pi-lock{overflow:hidden}
+
+@media (forced-colors:active){#gfs-sq-partinfo .pi-box{forced-color-adjust:none;border-color:ButtonText}#gfs-sq-partinfo .pi-check input:checked+.pi-box{background:Highlight}}
+@media (prefers-reduced-motion:reduce){#gfs-sq-partinfo *{transition:none!important}}
+</style>
+
+<noscript><p style="max-width:60ch;margin:1rem auto;padding:1rem;border:2px solid #D00000;background:#FFFFFF;font-family:Arial,sans-serif">This registration form needs JavaScript. Please turn it on, or contact us from the Contact section on the home page and we will register you by email.</p></noscript>
+
+<div class="pi-sheet">
+  <div class="pi-head">
+    <p class="pi-kicker" id="pi-kicker">Step 2 of 3</p>
+    <h1 class="pi-h1">Participant registration</h1>
+    <p class="pi-lede" id="pi-lede">Complete this after you reserve your seat. It covers your name tag, a few trip details and the safety paperwork. Your course site link and password are sent by email.</p>
+    <ol class="pi-rail" aria-label="Where you are">
+      <li class="is-done"><span class="pi-dot" aria-hidden="true">&#10003;</span><span>Seat reserved</span></li>
+      <li class="is-now" id="pi-rail2" aria-current="step"><span class="pi-dot" aria-hidden="true">2</span><span>Registration<em>this page</em></span></li>
+      <li id="pi-rail3"><span class="pi-dot" aria-hidden="true">3</span><span>Course site<em>link and password</em></span></li>
+    </ol>
+  </div>
+
+  <form id="pi-form" novalidate autocomplete="on" aria-label="Participant registration">
+
+    <section class="pi-card" data-card="1" aria-labelledby="pi-h-1">
+      <h2 class="pi-card-h" id="pi-h-1"><span class="pi-n"><span>1</span></span>You and your course</h2>
+      <div class="pi-body pi-grid two">
+        <div class="pi-field pi-span">
+          <label class="pi-l" id="pi-course-lbl" for="pi-course">Which course are you registering for?<span class="pi-req" aria-hidden="true">*</span></label>
+          <div class="pi-locked" id="pi-course-locked" role="group" aria-labelledby="pi-course-lbl" hidden>
+            <span class="pi-locked-name" id="pi-course-locked-name"></span>
+            <button type="button" class="pi-linkbtn" id="pi-course-change">Not your course? Change it</button>
+          </div>
+          <select class="pi-sel" id="pi-course" name="course" required data-label="Course" aria-describedby="pi-course-err"></select>
+          <p class="pi-err" id="pi-course-err"></p>
+          <input type="hidden" name="course_id" id="pi-course-id" value="">
+        </div>
+        <div class="pi-field">
+          <label class="pi-l" for="field_name">Name you want on your name tag<span class="pi-req" aria-hidden="true">*</span></label>
+          <input class="pi-in" type="text" id="field_name" name="name" required autocomplete="name" data-label="Name on your tag" aria-describedby="field_name-err">
+          <p class="pi-err" id="field_name-err"></p>
+        </div>
+        <div class="pi-field">
+          <label class="pi-l" for="field_title">Job title<span class="pi-opt">optional</span></label>
+          <input class="pi-in" type="text" id="field_title" name="job_title" autocomplete="organization-title">
+        </div>
+        <div class="pi-field">
+          <label class="pi-l" for="field_email">Email<span class="pi-req" aria-hidden="true">*</span></label>
+          <input class="pi-in" type="email" id="field_email" name="email" required autocomplete="email" inputmode="email" data-label="Email" aria-describedby="field_email-hint field_email-err">
+          <p class="pi-hint" id="field_email-hint">Your course site link and password come here. Use the same address you use on the waiver.</p>
+          <p class="pi-err" id="field_email-err"></p>
+        </div>
+        <div class="pi-field">
+          <label class="pi-l" for="field_phone">Phone number<span class="pi-req" aria-hidden="true">*</span></label>
+          <input class="pi-in" type="tel" id="field_phone" name="phone" required autocomplete="tel" inputmode="tel" data-label="Phone number" aria-describedby="field_phone-hint field_phone-err">
+          <p class="pi-hint" id="field_phone-hint">A number we can reach you on during the course. Include the country code if you are outside the US.</p>
+          <p class="pi-err" id="field_phone-err"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pi-card" data-card="2" aria-labelledby="pi-h-2">
+      <h2 class="pi-card-h" id="pi-h-2"><span class="pi-n"><span>2</span></span>Your trip</h2>
+      <div class="pi-body pi-stack">
+        <div class="pi-field">
+          <label class="pi-l" for="field_learning">What do you hope to learn from this course?<span class="pi-req" aria-hidden="true">*</span></label>
+          <textarea class="pi-ta" id="field_learning" name="learning_objectives" rows="4" required data-label="What you hope to learn" aria-describedby="field_learning-err"></textarea>
+          <p class="pi-err" id="field_learning-err"></p>
+        </div>
+        <div class="pi-grid two">
+          <div class="pi-field">
+            <label class="pi-l" for="field_arrive">Arrival flight<span class="pi-opt">optional</span></label>
+            <input class="pi-in" type="text" id="field_arrive" name="arrival_flight" maxlength="200" autocomplete="off" aria-describedby="field_flights-hint">
+          </div>
+          <div class="pi-field">
+            <label class="pi-l" for="field_depart">Departure flight<span class="pi-opt">optional</span></label>
+            <input class="pi-in" type="text" id="field_depart" name="departure_flight" maxlength="200" autocomplete="off" aria-describedby="field_flights-hint">
+          </div>
+          <div class="pi-span">
+            <p class="pi-hint" id="field_flights-hint" style="margin-top:0">If you know them: airline, flight number, date and time. You can email changes later.</p>
+            <p class="pi-note" id="pi-flight-note" hidden></p>
+          </div>
+        </div>
+        <div class="pi-field">
+          <label class="pi-l" for="field_allergies">Food allergies or other dietary notes<span class="pi-opt">optional</span></label>
+          <input class="pi-in" type="text" id="field_allergies" name="allergies" aria-describedby="field_allergies-hint">
+          <p class="pi-hint" id="field_allergies-hint">Lunches will be assorted sandwiches. Snacks are provided.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pi-card" data-card="3" aria-labelledby="pi-h-3">
+      <h2 class="pi-card-h" id="pi-h-3"><span class="pi-n"><span>3</span></span>Health information<span class="pi-tag">Voluntary</span></h2>
+      <p class="pi-card-sub">Share only what you are comfortable sharing. It helps the field team plan for you. Anything you would rather tell us in person, leave blank.</p>
+      <div class="pi-body pi-stack">
+        <fieldset class="pi-field" style="border:0;margin:0;padding:0;min-width:0">
+          <legend class="pi-l">Are you bringing an inhaler or Epi-Pen?<span class="pi-opt">skip if not applicable</span></legend>
+          <div class="pi-radios">
+            <label class="pi-radio"><input type="radio" id="med_inhaler" name="med_device" value="Inhaler"><span class="pi-box" aria-hidden="true"></span><span>Inhaler</span></label>
+            <label class="pi-radio"><input type="radio" id="med_epipen" name="med_device" value="Epi-Pen"><span class="pi-box" aria-hidden="true"></span><span>Epi-Pen</span></label>
+            <label class="pi-radio"><input type="radio" id="med_both" name="med_device" value="Both"><span class="pi-box" aria-hidden="true"></span><span>Both</span></label>
+          </div>
+          <button type="button" class="pi-clear" id="pi-clear-med" hidden>Clear this answer</button>
+        </fieldset>
+        <div class="pi-field">
+          <label class="pi-l" for="field_injuries">Any history of musculoskeletal injuries that may impact your hiking ability?<span class="pi-opt">optional</span></label>
+          <textarea class="pi-ta" id="field_injuries" name="injuries" rows="3"></textarea>
+        </div>
+        <div class="pi-field">
+          <label class="pi-l" for="field_other_med">Anything else you want us to know (injuries, phobias, concerns)?<span class="pi-opt">optional</span></label>
+          <textarea class="pi-ta" id="field_other_med" name="other_med" rows="3"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="pi-card" data-card="4" aria-labelledby="pi-h-4">
+      <h2 class="pi-card-h" id="pi-h-4"><span class="pi-n"><span>4</span></span>Safety paperwork</h2>
+      <p class="pi-card-sub">Three items: the waiver, the Field Safety Guidelines and the safety video. All three are required before you can submit.</p>
+      <div class="pi-body pi-docs">
+
+        <div class="pi-doc">
+          <div class="pi-doc-top">
+            <span class="pi-doc-n" aria-hidden="true">a</span>
+            <h3 class="pi-doc-t">E-sign waiver</h3>
+            <a class="pi-btn pi-btn-ghost" href="/waiver326754" target="_blank" rel="noopener" data-pi-doc="/waiver326754" data-pi-title="E-sign waiver">Open the waiver</a>
+            <p class="pi-doc-d">Release of liability, signed online through Adobe Sign. Sign it first, then tick the box.</p>
+          </div>
+          <label class="pi-check" data-for="liability_agree"><input type="checkbox" id="liability_agree" name="liability_agree" value="I have read, understood, and signed" required data-label="Waiver signed"><span class="pi-box" aria-hidden="true"></span><span>I have completed my E-sign Waiver. I have read, understood, and signed.<span class="pi-req" aria-hidden="true">*</span></span></label>
+          <p class="pi-err" id="liability_agree-err"></p>
+        </div>
+
+        <div class="pi-doc">
+          <div class="pi-doc-top">
+            <span class="pi-doc-n" aria-hidden="true">b</span>
+            <h3 class="pi-doc-t">Field Safety Guidelines</h3>
+            <a class="pi-btn pi-btn-ghost" href="/fsg" target="_blank" rel="noopener" data-pi-doc="/fsg" data-pi-title="Field Safety Guidelines">Read the guidelines</a>
+            <p class="pi-doc-d">How we run the field day, the required protective equipment and footwear, and what we expect from you.</p>
+          </div>
+          <label class="pi-check" data-for="guidelines_agree"><input type="checkbox" id="guidelines_agree" name="guidelines_agree" value="I have received the Geology Field School Field Safety Guidelines and understand it's my responsibility to read and adhere to them" required data-label="Field Safety Guidelines"><span class="pi-box" aria-hidden="true"></span><span>I have received the Geology Field School Field Safety Guidelines and understand it's my responsibility to read and adhere to them.<span class="pi-req" aria-hidden="true">*</span></span></label>
+          <p class="pi-err" id="guidelines_agree-err"></p>
+        </div>
+
+        <div class="pi-doc">
+          <div class="pi-doc-top">
+            <span class="pi-doc-n" aria-hidden="true">c</span>
+            <h3 class="pi-doc-t">General safety brief</h3>
+            <p class="pi-doc-d">Watch the video, then tick the box.</p>
+          </div>
+          <div class="pi-video"><iframe src="https://www.youtube-nocookie.com/embed/goBPuHeuQO0?rel=0" title="Field safety brief" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <label class="pi-check" data-for="video_agree"><input type="checkbox" id="video_agree" name="video_agree" value="I've watched the video and I'm bringing hiking footwear and my water bottle." required data-label="Safety video"><span class="pi-box" aria-hidden="true"></span><span>I've watched the video and I'm bringing hiking footwear and my water bottle.<span class="pi-req" aria-hidden="true">*</span></span></label>
+          <p class="pi-err" id="video_agree-err"></p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="pi-submit">
+      <p class="pi-count" id="pi-count">0 of 7 required items done</p>
+      <div class="pi-bar" aria-hidden="true"><i id="pi-barfill"></i></div>
+      <div class="pi-msg" id="pi-msg" role="alert"></div>
+      <button type="submit" class="pi-btn pi-btn-primary" id="submit-btn">Submit registration</button>
+      <p class="pi-fine">We use this information to run your course. <a href="/privacypolicy">Privacy Policy</a></p>
+    </div>
+  </form>
+
+  <section class="pi-done" id="pi-done" hidden aria-labelledby="pi-done-h">
+    <h2 class="pi-done-h" id="pi-done-h" tabindex="-1">You're registered</h2>
+    <p class="pi-done-lead" id="pi-done-lead"></p>
+    <div class="pi-next">
+      <h3>Your course site</h3>
+      <div id="pi-next-site" hidden>
+        <p>Logistics and course materials are on your course site. It is password protected.</p>
+        <a class="pi-btn pi-btn-primary" id="pi-site-link" href="#">Open your course site <span aria-hidden="true">&rarr;</span></a>
+        <p class="pi-pw" id="pi-pw"></p>
+      </div>
+      <p id="pi-next-nosite" hidden></p>
+    </div>
+    <div class="pi-done-links">
+      <button type="button" class="pi-btn pi-btn-ghost" id="pi-again">Register another person</button>
+      <a href="/#cta">Questions? Contact us</a>
+    </div>
+  </section>
+</div>
+
+<div class="pi-modal" id="pi-modal" role="dialog" aria-modal="true" aria-labelledby="pi-modal-t" aria-hidden="true">
+  <div class="pi-modal-bar">
+    <div class="pi-modal-t" id="pi-modal-t">Document</div>
+    <div class="pi-modal-a"><a id="pi-modal-new" href="#" target="_blank" rel="noopener">Open in new tab</a><button type="button" id="pi-modal-x">Close</button></div>
+  </div>
+  <iframe id="pi-modal-frame" title="Document viewer"></iframe>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("gfs-sq-partinfo");
+  if (!root || root.getAttribute("data-pi-init")) return;
+  root.setAttribute("data-pi-init", "1");
+
+  /* ===== SETTINGS: the parts you may want to edit ===== */
+  /* Where the answers go. This is the same Google Apps Script link the old form used. Do not change it unless the script is re-deployed. */
+  var PROXY_URL = "https://script.google.com/macros/s/AKfycbwOAob_DrAt418R2sRIXs33wPDxT7QIZV0oz3uLqFOs-ZsRI-bHOzusa7wkM8MfGLPi/exec";
+
+  /* One line per course. id = what goes after ?c= in the Square redirect link (/partinfo?c=sandiego).
+     site = the course's password-protected page, for example site: "/sdws2027". "" until that page exists: the person then sees TEXT.noSiteLine below (link and password by email, about a month before).
+     The 2026 pages (/sdws2026, /scotland26, /ik2026) are deliberately not listed: they belong to past sessions.
+     flightNote = an optional line shown under the flight boxes when that course is chosen. */
+  var COURSES = [
+    { id: "sandiego",  name: "San Diego",               when: "Feb 21–26, 2027", site: "", flightNote: "Friday: the coach leaves for the airport about noon. Book a departure no earlier than 2:00 pm." },
+    { id: "scotland",  name: "Scotland",                when: "Apr 2027",             site: "" },
+    { id: "westtexas", name: "West Texas",              when: "Apr 26–30, 2027", site: "" },
+    { id: "ikf",       name: "Inyan Kara",              when: "May 10–15, 2027", site: "" },
+    { id: "kanabut",   name: "Kanab, UT",               when: "dates to be announced", site: "" },
+    { id: "rsu",       name: "Rock Springs Uplift",     when: "dates to be announced", site: "" },
+    { id: "ainsa",     name: "Ainsa, Spain",            when: "on request",           site: "" },
+    { id: "ireland",   name: "Kilkee, Ireland",         when: "on request",           site: "" },
+    { id: "inhouse",   name: "Private in-house course", when: "",                     site: "" },
+    { id: "other",     name: "Other / not sure",        when: "",                     site: "" }
+  ];
+  var ALIASES = { sd: "sandiego", "san-diego": "sandiego", sdws: "sandiego", ik: "ikf", inyankara: "ikf", "inyan-kara": "ikf", "west-texas": "westtexas", wt: "westtexas", kanab: "kanabut", kilkee: "ireland", spain: "ainsa" };
+
+  /* What the confirmation screen says. {email} becomes the address the person typed. Edit to match how you send the password. */
+  var TEXT = {
+    passwordLine: "Your password comes by email to {email}.",
+    noSiteLine:   "We email your course site link and password to {email} about a month before your course."
+  };
+
+  /* Width at which the waiver and guidelines open in a new tab instead of a window on this page (the Adobe Sign widget is cramped on phones) */
+  var WINDOW_MIN = 760;
+
+  /* ===== helpers ===== */
+  function $(s, r) { return (r || root).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); }
+  function label(c) { return c.name + (c.when ? " · " + c.when : ""); }
+  function calm() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function byId(id) { for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === id) return COURSES[i]; return null; }
+  function byLabel(v) { for (var i = 0; i < COURSES.length; i++) if (label(COURSES[i]) === v) return COURSES[i]; return null; }
+  function withEmail(line, email) {
+    var frag = document.createDocumentFragment(), parts = String(line).split("{email}");
+    parts.forEach(function (p, i) {
+      if (i) { var b = document.createElement("strong"); b.textContent = email; frag.appendChild(b); }
+      if (p) frag.appendChild(document.createTextNode(p));
+    });
+    return frag;
+  }
+
+  var form = $("#pi-form"), sel = $("#pi-course"), cid = $("#pi-course-id"), locked = $("#pi-course-locked"), lockedName = $("#pi-course-locked-name"), fnote = $("#pi-flight-note"), phone = $("#field_phone");
+  var btn = $("#submit-btn"), msg = $("#pi-msg");
+  var required = $$("[required]", form);
+
+  /* ===== course list + ?c= pre-selection ===== */
+  var opt = document.createElement("option"); opt.value = ""; opt.disabled = true; opt.setAttribute("selected", ""); opt.textContent = "Choose your course…"; sel.appendChild(opt);
+  COURSES.forEach(function (c) { var o = document.createElement("option"); o.value = label(c); o.textContent = label(c); o.setAttribute("data-id", c.id); sel.appendChild(o); });
+  function preselect() {
+    var q = ""; try { q = (new URLSearchParams(location.search).get("c") || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); } catch (e) {}
+    var c = byId(q) || byId(ALIASES[q] || "");
+    if (c) { sel.value = label(c); lockedName.textContent = label(c); sel.hidden = true; locked.hidden = false; }
+    else { sel.hidden = false; locked.hidden = true; }
+  }
+  /* A course that arrives from the booking link is shown fixed, so it cannot be changed by accident. "Not your course? Change it" opens the list. */
+  $("#pi-course-change").addEventListener("click", function () { locked.hidden = true; sel.hidden = false; sync(); sel.focus(); });
+  preselect();
+
+  /* ===== progress + state ===== */
+  function errFor(el) { return document.getElementById(el.id + "-err"); }
+  function setErr(el, text) {
+    var e = errFor(el), on = !!text;
+    if (el.type === "checkbox") { var lab = el.closest(".pi-check"); if (lab) lab.classList.toggle("is-bad", on); }
+    else { if (on) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); }
+    if (e) { e.textContent = text || ""; e.classList.toggle("is-on", on); }
+  }
+  function sync() {
+    var c = byLabel(sel.value); cid.value = c ? c.id : "";
+    fnote.hidden = !(c && c.flightNote); if (c && c.flightNote) fnote.textContent = c.flightNote;
+    phone.setCustomValidity(phone.value && (phone.value.match(/\d/g) || []).length < 7 ? "Enter a phone number we can reach you on." : "");
+    $$(".pi-check", form).forEach(function (l) { var i = $("input", l); l.classList.toggle("is-on", i.checked); });
+    $$(".pi-radio", form).forEach(function (l) { var i = $("input", l); l.classList.toggle("is-on", i.checked); });
+    $("#pi-clear-med").hidden = !$$("input[name=med_device]", form).some(function (r) { return r.checked; });
+    var ok = required.filter(function (el) { return el.checkValidity(); }).length;
+    $("#pi-count").textContent = ok === required.length ? "All " + required.length + " required items done. Submit when you are ready." : ok + " of " + required.length + " required items done";
+    if (ok === required.length && msg.getAttribute("data-k") === "v") { msg.classList.remove("is-on"); msg.textContent = ""; }
+    $("#pi-barfill").style.width = Math.round(ok / required.length * 100) + "%";
+    $$(".pi-card", form).forEach(function (card) {
+      var req = $$("[required]", card);
+      card.classList.toggle("is-done", req.length > 0 && req.every(function (el) { return el.checkValidity(); }));
+    });
+  }
+  form.addEventListener("input", function (e) { if (e.target.hasAttribute && e.target.hasAttribute("required")) setErr(e.target, ""); sync(); });
+  form.addEventListener("change", function (e) { if (e.target.hasAttribute && e.target.hasAttribute("required")) setErr(e.target, ""); sync(); });
+  $("#pi-clear-med").addEventListener("click", function () { $$("input[name=med_device]", form).forEach(function (r) { r.checked = false; }); sync(); $("#med_inhaler").focus(); });
+  sync();
+
+  /* ===== document viewer (waiver, guidelines) ===== */
+  var modal = $("#pi-modal"), frame = $("#pi-modal-frame"), lastTrigger = null;
+  function openDoc(url, title, trigger) {
+    lastTrigger = trigger || null;
+    $("#pi-modal-t").textContent = title || "Document";
+    $("#pi-modal-new").href = url;
+    frame.src = url;
+    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("gfs-pi-lock");
+    $("#pi-modal-x").focus();
+  }
+  function closeDoc() {
+    modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("gfs-pi-lock");
+    frame.src = "about:blank";
+    if (lastTrigger && document.contains(lastTrigger)) { try { lastTrigger.focus(); } catch (e) {} }
+    lastTrigger = null;
+  }
+  root.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-pi-doc]");
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (window.innerWidth < WINDOW_MIN) return;      /* phones: the link opens in a new tab */
+    e.preventDefault();
+    openDoc(a.getAttribute("data-pi-doc"), a.getAttribute("data-pi-title"), a);
+  });
+  $("#pi-modal-x").addEventListener("click", closeDoc);
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("is-open")) return;
+    if (e.key === "Escape") { closeDoc(); return; }
+    if (e.key === "Tab") {
+      var f = [$("#pi-modal-new"), $("#pi-modal-x"), frame], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[2].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* ===== submit ===== */
+  function validate() {
+    var bad = [];
+    required.forEach(function (el) {
+      if (el.checkValidity()) { setErr(el, ""); return; }
+      var t = "This one is required.";
+      if (el.type === "email" && el.value) t = "Enter an email address like name@company.com.";
+      else if (el.type === "tel" && el.value) t = "Enter a phone number we can reach you on, with area or country code.";
+      else if (el.type === "checkbox") t = "Tick this box to continue.";
+      else if (el.tagName === "SELECT") t = "Choose your course.";
+      setErr(el, t); bad.push(el);
+    });
+    return bad;
+  }
+  function scrollToEl(el) {
+    var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gfs-hdr-h")) || 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - h - 24;
+    window.scrollTo({ top: Math.max(0, y), behavior: calm() ? "auto" : "smooth" });
+  }
+  function showDone(d) {
+    var c = d.course;
+    $("#pi-done-lead").textContent = (d.name ? d.name + ", we" : "We") + " have your registration" + (c ? " for " + label(c) + "." : ".");
+    var site = c && c.site;
+    $("#pi-next-site").hidden = !site; $("#pi-next-nosite").hidden = !!site;
+    if (site) {
+      $("#pi-site-link").setAttribute("href", site);
+      var pw = $("#pi-pw"); pw.textContent = ""; pw.appendChild(withEmail(TEXT.passwordLine, d.email));
+    } else {
+      var ns = $("#pi-next-nosite"); ns.textContent = ""; ns.appendChild(withEmail(TEXT.noSiteLine, d.email));
+    }
+    form.hidden = true; $("#pi-done").hidden = false; $("#pi-lede").hidden = true;
+    $("#pi-kicker").textContent = "Step 3 of 3";
+    var r2 = $("#pi-rail2"), r3 = $("#pi-rail3");
+    r2.className = "is-done"; r2.removeAttribute("aria-current"); $(".pi-dot", r2).innerHTML = "&#10003;"; $("em", r2) && ($("em", r2).textContent = "done");
+    r3.className = "is-now"; r3.setAttribute("aria-current", "step");
+    scrollToEl($(".pi-sheet"));
+    try { $("#pi-done-h").focus({ preventScroll: true }); } catch (e) { $("#pi-done-h").focus(); }
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.classList.remove("is-on"); msg.textContent = "";
+    var data = { name: $("#field_name").value.trim(), email: $("#field_email").value.trim(), course: byLabel(sel.value) };
+    var bad = validate();
+    if (bad.length) {
+      var names = bad.map(function (el) { return el.getAttribute("data-label") || el.name; });
+      var s = document.createElement("strong"); s.textContent = bad.length === 1 ? "One thing still needed:" : bad.length + " things still needed:";
+      msg.appendChild(s); msg.appendChild(document.createTextNode(names.join(", ") + "."));
+      msg.setAttribute("data-k", "v"); msg.classList.add("is-on");
+      scrollToEl(bad[0].closest(".pi-field,.pi-doc") || bad[0]);
+      try { bad[0].focus({ preventScroll: true }); } catch (x) { bad[0].focus(); }
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Submitting…";
+    var params = new URLSearchParams(new FormData(form));
+    fetch(PROXY_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: params.toString() })
+      .then(function () {
+        try { form.reset(); preselect(); sync(); showDone(data); } catch (x) { if (window.console) console.error(x); }
+      }, function () {
+        var s = document.createElement("strong"); s.textContent = "It did not send.";
+        msg.appendChild(s); msg.appendChild(document.createTextNode("Check your connection and press Submit again. Your answers are still here."));
+        msg.setAttribute("data-k", "n"); msg.classList.add("is-on"); scrollToEl(msg);
+      })
+      .then(function () { btn.disabled = false; btn.textContent = "Submit registration"; });
+  });
+
+  $("#pi-again").addEventListener("click", function () {
+    $("#pi-done").hidden = true; form.hidden = false; $("#pi-lede").hidden = false;
+    $("#pi-kicker").textContent = "Step 2 of 3";
+    var r2 = $("#pi-rail2"), r3 = $("#pi-rail3");
+    r2.className = "is-now"; r2.setAttribute("aria-current", "step"); $(".pi-dot", r2).textContent = "2"; $("em", r2) && ($("em", r2).textContent = "this page");
+    r3.className = ""; r3.removeAttribute("aria-current");
+    form.reset(); preselect(); sync();
+    scrollToEl($(".pi-sheet"));
+    (sel.hidden ? $("#field_name") : sel).focus({ preventScroll: true });
+  });
+})();
+</script>
+</div>

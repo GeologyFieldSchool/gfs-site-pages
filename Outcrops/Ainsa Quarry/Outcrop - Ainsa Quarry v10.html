@@ -1,0 +1,665 @@
+<!-- Geology Field School — Outcrop: Aínsa Quarry · v10 · 2026-12-03 -->
+<!-- Built by Workshop/outcrop-template/tools/build_outcrop.py from data/ainsa-quarry.json. Paste into ONE Code Block on /ainsaquarry. Do not edit by hand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Aínsa Quarry (Eocene deepwater channel complex, Hecho Group)", "description": "Explore the Aínsa Quarry in 3D: an Eocene deepwater channel complex in the Spanish Pyrenees. Plain-English geology, technical notes for petroleum, reservoir, geophysics and CCS, videos and verified papers.", "url": "https://www.geologyfieldschool.com/ainsaquarry", "geo": {"@type": "GeoCoordinates", "latitude": 42.403531, "longitude": 0.148829}, "containedInPlace": {"@type": "Place", "name": "Aínsa, Huesca, Aragón, Spain"}}</script>
+<style>
+#gfs-outcrop{--red:#D00000;--red-d:#A30000;--ink:#0B0B0C;--gray:#6B655E;--line:rgba(11,11,12,.13);--soft:rgba(228,226,223,.4);--card:#fff;--bg:#fff;--fd:"Oswald","Arial Narrow",Arial,sans-serif;--fb:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--w:1080px;--g:clamp(16px,2.6vw,28px);--r:10px;--sh:0 1px 2px rgba(11,11,12,.05),0 8px 24px rgba(11,11,12,.07);
+  max-width:calc(var(--w) + 2*var(--g));margin:0 auto;padding:0 var(--g) 3rem;box-sizing:border-box;font:400 17px/1.6 var(--fb);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-align:left;overflow-x:clip}
+#gfs-outcrop *,#gfs-outcrop *::before,#gfs-outcrop *::after{box-sizing:border-box}
+#gfs-outcrop [hidden]{display:none!important}
+#gfs-outcrop img{display:block;max-width:100%;height:auto}
+#gfs-outcrop a{color:var(--red);text-underline-offset:3px}
+#gfs-outcrop button{font:inherit;color:inherit;cursor:pointer}
+#gfs-outcrop p{margin:0 0 .8rem}
+#gfs-outcrop .o-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#gfs-outcrop .o-eyebrow,#gfs-outcrop .o-h2 small{display:block;font:500 .78rem/1.2 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 .5rem}
+#gfs-outcrop h1{font:500 clamp(2.2rem,5.4vw,3.6rem)/1.02 var(--fd);letter-spacing:.01em;margin:0;text-transform:uppercase}
+#gfs-outcrop .o-sub{font:400 clamp(1.1rem,2.2vw,1.35rem)/1.35 var(--fd);letter-spacing:.02em;color:var(--gray);margin:.45rem 0 0}
+#gfs-outcrop .o-lead{max-width:44rem;font-size:1.06rem;margin:1rem 0 0}
+#gfs-outcrop .o-h2{font:500 clamp(1.6rem,3vw,2.15rem)/1.12 var(--fd);margin:0 0 1rem}
+#gfs-outcrop section{padding:clamp(2rem,4.5vw,3.2rem) 0 0}
+#gfs-outcrop .o-hero{padding-top:clamp(1.4rem,3vw,2.4rem)}
+#gfs-outcrop .o-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:1.4rem 0 0;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#gfs-outcrop .o-facts div{background:var(--card);padding:.75rem .9rem}
+#gfs-outcrop .o-facts dt{font:500 .7rem/1.2 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin:0 0 .25rem}
+#gfs-outcrop .o-facts dd{margin:0;font-size:.92rem;line-height:1.35;font-weight:500}
+/* model */
+#gfs-outcrop .o-model{margin-top:1.4rem}
+#gfs-outcrop .o-mtabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 .6rem}
+#gfs-outcrop .o-mtabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .9rem;font:500 .85rem/1.2 var(--fd);letter-spacing:.04em}
+#gfs-outcrop .o-mtabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#gfs-outcrop .o-stage{position:relative;aspect-ratio:16/10;min-height:460px;border-radius:var(--r);overflow:hidden;background:#0B0B0C;box-shadow:var(--sh)}
+#gfs-outcrop .o-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#gfs-outcrop .o-poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#0B0B0C}
+#gfs-outcrop .o-poster img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .2s,transform .4s}
+#gfs-outcrop .o-poster:hover img{opacity:1;transform:scale(1.015)}
+#gfs-outcrop .o-go{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.6rem;background:var(--red);color:#fff;border-radius:999px;padding:.85rem 1.4rem;font:500 1rem/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 24px rgba(11,11,12,.35)}
+#gfs-outcrop .o-go svg{width:20px;height:20px}
+#gfs-outcrop .o-mbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;margin:.6rem 0 0;font-size:.85rem;color:var(--gray)}
+#gfs-outcrop .o-mbar a{color:var(--ink);font-weight:600}
+#gfs-outcrop .o-mnote{margin:.7rem 0 0;padding:.65rem .9rem;border-left:3px solid var(--red);background:var(--soft);border-radius:0 6px 6px 0;font-size:.84rem;line-height:1.5;color:var(--gray);max-width:52rem}
+#gfs-outcrop .o-mnote strong{color:var(--ink);font-weight:600}
+/* two-column text */
+#gfs-outcrop .o-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+#gfs-outcrop .o-two p{max-width:40rem}
+#gfs-outcrop .o-placebox{background:var(--soft);border-radius:var(--r);padding:1.2rem 1.3rem}
+#gfs-outcrop .o-placebox .o-h2{font-size:clamp(1.35rem,2.4vw,1.7rem)}
+#gfs-outcrop .o-placebox p{font-size:.95rem}
+/* map */
+#gfs-outcrop .o-map{position:relative;height:clamp(320px,48vw,460px);border-radius:var(--r);overflow:hidden;background:#14213D;box-shadow:var(--sh)}
+#gfs-outcrop .o-mapc{position:absolute;inset:0}
+#gfs-outcrop .o-mapfb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gfs-outcrop .o-mapbtns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 0}
+#gfs-outcrop .o-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.65rem 1.1rem;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)!important;text-decoration:none!important;font:500 .88rem/1 var(--fd);letter-spacing:.06em;text-transform:uppercase}
+#gfs-outcrop .o-btn:hover{background:var(--ink);color:#fff!important}
+#gfs-outcrop .o-btn.pri{background:var(--red);border-color:var(--red);color:#fff!important}
+#gfs-outcrop .o-btn.pri:hover{background:var(--red-d);border-color:var(--red-d)}
+#gfs-outcrop .o-btn svg{width:17px;height:17px}
+#gfs-outcrop .o-mapc .leaflet-control-layers{font:500 13px/1.4 var(--fb);border-radius:8px}
+#gfs-outcrop .o-mapc .leaflet-popup-content{font:14px/1.4 var(--fb)}
+#gfs-outcrop .o-mapc a{color:#D00000}
+/* tech tabs */
+#gfs-outcrop .o-tech{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+#gfs-outcrop .o-tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:var(--soft)}
+#gfs-outcrop .o-tabs::-webkit-scrollbar{display:none}
+#gfs-outcrop .o-tabs button{flex:0 0 auto;border:0;background:transparent;padding:.95rem 1.1rem;font:500 .9rem/1.2 var(--fd);letter-spacing:.05em;text-transform:uppercase;color:var(--gray);border-bottom:3px solid transparent;white-space:nowrap}
+#gfs-outcrop .o-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red);background:var(--card)}
+#gfs-outcrop .o-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#gfs-outcrop .o-pan{padding:1.3rem clamp(1rem,3vw,1.8rem) 1.4rem}
+#gfs-outcrop .o-pan h3{font:500 1.3rem/1.2 var(--fd);margin:0 0 .8rem}
+#gfs-outcrop .o-pan ul{margin:0;padding:0;list-style:none;display:grid;gap:.75rem;max-width:52rem}
+#gfs-outcrop .o-pan li{position:relative;padding-left:1.1rem;font-size:.98rem;line-height:1.55}
+#gfs-outcrop .o-pan li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+#gfs-outcrop .o-pan b{font-weight:600}
+#gfs-outcrop .cite{font-size:.82em;color:var(--gray);text-decoration:none;white-space:nowrap;margin-left:.25em}
+#gfs-outcrop .cite:hover{color:var(--red);text-decoration:underline}
+#gfs-outcrop .o-note{font-size:.88rem;color:var(--gray);margin:0 0 1rem;max-width:44rem}
+/* videos */
+#gfs-outcrop .o-vids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+#gfs-outcrop .o-vid{display:block;width:100%;border:0;background:none;padding:0;text-align:left}
+#gfs-outcrop .o-vthumb{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0B0B0C}
+#gfs-outcrop .o-vthumb img{width:100%;height:100%;object-fit:cover}
+#gfs-outcrop .o-play{position:absolute;left:50%;top:50%;width:58px;height:40px;transform:translate(-50%,-50%);border-radius:10px;background:var(--red)}
+#gfs-outcrop .o-play::after{content:"";position:absolute;left:23px;top:11px;border-left:16px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+#gfs-outcrop .o-len{position:absolute;right:6px;bottom:6px;background:rgba(11,11,12,.8);color:#fff;font-size:.75rem;font-weight:600;padding:2px 6px;border-radius:4px}
+#gfs-outcrop .o-vt{display:block;margin-top:.5rem;font:500 1rem/1.3 var(--fd);letter-spacing:.01em}
+#gfs-outcrop .o-vid:hover .o-vt{color:var(--red)}
+#gfs-outcrop .o-vid.on .o-vthumb{aspect-ratio:16/9}
+#gfs-outcrop .o-vid.on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* album */
+#gfs-outcrop .o-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+#gfs-outcrop .o-album button{border:0;padding:0;background:var(--soft);border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+#gfs-outcrop .o-album img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+#gfs-outcrop .o-album button:hover img{transform:scale(1.04)}
+#gfs-outcrop .o-lb{position:fixed;inset:0;z-index:2147483000;background:rgba(11,11,12,.9);display:grid;grid-template-rows:1fr auto;place-items:center;padding:3.5rem 1rem 1rem}
+#gfs-outcrop .o-lb img{max-width:min(1400px,100%);max-height:100%;object-fit:contain;border-radius:4px}
+#gfs-outcrop .o-lb p{color:#EDEBE3;font-size:.9rem;margin:.6rem 0 0;text-align:center;min-height:1.2em}
+#gfs-outcrop .o-lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:48px;height:48px;border-radius:50%;font-size:26px;line-height:1}
+#gfs-outcrop .o-lb button:hover{background:rgba(255,255,255,.24)}
+#gfs-outcrop .o-lb .x{right:14px;top:12px}
+#gfs-outcrop .o-lb .pv{left:14px;top:50%}
+#gfs-outcrop .o-lb .nx{right:14px;top:50%}
+/* data sheet */
+#gfs-outcrop .o-sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;margin:0 0 1.4rem}
+#gfs-outcrop .o-spec{margin:0;padding:.7rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#gfs-outcrop .o-spec.w{grid-column:span 2}
+#gfs-outcrop .o-spec dt{font:500 .72rem/1.2 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 .3rem}
+#gfs-outcrop .o-spec dd{margin:0;font-size:.92rem;line-height:1.45}
+@media (max-width:560px){#gfs-outcrop .o-spec.w{grid-column:auto}}
+/* model full screen button */
+#gfs-outcrop .o-fs{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.3rem .8rem;font-size:.8rem;font-weight:600}
+/* analog world map */
+#gfs-outcrop .o-amap{position:relative;height:360px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:0 0 1rem;background:#E4E2DF}
+#gfs-outcrop .o-amapc{position:absolute;inset:0}
+#gfs-outcrop .o-blab{background:none;border:0;box-shadow:none;font:600 11px/1.1 var(--fb);letter-spacing:.05em;text-transform:uppercase;color:#500000;text-shadow:0 0 3px #fff,0 0 6px #fff;white-space:nowrap}
+#gfs-outcrop .o-at{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#500000;font-weight:600}
+#gfs-outcrop .o-bn{font-size:.86rem;margin-top:.35rem}
+#gfs-outcrop .o-bn summary{cursor:pointer;color:var(--red);font-weight:600;font-size:.82rem}
+#gfs-outcrop .o-bn p{margin:.35rem 0 0}
+#gfs-outcrop .o-oth{font-size:.82rem;margin:.4rem 0 0;color:var(--gray)}
+#gfs-outcrop .o-oth a{margin-right:.5rem}
+#gfs-outcrop .o-acard.hi{box-shadow:0 0 0 2px #7A9CB8}
+/* analogs */
+#gfs-outcrop .o-an{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
+#gfs-outcrop .o-an li{display:flex;flex-direction:column;gap:.15rem;padding:.9rem 1rem;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;background:var(--card)}
+#gfs-outcrop .o-ab{font:500 1.08rem/1.2 var(--fd);letter-spacing:.02em}
+#gfs-outcrop .o-ap{font-size:.86rem;font-weight:600;color:var(--gray)}
+#gfs-outcrop .o-an .o-an{font-size:.9rem}
+#gfs-outcrop .o-anote{font-size:.9rem;line-height:1.45;margin-top:.25rem}
+#gfs-outcrop .o-as{font-size:.78rem;margin-top:auto;padding-top:.35rem}
+/* papers */
+#gfs-outcrop .o-papers h3{font:500 .78rem/1.2 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin:1.3rem 0 .2rem}
+#gfs-outcrop .o-refs{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#gfs-outcrop .o-refs li{border-bottom:1px solid var(--line);scroll-margin-top:110px}
+#gfs-outcrop .o-refs summary{display:grid;grid-template-columns:11.5rem minmax(0,1fr) auto;gap:.2rem 1rem;align-items:baseline;padding:.6rem 2rem .6rem 0;cursor:pointer;list-style:none;position:relative;font-size:.92rem;line-height:1.4}
+#gfs-outcrop .o-refs summary::-webkit-details-marker{display:none}
+#gfs-outcrop .o-refs summary::after{content:"+";position:absolute;right:.3rem;top:.5rem;color:var(--red);font-size:1.15rem;line-height:1;transition:transform .2s}
+#gfs-outcrop .o-refs details[open] summary::after{transform:rotate(45deg)}
+#gfs-outcrop .o-refs summary:hover .o-rt{color:var(--red)}
+#gfs-outcrop .o-rc{font:500 .95rem/1.35 var(--fd);letter-spacing:.02em;white-space:nowrap}
+#gfs-outcrop .o-rt{overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+#gfs-outcrop .o-refs details[open] .o-rt{-webkit-line-clamp:unset;display:block}
+#gfs-outcrop .o-rj{font-size:.8rem;color:var(--gray);white-space:nowrap;font-style:italic}
+#gfs-outcrop .o-rmore{padding:0 0 .9rem 12.5rem;font-size:.88rem;line-height:1.5}
+#gfs-outcrop .o-rmore p{margin:0 0 .4rem}
+#gfs-outcrop .o-why{color:var(--ink)}
+#gfs-outcrop .o-full{color:var(--gray)}
+#gfs-outcrop .o-doi{font-weight:600}
+#gfs-outcrop .o-refs li:target summary{background:rgba(208,0,0,.07)}
+#gfs-outcrop .o-allrefs{margin-top:1rem}
+@media (max-width:700px){
+  #gfs-outcrop .o-refs summary{grid-template-columns:1fr;gap:.1rem}
+  #gfs-outcrop .o-rt{-webkit-line-clamp:2}
+  #gfs-outcrop .o-rmore{padding-left:0}
+  #gfs-outcrop .o-rj{white-space:normal}
+}
+/* nearby */
+#gfs-outcrop .o-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+#gfs-outcrop .o-card{display:block;text-decoration:none!important;color:var(--ink)!important}
+#gfs-outcrop .o-cimg{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--soft)}
+#gfs-outcrop .o-cimg img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+#gfs-outcrop .o-card:hover img{transform:scale(1.04)}
+#gfs-outcrop .o-cn{display:block;margin-top:.45rem;font:500 1.02rem/1.25 var(--fd)}
+#gfs-outcrop .o-cs{display:block;font-size:.84rem;color:var(--gray);line-height:1.35}
+#gfs-outcrop .o-card:hover .o-cn{color:var(--red)}
+/* course + footer */
+#gfs-outcrop details.o-hov>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+#gfs-outcrop details.o-hov>summary::-webkit-details-marker{display:none}
+#gfs-outcrop details.o-hov>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 2px;transition:transform .15s}
+#gfs-outcrop details.o-hov[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+#gfs-outcrop details.o-hov>p{margin:.4rem 0 .1rem}
+#gfs-outcrop .o-linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#gfs-outcrop .o-data{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);padding:clamp(1.2rem,3vw,1.8rem);background:var(--card)}
+#gfs-outcrop .o-data h2{font:500 clamp(1.35rem,2.6vw,1.75rem)/1.15 var(--fd);margin:0 0 .4rem}
+#gfs-outcrop .o-data p:not(.o-eyebrow){margin:0;max-width:40rem;color:var(--gray)}
+#gfs-outcrop .o-data-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+#gfs-outcrop .o-course{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(1.3rem,3vw,2rem)}
+#gfs-outcrop .o-course .o-eyebrow{color:#FF4D4D}
+#gfs-outcrop .o-course h2{font:500 clamp(1.5rem,3vw,2rem)/1.1 var(--fd);margin:0 0 .4rem;color:#fff}
+#gfs-outcrop .o-course p{margin:0;max-width:36rem;color:#EDEBE3}
+#gfs-outcrop .o-fine{font-size:.8rem;color:var(--gray);margin:1.6rem 0 0;line-height:1.5}
+#gfs-outcrop .o-fine a{color:inherit}
+@media (max-width:860px){
+  #gfs-outcrop .o-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #gfs-outcrop .o-facts div:last-child{grid-column:1/-1}
+  #gfs-outcrop .o-two{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  #gfs-outcrop{font-size:16px}
+  #gfs-outcrop .o-stage{aspect-ratio:4/5}
+  #gfs-outcrop .o-go{font-size:.9rem;padding:.75rem 1.1rem}
+  #gfs-outcrop .o-tabs button{padding:.85rem .85rem;font-size:.82rem}
+}
+/* site dark mode (Site - Dark mode v1.1 sets html[data-gfs-theme="dark"]) */
+html[data-gfs-theme="dark"] #gfs-outcrop{--ink:#EDEBE3;--gray:#A3A3A3;--line:rgba(255,255,255,.14);--soft:#141414;--card:#141414;--bg:transparent;--sh:0 1px 2px rgba(11,11,12,.3),0 8px 24px rgba(11,11,12,.35)}
+html[data-gfs-theme="dark"] #gfs-outcrop a{color:#FF4D4D}
+html[data-gfs-theme="dark"] #gfs-outcrop .o-mtabs button[aria-selected="true"]{background:#EDEBE3;color:#0B0B0C}
+html[data-gfs-theme="dark"] #gfs-outcrop .o-btn:hover{color:#0B0B0C!important}
+html[data-gfs-theme="dark"] #gfs-outcrop .o-btn.pri{color:#fff!important}
+html[data-gfs-theme="dark"] #gfs-outcrop .o-course{background:#141414;border:1px solid var(--line)}
+html[data-gfs-theme="dark"] #gfs-outcrop .o-oa{background:rgba(14,122,59,.3);color:#EDEBE3}
+html[data-gfs-theme="dark"] #gfs-outcrop .o-refs li:target summary{background:rgba(255,77,77,.12)}
+
+/* v10 glass (style guide "Always improve") */
+#gfs-outcrop .o-len{background:rgba(11,11,12,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#gfs-outcrop .o-lb{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#gfs-outcrop .o-lb button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#gfs-outcrop .o-lb button:hover{background:rgba(255,255,255,.4)}
+#gfs-outcrop .o-go{border:1px solid rgba(255,255,255,.4)}
+#gfs-outcrop .o-go:hover{background:var(--red-d)}
+#gfs-outcrop .o-card,#gfs-outcrop .o-btn{transition:background .2s,color .2s,border-color .2s,transform .2s}
+@media (prefers-reduced-motion:reduce){#gfs-outcrop *{transition:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#gfs-outcrop .o-len{background:rgba(11,11,12,.9)}#gfs-outcrop .o-lb button{background:rgba(255,255,255,.24)}}
+</style>
+
+<div id="gfs-outcrop" data-gfs-pasty-version="9" data-gfs-outcrop="ainsa-quarry">
+<main>
+<header class="o-hero">
+  <p class="o-eyebrow">3D outcrop · Aínsa, Spanish Pyrenees</p>
+  <h1>Aínsa Quarry</h1>
+  <p class="o-sub">Eocene deepwater channel complex, Hecho Group</p>
+  <p class="o-lead">A quarry wall just outside Aínsa cuts straight through the sandstone fill of an Eocene submarine channel belt. It is one of the most studied deepwater reservoir analogs in the world, and you can turn it in 3D below.</p>
+  <dl class="o-facts"><div><dt>Age</dt><dd>Middle Eocene (Lutetian)</dd></div><div><dt>Rock unit</dt><dd>Aínsa System, Hecho Group</dd></div><div><dt>Setting</dt><dd>Confined slope channel belt, wedge-top basin</dd></div><div><dt>See it with us</dt><dd><a href="/ainsa">Aínsa field course</a></dd></div></dl>
+  <div class="o-model">
+    
+    <div class="o-stage" data-stage>
+      <button type="button" class="o-poster" data-load aria-label="Load the interactive 3D model: 3D mesh (Pix4D)"><img alt="3D model preview of Aínsa Quarry" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.14627,42.40193,0.15139,42.40513&amp;bboxSR=4326&amp;imageSR=3857&amp;size=1280,800&amp;format=jpg&amp;f=image"/><span class="o-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Explore in 3D</span></button>
+    </div>
+    <div class="o-mbar"><span data-mhelp>Drag to turn · scroll or pinch to zoom · double-click a spot to fly to it</span><button type="button" class="o-fs" data-fs>Full screen</button></div>
+    <details class="o-mnote o-hov"><summary>About this 3D model</summary><p>This is our full-resolution drone model, the textured 3D mesh, in the Pix4D viewer. Measure distances, heights, areas and volumes with the tools on the right of the viewer, and switch the mesh, point cloud and orthomosaic on or off from the layers panel on the left. It is for viewing here; the dataset files for your own workstation are licensed separately: <button type="button" class="o-linkbtn" data-gfs-form="license" data-gfs-site="Aínsa Quarry" data-gfs-course="Dataset license: Aínsa Quarry">ask us</button>. For interpretation tools at your own workstation, we recommend <a href="https://www.vrgeoscience.com/vrgs-overview" target="_blank" rel="noopener">VRGS</a>.</p></details>
+  </div>
+</header>
+
+<section aria-labelledby="o-plain-h">
+  <div class="o-two">
+    <div>
+      <h2 class="o-h2" id="o-plain-h"><small>The geology in plain English</small>A sea floor turned on its side</h2>
+      <p>About 45 million years ago this hillside was the floor of a narrow sea between rising mountains. The Pyrenees were being pushed up to the north, and rivers carried sand off them into a deep, steep-sided basin.</p><p>The sand did not settle gently. It raced downslope in underwater avalanches called turbidity currents, which cut channels into the sea floor and then filled them back in. The quarry wall is a slice through a stack of those channels.</p><p>The thick, pale sandstone beds are channel fills, where fast currents dropped their sand. The thin stripes of sand and gray mud between them record quieter spells and the edges of each channel. Where the layers are folded and jumbled, soft sediment slid off the basin's steep sides.</p><p>Later the basin was squeezed, tilted and lifted into the mountains, so you can now walk along a sea floor that once lay far below the waves. Oil companies study walls like this because the same kind of sandstone, buried deep, holds oil and gas offshore around the world.</p>
+    </div>
+    <aside class="o-placebox" aria-labelledby="o-place-h">
+      <h2 class="o-h2" id="o-place-h"><small>Place and history</small>Aínsa and Sobrarbe</h2>
+      <p>The quarry is a few minutes from Aínsa, a hilltop village at 1,930 ft (589 m) where the Ara and Cinca rivers meet in Huesca province, Aragón. The walled old town was declared a Historic-Artistic Site in 1965. It keeps its arcaded Plaza Mayor and the Romanesque church of Santa María (11th–12th century).</p><p>The castle was first built in the 11th century to defend Sobrarbe and enlarged in the 16th. It now houses the tourist office and the visitor center of the Sobrarbe-Pirineos UNESCO Global Geopark, a good first stop. Local tradition places the start of Aragón's Reconquista here.</p><p>Peña Montañesa rises over the town, the Mediano reservoir fills the Cinca valley to the south, and Ordesa y Monte Perdido National Park lies up the Ara valley. The surrounding trails are also a well-known mountain-biking area, signposted as Zona Zero.</p>
+    </aside>
+  </div>
+</section>
+
+<section aria-labelledby="o-map-h">
+  <h2 class="o-h2" id="o-map-h"><small>Where it is</small>Map and nearby 3D models</h2>
+  <div class="o-map" data-map><img class="o-mapfb" data-mapfb alt="Satellite view of the outcrop" loading="lazy" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.135629,42.397531,0.162029,42.409531&bboxSR=4326&imageSR=3857&size=1200,520&format=jpg&f=image"/><div class="o-mapc" data-mapc></div></div>
+  <div class="o-mapbtns">
+    <a class="o-btn pri" href="https://www.google.com/maps/dir/?api=1&destination=42.403531,0.148829" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a>
+    <a class="o-btn" href="/atlas#site=2231454">Open in the 3D Outcrop Atlas</a>
+  </div>
+</section>
+
+<section aria-labelledby="o-tech-h">
+  <h2 class="o-h2" id="o-tech-h"><small>Technical notes</small>For the people who work this rock</h2>
+  <p class="o-note">Written for working geoscientists and engineers. Each point is tied to a published source; follow the links to the papers below.</p>
+  <dl class="o-sheet"><div class="o-spec"><dt>Age</dt><dd>Lutetian · 47.8–41.2 Ma</dd></div><div class="o-spec"><dt>Depositional environment</dt><dd>Deep-marine slope: confined channel complex</dd></div><div class="o-spec"><dt>Reservoir archetype</dt><dd>Confined slope channel complex (laterally stacked, margin-to-axis)</dd></div><div class="o-spec w"><dt>Architecture</dt><dd>Stacked channel fills; heterolithic and mudstone drapes; scours; slump-deformed intervals; debrite-filled channels</dd></div><div class="o-spec w"><dt>Key numbers</dt><dd>Facies-model cell size 2.5 m × 0.05 m (Falivene et al. 2006); synthetic seismic 25 / 50 / 75 Hz (Falivene et al. 2010)</dd></div><div class="o-spec w"><dt>3D model</dt><dd>735 photos · 0.56 cm/pixel · 248 × 175 m · 35.4 million points · processed 2025-05</dd></div><div class="o-spec w"><dt>Map units in the model area</dt><dd>8/9 × 341: San Vicente Fm: gray mudstones with thin turbidite beds, scars and gravitational slide deposits (Cuisian–Lutetian); 1/9 × 384: sandstones and conglomerates, turbidite facies (Lutetian) [IGME GEODE 1:50,000]</dd></div></dl>
+  <div class="o-tech">
+    <div class="o-tabs" role="tablist" aria-label="Technical notes by discipline"><button type="button" role="tab" id="o-tab-pg" aria-controls="o-pan-pg" aria-selected="true" tabindex="0">Petroleum geologist</button><button type="button" role="tab" id="o-tab-re" aria-controls="o-pan-re" aria-selected="false" tabindex="-1">Reservoir engineer</button><button type="button" role="tab" id="o-tab-gp" aria-controls="o-pan-gp" aria-selected="false" tabindex="-1">Geophysicist</button><button type="button" role="tab" id="o-tab-hy" aria-controls="o-pan-hy" aria-selected="false" tabindex="-1">Hydrogeology and CCS</button><button type="button" role="tab" id="o-tab-gt" aria-controls="o-pan-gt" aria-selected="false" tabindex="-1">Geothermal</button><button type="button" role="tab" id="o-tab-fg" aria-controls="o-pan-fg" aria-selected="false" tabindex="-1">Any geologist</button></div>
+    <div class="o-pan" role="tabpanel" id="o-pan-pg" aria-labelledby="o-tab-pg"><h3>A confined slope-channel reservoir you can walk through</h3><ul><li><b>What it is.</b> A sandstone-rich channel fill of the Aínsa System (upper Hecho Group), laid down on a slope in a foredeep to wedge-top setting <a class="cite" href="#ref-falivene2010">(Falivene et al., 2010)</a> while thrust-related folds grew around the basin <a class="cite" href="#ref-fernandez2004">(Fernández et al., 2004)</a>.</li><li><b>Facies.</b> Laterally and vertically stacked sandstone- and debrite-filled channels grade into heterolithic and mudstone units, with slump-deformed, mud-rich intervals between them <a class="cite" href="#ref-falivene2010">(Falivene et al., 2010)</a>.</li><li><b>The heterogeneity that matters.</b> Inclined, undulating heterolithic and mudstone beds drape scours and pinch out, thinning the sandstones and creating dead ends <a class="cite" href="#ref-falivene2006">(Falivene et al., 2006)</a>. These drapes, more than the sandstone itself, control connectivity.</li><li><b>Mass-transport deposits.</b> Slumps and debris flows in the Aínsa Basin can erode, partition and cap channel bodies, and erosive debris flows can cut channel-like features of their own <a class="cite" href="#ref-pickering2005">(Pickering &amp; Corregidor, 2005)</a><a class="cite" href="#ref-dakin2013">(Dakin et al., 2013)</a>.</li><li><b>Analog value.</b> Calibrates net-to-gross, amalgamation and drape continuity for confined slope-channel reservoirs. The wider Aínsa System has been tied to subsurface data in an integrated outcrop–subsurface study <a class="cite" href="#ref-pickering2015">(Pickering et al., 2015)</a>.</li><li><b>At the outcrop, ask:</b> How far do the mud drapes run along and across the channel? Where do sandstones amalgamate? What would a vertical well, or two wells 650 ft (200 m) apart, actually see?</li></ul></div><div class="o-pan" role="tabpanel" id="o-pan-re" aria-labelledby="o-tab-re" hidden><h3>The outcrop that tested the modeling algorithms</h3><ul><li><b>The study.</b> Falivene and others built bed-scale facies models of this outcrop (cells 2.5 m wide by 0.05 m thick) with truncated Gaussian simulation, sequential indicator simulation, multiple-point geostatistics and object-based methods <a class="cite" href="#ref-falivene2006">(Falivene et al., 2006)</a>.</li><li><b>The yardstick.</b> Each model was scored against the outcrop itself on static connectivity, effective permeability and recovery efficiency from waterflood simulations <a class="cite" href="#ref-falivene2006">(Falivene et al., 2006)</a>.</li><li><b>The result.</b> Differences from the outcrop came mostly from the algorithm, not the soft data or the realization, and grew sharply as the permeability of the heterolithic and mudstone beds dropped <a class="cite" href="#ref-falivene2006">(Falivene et al., 2006)</a>.</li><li><b>What worked.</b> Object-based methods able to insert highly undulating mud beds gave the most realistic models. Variogram-based and simple object-based methods failed to reproduce the full length of those beds. Multiple-point geostatistics fell in between but conditioned to hard data better <a class="cite" href="#ref-falivene2006">(Falivene et al., 2006)</a>.</li><li><b>In practice.</b> Where drapes are tight, the algorithm you choose can move predicted sweep more than the data you feed it. The 3D model above shows exactly which beds are at stake.</li></ul></div><div class="o-pan" role="tabpanel" id="o-pan-gp" aria-labelledby="o-tab-gp" hidden><h3>What seismic can and cannot see here</h3><ul><li><b>The study.</b> Synthetic seismic sections and cubes were built from reservoir-scale 3D facies models of the Aínsa turbidite system, at 25, 50 and 75 Hz, using typical subsurface petrophysics for Cenozoic sediments <a class="cite" href="#ref-falivene2010">(Falivene et al., 2010)</a>.</li><li><b>Beyond reach at any frequency:</b> the internal architecture and facies layout inside channel complexes <a class="cite" href="#ref-falivene2010">(Falivene et al., 2010)</a>.</li><li><b>Uncertain:</b> the position of channel-complex tops and margins, because they are gradational. Telling sandstone-filled from debrite-filled channels is not straightforward, and bed-scale heterogeneity inside sandstone channels is barely visible <a class="cite" href="#ref-falivene2010">(Falivene et al., 2010)</a>.</li><li><b>Amplitudes.</b> How well RMS amplitude predicts net-to-gross depends on seismic frequency and unit thickness <a class="cite" href="#ref-falivene2010">(Falivene et al., 2010)</a>.</li><li><b>Geometry data.</b> The quarry has also been re-measured with LIDAR-derived orientation models <a class="cite" href="#ref-arbues2010">(Arbués et al., 2010)</a>. Our drone model gives a comparable photogrammetric surface for your own interpretation exercises.</li></ul></div><div class="o-pan" role="tabpanel" id="o-pan-hy" aria-labelledby="o-tab-hy" hidden><h3>Flow paths and baffles in deep-marine sandstone</h3><ul><li><b>Same rock, same rules.</b> The heterogeneities that decide waterflood sweep here <a class="cite" href="#ref-falivene2006">(Falivene et al., 2006)</a> also decide how water or injected CO<sub>2</sub> would move through any comparable channelized sandstone.</li><li><b>Fast paths:</b> amalgamated, sand-on-sand contacts where scours removed the mud drapes.</li><li><b>Baffles:</b> inclined heterolithic and mudstone beds that drape scours and pinch out <a class="cite" href="#ref-falivene2006">(Falivene et al., 2006)</a>, plus mud-rich slumped intervals <a class="cite" href="#ref-falivene2010">(Falivene et al., 2010)</a>. They are local baffles, not regional seals.</li><li><b>Use it for:</b> thinking through injectivity, plume spreading and pressure communication in channelized storage targets or aquifers.</li><li><b>Note.</b> There is no production, injection or water supply at this site. This is analog reasoning, not a site-specific study.</li></ul></div><div class="o-pan" role="tabpanel" id="o-pan-gt" aria-labelledby="o-tab-gt" hidden><h3>Geothermal: heat, permeability and sweep</h3><ul><li>Deep-water channel sandstones encased in marl are candidate hot-sedimentary-aquifer targets where buried deeply enough, but production depends on permeability preserved after cementation and on connected volume.</li><li>The drape and slump heterogeneity seen here limits the volume a doublet can sweep and argues for wells placed along channel axes (analog reasoning; no geothermal assessment exists for these rocks).</li></ul></div><div class="o-pan" role="tabpanel" id="o-pan-fg" aria-labelledby="o-tab-fg" hidden><h3>Age, basin and what to look for</h3><ul><li><b>Age.</b> New magneto- and biostratigraphy places the upper Hecho Group of the Aínsa Basin in the Middle Eocene (Lutetian), spanning chrons C21r to C20n and nannofossil subzones NP14b (Gerbe System) to NP15b (top of the Aínsa System) <a class="cite" href="#ref-cantalejo2020">(Cantalejo et al., 2020)</a>.</li><li><b>Basin.</b> The Aínsa Basin is a tectonically active basin of the south-Pyrenean foreland. It links the fluvio-deltaic Tremp-Graus Basin upstream with the deeper Jaca Basin downstream <a class="cite" href="#ref-cantalejo2020">(Cantalejo et al., 2020)</a><a class="cite" href="#ref-puigdefabregas1986">(Puigdefàbregas et al., 1986)</a>.</li><li><b>Look for:</b> erosional scours and the mud drapes that line them, amalgamation surfaces, beds thinning toward the channel margins, and slumped intervals.</li><li><b>Then compare:</b> the neighboring Banastón and Morillo systems record the same basin with different confinement <a class="cite" href="#ref-bayliss2015a">(Bayliss &amp; Pickering, 2015a)</a><a class="cite" href="#ref-bayliss2015b">(Bayliss &amp; Pickering, 2015b)</a>, and a classic review sets submarine-channel architecture in an exploration context <a class="cite" href="#ref-clark1996">(Clark &amp; Pickering, 1996)</a>.</li></ul></div>
+  </div>
+</section>
+
+<section aria-labelledby="o-an-h"><h2 class="o-h2" id="o-an-h"><small>Subsurface analogs</small>Basins and plays this outcrop informs</h2><p class="o-note">Published work ties the Aínsa Basin outcrops to these producing basins and plays. Shaded areas are USGS oil and gas assessment provinces, generalized; the Gulf of Mexico deep-water outline is approximate.</p><div class="o-amap" data-amap><div class="o-amapc" data-amapc></div></div><ul class="o-an"><li class="o-acard" data-basin="7192"><span class="o-ab">Niger Delta</span><span class=o-at>Passive margin delta · growth-fault rollovers</span><span class="o-ap">Slope-channel reservoirs (Edop Field)</span><span class="o-anote">Aínsa slope-channel systems compared directly with the producing Edop Field.</span><a class="o-as" href="https://www.searchanddiscovery.com/documents/abstracts/2004regional_west_africa/abstracts/abreu.htm" target="_blank" rel="noopener">Source: Abreu &amp; Hill, AAPG 2005</a><details class="o-bn"><summary>About the basin</summary><p>Cenozoic delta of the Niger River. Agbada Formation paralic sandstones in growth-fault rollovers onshore and shelf, with deep-water turbidite plays in the outer fold-and-thrust belts; Akata shale is the main source.</p></details><p class="o-oth">Also an analog for it in the 3D Outcrop Atlas: <a href="/atlas#site=2231456">Aínsa Cliff</a></p></li><li class="o-acard" data-basin="7203"><span class="o-ab">West-Central Coastal</span><span class=o-at>Passive margin · salt basin turbidites and pre-salt</span><span class="o-ap">Channels converging on growing structures</span><span class="o-anote">Morillo channels that ran into an active fold, a setting hard to constrain in Angolan and Nigerian fields.</span><a class="o-as" href="https://www.searchanddiscovery.com/abstracts/html/2009/annual/abstracts/moody.htm" target="_blank" rel="noopener">Source: Moody et al., AAPG 2009</a><details class="o-bn"><summary>About the basin</summary><p>Gabon to Angola, including the Lower Congo and Kwanza basins. Oligo-Miocene turbidite channels above Aptian salt (Girassol, Dalia) and pre-salt lacustrine sandstones and carbonates.</p></details><p class="o-oth">Also an analog for it in the 3D Outcrop Atlas: <a href="/atlas#site=2231456">Aínsa Cliff</a></p></li><li class="o-acard" data-basin="GOM-DW"><span class="o-ab">Gulf of Mexico deep water (generalized outline)</span><span class=o-at>Passive margin · deep-water turbidites and salt</span><span class="o-ap">Weakly confined channels in slope minibasins</span><span class="o-anote">Morillo 1 used to quantify axis-to-margin changes in sand content and connectivity.</span><a class="o-as" href="https://doi.org/10.1306/01061211072" target="_blank" rel="noopener">Source: Moody et al., AAPG Bulletin 2012</a><details class="o-bn"><summary>About the basin</summary><p>Deep-water northern Gulf of Mexico. Miocene–Pliocene and Paleogene (Wilcox) turbidite sandstones in salt-related traps and slope minibasins, below and beside allochthonous salt canopies; sourced by Jurassic and Cretaceous marine shales.</p></details><p class="o-oth">Also an analog for it in the 3D Outcrop Atlas: <a href="/atlas#site=2233793">Guaso system</a></p></li><li class="o-acard" data-basin="3701"><span class="o-ab">Baram Delta/Brunei-Sabah Basin</span><span class=o-at>Neogene delta · growth-fault traps</span><span class="o-ap">Deepwater fans in growth-structure basins</span><span class="o-anote">Basin-scale model of turbidites deposited against active folds and thrusts.</span><a class="o-as" href="https://www.searchanddiscovery.com/abstracts/html/2009/annual/abstracts/hoffman.htm" target="_blank" rel="noopener">Source: Hoffman et al., AAPG 2009</a><details class="o-bn"><summary>About the basin</summary><p>Baram Delta and Sabah margin of northwest Borneo. Miocene deltaic sandstones in growth-fault rollovers and toe-thrusts (Seria, Champion), with deep-water fold-belt plays farther offshore.</p></details><p class="o-oth">Also an analog for it in the 3D Outcrop Atlas: <a href="/atlas#site=2233793">Guaso system</a></p></li><li class="o-acard" data-basin="4025"><span class="o-ab">North Sea Graben</span><span class=o-at>Mesozoic rift · Jurassic sandstones, Paleocene turbidites, chalk</span><span class="o-ap">Buzzard Field, Late Jurassic stacked turbidite sandstones</span><span class="o-anote">Aínsa outcrop–subsurface work underpins Buzzard interpretations, including mass-transport deposits.</span><a class="o-as" href="https://impact.ref.ac.uk/casestudies/CaseStudy.aspx?Id=29896" target="_blank" rel="noopener">Source: UCL REF impact case; Dakin, UCL thesis 2016</a><details class="o-bn"><summary>About the basin</summary><p>Viking and Central grabens and the Moray Firth. The Upper Jurassic Kimmeridge Clay is the main source; reservoirs are Middle Jurassic Brent deltaic sandstones in rotated fault blocks, Upper Jurassic turbidites (Buzzard), Paleocene fans (Forties) and Cretaceous chalk (Ekofisk).</p></details><p class="o-oth">Also an analog for it in the 3D Outcrop Atlas: <a href="/atlas#site=2231456">Aínsa Cliff</a></p></li><li class="o-acard" data-basin="14"><span class="o-ab">Los Angeles Basin</span><span class=o-at>Neogene transtensional basin · turbidites</span><span class="o-ap">Structurally confined submarine fans</span><span class="o-anote">Guaso system studied as an analog for confined fans like those offshore California, also seen on our San Diego course.</span><a class="o-as" href="https://gsa.confex.com/gsa/2011AM/webprogram/Handout/Paper197985/Gordon_et_al_Guaso_GSA_poster_Sep26.pdf" target="_blank" rel="noopener">Source: Gordon et al., GSA 2011</a><details class="o-bn"><summary>About the basin</summary><p>Small, deep basin with very high oil density per area. Miocene–Pliocene turbidite sandstones (Puente, Repetto) in anticlines such as Wilmington and Long Beach, sourced by Miocene Monterey-equivalent shales.</p></details><p class="o-oth">Also an analog for it in the 3D Outcrop Atlas: <a href="/atlas#site=2233793">Guaso system</a></p></li></ul></section>
+
+<section aria-labelledby="o-vid-h">
+  <h2 class="o-h2" id="o-vid-h"><small>Videos from the field</small>Watch it with our instructors</h2>
+  <ul class="o-vids"><li><button type="button" class="o-vid" data-yt="phVmlF293qM" aria-label="Play video: Aínsa Basin: lithofacies and stacking"><span class="o-vthumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/phVmlF293qM/hqdefault.jpg"/><span class="o-play" aria-hidden="true"></span><span class="o-len">17:19</span></span><span class="o-vt">Aínsa Basin: lithofacies and stacking</span></button></li><li><button type="button" class="o-vid" data-yt="W4cg6PJCHsM" aria-label="Play video: Aínsa: levee or no levee?"><span class="o-vthumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/W4cg6PJCHsM/hqdefault.jpg"/><span class="o-play" aria-hidden="true"></span><span class="o-len">9:11</span></span><span class="o-vt">Aínsa: levee or no levee?</span></button></li><li><button type="button" class="o-vid" data-yt="WhWS0HLO9xI" aria-label="Play video: Rene in Aínsa: mudstones, concretions and the maximum flooding surface"><span class="o-vthumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/WhWS0HLO9xI/hqdefault.jpg"/><span class="o-play" aria-hidden="true"></span><span class="o-len">4:26</span></span><span class="o-vt">Rene in Aínsa: mudstones, concretions and the maximum flooding surface</span></button></li></ul>
+</section>
+
+<section aria-labelledby="o-ph-h" data-albumsec hidden>
+  <h2 class="o-h2" id="o-ph-h"><small>Photo album</small>From our field days</h2>
+  <div class="o-album" data-album></div>
+</section>
+
+<section class="o-papers" aria-labelledby="o-pap-h">
+  <h2 class="o-h2" id="o-pap-h"><small>Further reading</small>Papers on this outcrop and basin</h2>
+  <p class="o-note">Tap a paper for a summary and link. All checked against their DOI records on 2026-11-17; some need a subscription.</p>
+  <div class="o-rg"><h3>This outcrop</h3><ol class="o-refs"><li id="ref-falivene2006"><details><summary><span class="o-rc">Falivene et al. 2006</span><span class="o-rt">Best practice stochastic facies modeling from a channel-fill turbidite sandstone analog (the Quarry outcrop, Eocene Ainsa basin, northeast Spain)</span><span class="o-rj">AAPG Bulletin</span></summary><div class="o-rmore"><p class="o-why">The key paper for this exact outcrop: bed-scale facies models tested against connectivity, permeability and waterflood recovery.</p><p class="o-full">Falivene, O., Arbués, P., Gardiner, A., Pickup, G., Muñoz, J.A. &amp; Cabrera, L. (2006). Best practice stochastic facies modeling from a channel-fill turbidite sandstone analog (the Quarry outcrop, Eocene Ainsa basin, northeast Spain). <i>AAPG Bulletin 90(7), 1003–1029</i>.</p><a class="o-doi" href="https://doi.org/10.1306/02070605112" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-falivene2010"><details><summary><span class="o-rc">Falivene et al. 2010</span><span class="o-rt">Synthetic seismic models from outcrop-derived reservoir-scale three-dimensional facies models: The Eocene Ainsa turbidite system (southern Pyrenees)</span><span class="o-rj">AAPG Bulletin</span></summary><div class="o-rmore"><p class="o-why">What 25–75 Hz seismic would and would not resolve in these channel complexes.</p><p class="o-full">Falivene, O., Arbués, P., Ledo, J., Benjumea, B., Muñoz, J.A., Fernández, O. &amp; Martínez, S. (2010). Synthetic seismic models from outcrop-derived reservoir-scale three-dimensional facies models: The Eocene Ainsa turbidite system (southern Pyrenees). <i>AAPG Bulletin 94(3), 317–343</i>.</p><a class="o-doi" href="https://doi.org/10.1306/08030908157" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-arbues2010"><details><summary><span class="o-rc">Arbués et al. 2010</span><span class="o-rt">The Ainsa quarry outcrop revisited via orientation models built from LIDAR data</span><span class="o-rj">EAGE 2010 workshop</span></summary><div class="o-rmore"><p class="o-why">LIDAR-based re-measurement of the quarry geometry.</p><p class="o-full">Arbués, P., García-Sellés, D., Falivene, O., Gratacós, Ò. &amp; Muñoz, J.A. (2010). The Ainsa quarry outcrop revisited via orientation models built from LIDAR data. <i>72nd EAGE Conference and Exhibition, Workshops and Fieldtrips</i>.</p><a class="o-doi" href="https://doi.org/10.3997/2214-4609.20149956" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li></ol></div><div class="o-rg" data-more hidden><h3>The Aínsa Basin: architecture, age and setting</h3><ol class="o-refs"><li id="ref-pickering2015"><details><summary><span class="o-rc">Pickering et al. 2015</span><span class="o-rt">Architecture and stacking patterns of lower-slope and proximal basin-floor channelised submarine fans, Middle Eocene Ainsa System, Spanish Pyrenees: An integrated outcrop–subsurface study</span><span class="o-rj">Earth-Science Reviews</span></summary><div class="o-rmore"><p class="o-why">The Aínsa System as a whole, tied to subsurface data.</p><p class="o-full">Pickering, K.T., Corregidor, J. &amp; Clark, J.D. (2015). Architecture and stacking patterns of lower-slope and proximal basin-floor channelised submarine fans, Middle Eocene Ainsa System, Spanish Pyrenees: An integrated outcrop–subsurface study. <i>Earth-Science Reviews 144, 47–81</i>.</p><a class="o-doi" href="https://doi.org/10.1016/j.earscirev.2014.11.017" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-fernandez2004"><details><summary><span class="o-rc">Fernández et al. 2004</span><span class="o-rt">Three-dimensional reconstruction of geological surfaces: An example of growth strata and turbidite systems from the Ainsa basin (Pyrenees, Spain)</span><span class="o-rj">AAPG Bulletin</span></summary><div class="o-rmore"><p class="o-why">3D reconstruction of four turbidite systems around the Buil syncline, showing synsedimentary fold growth.</p><p class="o-full">Fernández, O., Muñoz, J.A., Arbués, P., Falivene, O. &amp; Marzo, M. (2004). Three-dimensional reconstruction of geological surfaces: An example of growth strata and turbidite systems from the Ainsa basin (Pyrenees, Spain). <i>AAPG Bulletin 88(8), 1049–1068</i>.</p><a class="o-doi" href="https://doi.org/10.1306/02260403062" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-cantalejo2020"><details><summary><span class="o-rc">Cantalejo et al. 2020</span><span class="o-rt">A revised age-model for the Eocene deep-marine siliciclastic systems, Aínsa Basin, Spanish Pyrenees</span><span class="o-rj">Journal of the Geological Society</span></summary><div class="o-rmore"><p class="o-why">Current age model: Lutetian, chrons C21r–C20n, NP14b–NP15b.</p><p class="o-full">Cantalejo, B., Pickering, K.T., McNiocaill, C., Bown, P., Johansen, K. &amp; Grant, M. (2020). A revised age-model for the Eocene deep-marine siliciclastic systems, Aínsa Basin, Spanish Pyrenees. <i>Journal of the Geological Society 178(1)</i>.</p><a class="o-doi" href="https://doi.org/10.1144/jgs2019-131" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-puigdefabregas1986"><details><summary><span class="o-rc">Puigdefàbregas et al. 1986</span><span class="o-rt">Thrust belt development in the eastern Pyrenees and related depositional sequences in the southern foreland basin</span><span class="o-rj">IAS Spec. Pub. 8</span></summary><div class="o-rmore"><p class="o-why">The tectonic and stratigraphic framework of the south-Pyrenean foreland.</p><p class="o-full">Puigdefàbregas, C., Muñoz, J.A. &amp; Marzo, M. (1986). Thrust belt development in the eastern Pyrenees and related depositional sequences in the southern foreland basin. <i>Foreland Basins (IAS Special Publication 8), 229–246</i>.</p><a class="o-doi" href="https://doi.org/10.1002/9781444303810.ch12" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li></ol></div><div class="o-rg" data-more hidden><h3>Mass-transport deposits and neighboring systems</h3><ol class="o-refs"><li id="ref-pickering2005"><details><summary><span class="o-rc">Pickering &amp; Corregidor 2005</span><span class="o-rt">Mass-transport complexes (MTCs) and tectonic control on basin-floor submarine fans, Middle Eocene, south Spanish Pyrenees</span><span class="o-rj">Journal of Sedimentary Research</span></summary><div class="o-rmore"><p class="o-why">How slumps and debris flows relate to tectonics and fan deposition in the basin.</p><p class="o-full">Pickering, K.T. &amp; Corregidor, J. (2005). Mass-transport complexes (MTCs) and tectonic control on basin-floor submarine fans, Middle Eocene, south Spanish Pyrenees. <i>Journal of Sedimentary Research 75(5), 761–783</i>.</p><a class="o-doi" href="https://doi.org/10.2110/jsr.2005.062" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-dakin2013"><details><summary><span class="o-rc">Dakin et al. 2013</span><span class="o-rt">Channel-like features created by erosive submarine debris flows: Field evidence from the Middle Eocene Ainsa Basin, Spanish Pyrenees</span><span class="o-rj">Marine and Petroleum Geology</span></summary><div class="o-rmore"><p class="o-why">Not every channel shape is a turbidite channel: erosive debris flows can cut them too.</p><p class="o-full">Dakin, N., Pickering, K.T., Mohrig, D. &amp; Bayliss, N.J. (2013). Channel-like features created by erosive submarine debris flows: Field evidence from the Middle Eocene Ainsa Basin, Spanish Pyrenees. <i>Marine and Petroleum Geology 41, 62–71</i>.</p><a class="o-doi" href="https://doi.org/10.1016/j.marpetgeo.2012.07.007" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-bayliss2015a"><details><summary><span class="o-rc">Bayliss &amp; Pickering 2015a</span><span class="o-rt">Transition from deep-marine lower-slope erosional channels to proximal basin-floor stacked channel–levée–overbank deposits, and syn-sedimentary growth structures, Middle Eocene Banastón System, Ainsa Basin, Spanish Pyrenees</span><span class="o-rj">Earth-Science Reviews</span></summary><div class="o-rmore"><p class="o-why">The Banastón System, a neighboring channel–levée example.</p><p class="o-full">Bayliss, N.J. &amp; Pickering, K.T. (2015). Transition from deep-marine lower-slope erosional channels to proximal basin-floor stacked channel–levée–overbank deposits, and syn-sedimentary growth structures, Middle Eocene Banastón System, Ainsa Basin, Spanish Pyrenees. <i>Earth-Science Reviews 144, 23–46</i>.</p><a class="o-doi" href="https://doi.org/10.1016/j.earscirev.2014.11.015" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-bayliss2015b"><details><summary><span class="o-rc">Bayliss &amp; Pickering 2015b</span><span class="o-rt">Deep-marine structurally confined channelised sandy fans: Middle Eocene Morillo System, Ainsa Basin, Spanish Pyrenees</span><span class="o-rj">Earth-Science Reviews</span></summary><div class="o-rmore"><p class="o-why">The Morillo System, mapped in our Morillo channel and levee models.</p><p class="o-full">Bayliss, N.J. &amp; Pickering, K.T. (2015). Deep-marine structurally confined channelised sandy fans: Middle Eocene Morillo System, Ainsa Basin, Spanish Pyrenees. <i>Earth-Science Reviews 144, 82–106</i>.</p><a class="o-doi" href="https://doi.org/10.1016/j.earscirev.2014.11.014" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-martinezdonate2023"><details><summary><span class="o-rc">Martinez-Doñate et al. 2023</span><span class="o-rt">Submarine crevasse lobes controlled by lateral slope failure in tectonically-active settings: an exhumed example from the Eocene Aínsa depocentre (Spain)</span><span class="o-rj">Sedimentologika · Free to read</span></summary><div class="o-rmore"><p class="o-why">Crevasse lobes on the active margin of the basin. Free to read.</p><p class="o-full">Martinez-Doñate, A., Soutter, E.L., Kane, I.A., Poyatos-Moré, M., Hodgson, D.M., Ayckbourne, A., Taylor, W.J., Bouwmeester, M.J. &amp; Flint, S.S. (2023). Submarine crevasse lobes controlled by lateral slope failure in tectonically-active settings: an exhumed example from the Eocene Aínsa depocentre (Spain). <i>Sedimentologika 1(1)</i>.</p><a class="o-doi" href="https://doi.org/10.57035/journals/sdk.2023.e11.1068" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li></ol></div><div class="o-rg" data-more hidden><h3>Background</h3><ol class="o-refs"><li id="ref-clark1996"><details><summary><span class="o-rc">Clark &amp; Pickering 1996</span><span class="o-rt">Architectural elements and growth patterns of submarine channels: application to hydrocarbon exploration</span><span class="o-rj">AAPG Bulletin</span></summary><div class="o-rmore"><p class="o-why">Classic framework for submarine-channel architecture in exploration.</p><p class="o-full">Clark, J.D. &amp; Pickering, K.T. (1996). Architectural elements and growth patterns of submarine channels: application to hydrocarbon exploration. <i>AAPG Bulletin 80(2), 194–220</i>.</p><a class="o-doi" href="https://doi.org/10.1306/64ed878c-1724-11d7-8645000102c1865d" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li><li id="ref-mutti1987"><details><summary><span class="o-rc">Mutti &amp; Normark 1987</span><span class="o-rt">Comparing examples of modern and ancient turbidite systems: problems and concepts</span><span class="o-rj">Marine Clastic Sedimentology</span></summary><div class="o-rmore"><p class="o-why">Foundational turbidite concepts used throughout the Aínsa literature.</p><p class="o-full">Mutti, E. &amp; Normark, W.R. (1987). Comparing examples of modern and ancient turbidite systems: problems and concepts. <i>Marine Clastic Sedimentology, 1–38</i>.</p><a class="o-doi" href="https://doi.org/10.1007/978-94-009-3241-8_1" target="_blank" rel="noopener">Read at the publisher &rarr;</a></div></details></li></ol></div><button type="button" class="o-btn o-allrefs" data-allrefs>Show all 14 papers</button>
+</section>
+
+<section aria-labelledby="o-near-h">
+  <h2 class="o-h2" id="o-near-h"><small>Keep exploring</small>More 3D models nearby</h2>
+  <ul class="o-cards"><li><a class="o-card" href="/atlas#site=2231456"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.13486,42.42176,0.14146,42.42616&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Ainsa Cliff</span><span class="o-cs">Eocene slope channel, Hecho Group · 1.5 mi (2.4 km)</span></a></li><li><a class="o-card" href="/atlas#site=2233793"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.10454,42.40584,0.11114,42.41024&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Guaso system</span><span class="o-cs">Eocene Ainsa Basin · 2.1 mi (3.4 km)</span></a></li><li><a class="o-card" href="/atlas#site=2230498"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.09785,42.37424,0.10444,42.37864&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Ainsa measured section 1</span><span class="o-cs">Eocene channel-levee · 3.0 mi (4.9 km)</span></a></li><li><a class="o-card" href="/atlas#site=2228322"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.07396,42.42355,0.08056,42.42795&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Morillo levee</span><span class="o-cs">Eocene Ainsa Basin · 4.0 mi (6.4 km)</span></a></li><li><a class="o-card" href="/atlas#site=2228321"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.06685,42.43465,0.07345,42.43905&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Morillo channel</span><span class="o-cs">Eocene Ainsa Basin · 4.6 mi (7.4 km)</span></a></li><li><a class="o-card" href="/atlas#site=2232803"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.07332,42.33825,0.07992,42.34265&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Ainsa long section (full)</span><span class="o-cs">Eocene measured slope · 5.7 mi (9.2 km)</span></a></li><li><a class="o-card" href="/atlas#site=2230501"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.07488,42.32943,0.08148,42.33383&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Ainsa long section</span><span class="o-cs">Eocene measured slope · 6.2 mi (9.9 km)</span></a></li><li><a class="o-card" href="/atlas#site=2230505"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.09396,42.29097,0.10056,42.29537&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Ainsa measured section 2</span><span class="o-cs">Eocene channel-levee · 8.1 mi (13.0 km)</span></a></li><li><a class="o-card" href="/atlas#site=2233786"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.30295,42.39028,0.30955,42.39468&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Ainsa valley-fill</span><span class="o-cs">Eocene incised / channelized fill · 8.1 mi (13.0 km)</span></a></li><li><a class="o-card" href="/atlas#site=2233788"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-0.14125,42.52054,-0.13465,42.52494&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Jaca 2</span><span class="o-cs">Eocene Jaca Basin deepwater section · 16.8 mi (27.0 km)</span></a></li><li><a class="o-card" href="/atlas#site=2233787"><span class="o-cimg"><img loading="lazy" alt="" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-0.14364,42.52472,-0.13704,42.52912&amp;bboxSR=4326&amp;imageSR=3857&amp;size=480,320&amp;format=jpg&amp;f=image"/></span><span class="o-cn">Jaca 1</span><span class="o-cs">Eocene Jaca Basin deepwater section · 17.0 mi (27.4 km)</span></a></li></ul>
+</section>
+
+<section aria-labelledby="o-data-h">
+  <div class="o-data">
+    <div><p class="o-eyebrow">Work with this data</p><h2 id="o-data-h">License the full-resolution model</h2><p>The model above is for viewing in the browser. The original drone data for Aínsa Quarry (photos, dense point cloud, mesh and orthomosaic) is available to license for interpretation at your workstation; we recommend VRGS. Need an analog we haven't flown? We fly it and handle the permits.</p></div>
+    <div class="o-data-btns"><button type="button" class="o-btn pri" data-gfs-form="license" data-gfs-site="Aínsa Quarry" data-gfs-course="Dataset license: Aínsa Quarry">License this dataset</button><button type="button" class="o-btn" data-gfs-form="request" data-gfs-course="3D model request">Request a 3D model</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="o-course">
+    <div><p class="o-eyebrow">See it in the field</p><h2>Aínsa field course: Deepwater Systems &amp; Source-to-Sink</h2><p>Stand at this wall with Rene and Brandon, then follow the system from slope to basin floor across the Aínsa and Jaca basins.</p></div>
+    <a class="o-btn pri" href="/ainsa">View the course</a>
+  </div>
+  <p class="o-fine">3D models, photos and text © Geology Field School / Christopher Oswalt. All rights reserved. Models are view-only, with downloads off. Map: Leaflet, OpenStreetMap, OpenTopoMap; imagery Esri, Maxar, Earthstar Geographics. Spot something we should fix? <a href="mailto:chris.oswalt@geologyfieldschool.com?subject=Aínsa Quarry%20page">Email us</a>.</p>
+</section>
+</main>
+
+<div class="o-lb" data-lb hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><img alt="" data-lbimg/><p data-lbcap></p><button type="button" class="x" data-lbx aria-label="Close">&times;</button><button type="button" class="pv" data-lbp aria-label="Previous photo">&#8249;</button><button type="button" class="nx" data-lbn aria-label="Next photo">&#8250;</button></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.getElementById("gfs-outcrop");if(!root||root.__gfs)return;root.__gfs=1;
+var $=function(s,el){return (el||root).querySelector(s)},$$=function(s,el){return Array.prototype.slice.call((el||root).querySelectorAll(s))};
+var GO=(root.querySelector(".o-go")||{}).innerHTML||"";
+var MODELS=[{"p4": ["2231454", "BQBGGVBNDwdDVVFEGQJBCFkVVFVLTwQRD1hGBlNAGVM="], "thumb": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=0.14627,42.40193,0.15139,42.40513&bboxSR=4326&imageSR=3857&size=1280,800&format=jpg&f=image", "label": "3D mesh (Pix4D)", "kind": "pix4d", "flown": "May 2025", "photos": 735}],NEAR=[{"id": "2231456", "n": "Ainsa Cliff", "la": 42.423958, "lo": 0.13816}, {"id": "2233793", "n": "Guaso system", "la": 42.408041, "lo": 0.107845}, {"id": "2230498", "n": "Ainsa measured section 1", "la": 42.376438, "lo": 0.101145}, {"id": "2228322", "n": "Morillo levee", "la": 42.425751, "lo": 0.077258}, {"id": "2228321", "n": "Morillo channel", "la": 42.436847, "lo": 0.070147}, {"id": "2232803", "n": "Ainsa long section (full)", "la": 42.340449, "lo": 0.076622}, {"id": "2230501", "n": "Ainsa long section", "la": 42.331633, "lo": 0.078183}, {"id": "2230505", "n": "Ainsa measured section 2", "la": 42.293171, "lo": 0.097262}, {"id": "2233786", "n": "Ainsa valley-fill", "la": 42.392484, "lo": 0.306248}, {"id": "2233788", "n": "Jaca 2", "la": 42.522742, "lo": -0.13795}, {"id": "2233787", "n": "Jaca 1", "la": 42.526917, "lo": -0.140342}],LA=42.403531,LO=0.148829,AN=[{"c":"7192","n":"Niger Delta","t":"Passive margin delta · growth-fault rollovers","r":[[[4.9,6.6],[5.9,6.5],[6.3,6],[7.8,5.1],[8.1,5.1],[8.6,4.8],[8.8,4.9],[9,4.5],[8.9,3.9],[8.4,3.4],[8.4,2.9],[6.6,0.5],[5.8,-0.1],[5.4,-0.2],[5.2,0],[5.5,0.6],[5,1.2],[5.1,1.6],[4.7,1.6],[4.6,2],[4.1,1.9],[3.8,2.4],[3.4,2.5],[3.3,2.8],[2.8,3.3],[2.9,3.5],[2.3,3.8],[2.1,4.3],[4.6,5.9],[4.6,6.6],[4.9,6.6]]],"p":"Slope-channel reservoirs (Edop Field)"},{"c":"7203","n":"West-Central Coastal","t":"Passive margin · salt basin turbidites and pre-salt","r":[[[9,4.7],[9.9,4.5],[10.1,3.8],[9.8,2.6],[9.9,2],[9.4,1.2],[10.6,-0.1],[10.5,-0.6],[10.7,-0.8],[10.3,-0.6],[10.2,-2.4],[10.7,-3.4],[11.8,-3.9],[12.6,-4.8],[13.3,-6.3],[13.1,-6.4],[13.1,-7.6],[14.5,-9.6],[13.8,-12.3],[13.4,-12.8],[12.6,-13.4],[12.5,-14.8],[12.2,-14.9],[12,-15.6],[11.8,-15.8],[11.8,-17.6],[10.8,-18.4],[10.3,-18.5],[9.7,-16.1],[9.9,-12.8],[10.5,-10.5],[10.4,-10],[10.6,-9.7],[10.5,-9.6],[10.8,-9],[10.2,-8],[10.2,-7.5],[8.9,-6.9],[8.8,-6.4],[8.5,-6.4],[8.3,-5.9],[8.1,-5.8],[8.1,-3.8],[8.3,-3.5],[7.2,-3],[7.9,-2.1],[7.6,-1.8],[7.2,-2],[6.8,-1.8],[6.2,-0.9],[7.1,0],[7.1,0.4],[6.6,0.5],[8.4,2.9],[8.4,3.4],[8.9,4],[9,4.7]]],"p":"Channels converging on growing structures"},{"c":"GOM-DW","n":"Gulf of Mexico deep water (generalized outline)","t":"Passive margin · deep-water turbidites and salt","r":[[[-97.0,27.0],[-96.6,26.0],[-95.5,25.2],[-93.0,25.0],[-90.5,25.0],[-88.0,25.6],[-86.2,26.6],[-85.6,28.2],[-86.6,29.4],[-88.2,29.2],[-89.6,28.4],[-91.0,27.8],[-93.0,27.6],[-94.6,27.7],[-96.0,27.4],[-97.0,27.0]]],"p":"Weakly confined channels in slope minibasins"},{"c":"3701","n":"Baram Delta/Brunei-Sabah Basin","t":"Neogene delta · growth-fault traps","r":[[[114.8,3],[113.1,5.1],[112.9,6.8],[117,9.1],[117.2,8.9],[116.7,6.9],[116.2,6.3],[115.5,4.1],[114.8,3]]],"p":"Deepwater fans in growth-structure basins"},{"c":"4025","n":"North Sea Graben","t":"Mesozoic rift · Jurassic sandstones, Paleocene turbidites, chalk","r":[[[2.4,62.1],[3.5,62.1],[4.2,61.7],[4.5,61.1],[4.6,60.7],[3.8,59.5],[3.4,58.2],[4.1,56.8],[5.4,55.4],[5.5,54.2],[5.3,53.7],[5.1,53.6],[4.5,53.6],[4.2,53.8],[3.1,55.6],[0.2,56.7],[-0.6,57.5],[-2.3,57.6],[-2.9,57.8],[-3.1,58.1],[-3.1,58.4],[-2.1,59.1],[-0.3,59.3],[0.2,61.1],[0.9,61.8],[1.5,62.1],[2.4,62.1]]],"p":"Buzzard Field, Late Jurassic stacked turbidite sandstones"},{"c":"14","n":"Los Angeles Basin","t":"Neogene transtensional basin · turbidites","r":[[[-117.7,34.1],[-117.5,33.9],[-117.6,33.8],[-117.6,33.3],[-118.1,33.7],[-118.4,33.7],[-118.6,34],[-118.8,34],[-119.2,34.1],[-117.7,34.1]]],"p":"Structurally confined submarine fans"}],cur=0;
+
+/* ---- 3D model: load on click so the page stays fast ---- */
+function embed(m){try{var k="gfs-atlas",b=atob(m.p4[1]),o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return "https://cloud.pix4d.com/dataset/"+m.p4[0]+"/model?shareToken="+o}catch(e){return ""}}
+function poster(i){var m=MODELS[i],st=$("[data-stage]");st.innerHTML='<button type="button" class="o-poster" data-load aria-label="Load the interactive 3D model: '+m.label+'"><img alt="" src="'+m.thumb+'"/><span class="o-go">'+GO+'</span></button>';mbar(m)}
+function mbar(m){var p=m.kind==="pix4d";$("[data-mhelp]").textContent=p?"Drag to turn · right-drag to pan · scroll to zoom · measuring tools on the right, layers on the left":"Drag to turn · scroll or pinch to zoom · double-click a spot to fly to it"}
+mbar(MODELS[0]);
+function load(){var m=MODELS[cur],st=$("[data-stage]");st.innerHTML='<iframe title="3D model: '+m.label.replace(/"/g,"")+'" src="'+embed(m)+'" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>'}
+root.addEventListener("click",function(e){
+  if(e.target.closest("[data-load]")){load();return}
+  if(e.target.closest("[data-fs]")){var st=$("[data-stage]");if(!$("iframe",st))load();var f=$("iframe",st)||st;try{(f.requestFullscreen||f.webkitRequestFullscreen).call(f)}catch(x){}return}
+  var mt=e.target.closest("[data-model]");if(mt){cur=+mt.getAttribute("data-model");$$("[data-model]").forEach(function(b){b.setAttribute("aria-selected",b===mt?"true":"false")});var live=!!$("[data-stage] iframe");poster(cur);if(live)load();return}
+  var v=e.target.closest("[data-yt]");if(v&&!v.classList.contains("on")){var id=v.getAttribute("data-yt");v.classList.add("on");$(".o-vthumb",v).innerHTML='<iframe title="Video" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';return}
+});
+
+/* ---- technical tabs ---- */
+var tabs=$$('[role="tab"][aria-controls]');
+function showTab(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!on});if(focus)t.focus();try{t.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}}
+tabs.forEach(function(b,i){b.addEventListener("click",function(){showTab(b)});b.addEventListener("keydown",function(e){var k=e.key,j=k==="ArrowRight"?i+1:k==="ArrowLeft"?i-1:k==="Home"?0:k==="End"?tabs.length-1:-1;if(j<0)return;e.preventDefault();showTab(tabs[(j+tabs.length)%tabs.length],true)})});
+/* a citation inside a hidden tab still works; a link to a tab (#o-pan-re) opens it */
+function fromHash(){var h=location.hash.slice(1);if(!h)return;var p=document.getElementById(h);if(p&&p.getAttribute("role")==="tabpanel"){showTab(document.getElementById(p.getAttribute("aria-labelledby")));p.scrollIntoView()}}
+fromHash();window.addEventListener("hashchange",fromHash);
+
+/* ---- papers: "show all" and open the cited paper ---- */
+function allRefs(){$$("[data-more]").forEach(function(g){g.hidden=false});var b=$("[data-allrefs]");if(b)b.hidden=true}
+var ab=$("[data-allrefs]");if(ab)ab.onclick=allRefs;
+function openRef(id){var li=document.getElementById(id);if(!li||!root.contains(li))return;if(li.closest("[data-more]"))allRefs();var d=$("details",li);if(d)d.open=true;li.scrollIntoView({block:"center"})}
+root.addEventListener("click",function(e){var a=e.target.closest("a.cite");if(!a)return;e.preventDefault();var id=a.getAttribute("href").slice(1);try{history.replaceState(null,"","#"+id)}catch(x){}openRef(id)});
+if(/^#ref-/.test(location.hash))openRef(location.hash.slice(1));
+
+/* ---- map: open-source Leaflet with satellite, topo and street layers; loads when scrolled near ---- */
+var fbImg=$("[data-mapfb]");
+function initMap(){var L=window.L;if(!L)return;var el=$("[data-mapc]");
+  var sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"});
+  var lab=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19});
+  var topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"&copy; OpenStreetMap contributors, SRTM | OpenTopoMap (CC-BY-SA)"});
+  var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap contributors"});
+  var sl=L.layerGroup([sat,lab]);
+  var map=L.map(el,{center:[LA,LO],zoom:15,layers:[sl],scrollWheelZoom:false,attributionControl:true});
+  L.control.layers({"Satellite":sl,"Topographic":topo,"Streets":osm},null,{collapsed:window.innerWidth<640}).addTo(map);
+  map.on("focus",function(){map.scrollWheelZoom.enable()});map.on("blur",function(){map.scrollWheelZoom.disable()});
+  NEAR.forEach(function(n){L.circleMarker([n.la,n.lo],{radius:7,color:"#D00000",weight:2.5,fillColor:"#fff",fillOpacity:1}).addTo(map)
+    .bindPopup('<b>'+n.n+'</b><br><a href="/atlas#site='+n.id+'">See the 3D model</a>')});
+  L.circleMarker([LA,LO],{radius:11,color:"#fff",weight:3,fillColor:"#D00000",fillOpacity:1}).addTo(map).bindPopup("<b>Aínsa Quarry</b><br>You are here");
+  fbImg.hidden=true}
+var mapStarted=false;function startMap(){if(mapStarted)return;mapStarted=true;
+  if(window.L&&window.L.map){initMap();return}
+  var css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
+  var s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.async=true;s.onload=initMap;s.onerror=function(){fbImg.hidden=false};document.head.appendChild(s)}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();startMap()}},{rootMargin:"300px"});io.observe($("[data-map]"))}else startMap();
+
+/* ---- analog basins: world map of the subsurface basins this outcrop informs (USGS provinces, generalized) ---- */
+function initAmap(){var L=window.L,el=$("[data-amapc]");if(!L||!el||el.__on)return;el.__on=1;
+  var map=L.map(el,{center:[25,10],zoom:2,minZoom:1,worldCopyJump:true,scrollWheelZoom:false});
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",{maxZoom:8,attribution:"Esri shaded relief · basin outlines USGS"}).addTo(map);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:8,opacity:.6}).addTo(map);
+  var bb=L.latLngBounds([[LA,LO],[LA,LO]]);
+  AN.forEach(function(a){var rings=a.r.map(function(r){return r.map(function(p){return [p[1],p[0]]})});
+    var pg=L.polygon(rings,{color:"#7A9CB8",weight:1.5,fillColor:"#7A9CB8",fillOpacity:.25}).addTo(map);
+    var c=pg.getBounds().getCenter();bb.extend(pg.getBounds());
+    L.polyline([[LA,LO],[c.lat,c.lng]],{color:"#D00000",weight:1.5,dashArray:"4 5",opacity:.8}).addTo(map);
+    L.marker(c,{icon:L.divIcon({className:"o-blab",html:a.n,iconSize:null})}).addTo(map);
+    pg.bindPopup("<b>"+a.n+"</b><br>"+(a.t?a.t+"<br>":"")+a.p);
+    pg.on("click",function(){$$(".o-acard").forEach(function(li){li.classList.toggle("hi",li.getAttribute("data-basin")===a.c)});var li=$('.o-acard[data-basin="'+a.c+'"]');if(li)li.scrollIntoView({block:"nearest"})})});
+  L.circleMarker([LA,LO],{radius:8,color:"#fff",weight:2.5,fillColor:"#D00000",fillOpacity:1}).addTo(map).bindPopup("<b>Aínsa Quarry</b>");
+  map.fitBounds(bb.pad(.15));map.on("focus",function(){map.scrollWheelZoom.enable()});map.on("blur",function(){map.scrollWheelZoom.disable()})}
+var amapEl=$("[data-amap]");
+if(amapEl){var go=function(){if(window.L&&window.L.map)initAmap();else{startMap();var t=setInterval(function(){if(window.L&&window.L.map){clearInterval(t);initAmap()}},200);setTimeout(function(){clearInterval(t)},15000)}};
+  if("IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io2.disconnect();go()}},{rootMargin:"300px"});io2.observe(amapEl)}else go()}
+
+/* ---- photo album: add a Squarespace Gallery block anywhere on this page and its photos appear here ---- */
+var PH=[];
+function adopt(){
+  var hosts=$$(".sqs-block-gallery, .gallery-section, section[data-section-type='gallery'], .sqs-gallery-container",document).filter(function(h){return !root.contains(h)&&!h.__gfsDone});
+  hosts.forEach(function(h){h.__gfsDone=1;var got=0;
+    $$("img",h).forEach(function(im){var src=im.getAttribute("data-src")||im.getAttribute("data-image")||im.currentSrc||im.src;if(!src||/^data:/.test(src))return;src=src.split("?")[0];
+      if(PH.some(function(p){return p.src===src}))return;var fig=im.closest("figure,.gallery-grid-item,.gallery-masonry-item,.slide");var cap=fig&&fig.querySelector("figcaption,.gallery-caption,.image-caption");
+      PH.push({src:src,cap:(cap&&cap.textContent.trim())||im.alt||""});got++});
+    if(got){var box=h.closest(".fe-block")||h.closest(".sqs-block")||h;if(h.matches(".gallery-section,section[data-section-type='gallery']"))box=h;box.style.display="none"}});
+  if(PH.length){$("[data-albumsec]").hidden=false;$("[data-album]").innerHTML=PH.map(function(p,i){return '<button type="button" data-ph="'+i+'" aria-label="Open photo '+(i+1)+'"><img loading="lazy" alt="'+p.cap.replace(/"/g,"&quot;")+'" src="'+p.src+'?format=750w"/></button>'}).join("")}}
+adopt();window.addEventListener("load",adopt);setTimeout(adopt,1500);
+var lb=$("[data-lb]"),li=0;
+function show(i){li=(i+PH.length)%PH.length;$("[data-lbimg]").src=PH[li].src+"?format=2500w";$("[data-lbimg]").alt=PH[li].cap;$("[data-lbcap]").textContent=PH[li].cap+(PH.length>1?"  ·  "+(li+1)+" / "+PH.length:"")}
+function openLb(i){show(i);lb.hidden=false;document.documentElement.style.overflow="hidden";$("[data-lbx]").focus()}
+function closeLb(){lb.hidden=true;document.documentElement.style.overflow=""}
+root.addEventListener("click",function(e){var p=e.target.closest("[data-ph]");if(p)openLb(+p.getAttribute("data-ph"))});
+$("[data-lbx]").onclick=closeLb;$("[data-lbp]").onclick=function(){show(li-1)};$("[data-lbn]").onclick=function(){show(li+1)};
+lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
+document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")show(li-1);if(e.key==="ArrowRight")show(li+1)});
+var tx=null;lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(li+(dx<0?1:-1));tx=null});
+})();
+</script>
+
+<script>(function(){var r=document.getElementById("gfs-outcrop");if(!r)return;var hv=function(){return window.matchMedia("(hover:hover)").matches};r.addEventListener("mouseover",function(e){if(!hv())return;var d=e.target.closest&&e.target.closest("details.o-hov");if(d&&!d.open){d.open=true;d.__hov=1}});r.addEventListener("mouseout",function(e){var d=e.target.closest&&e.target.closest("details.o-hov");if(d&&d.__hov&&!d.contains(e.relatedTarget)){d.open=false;d.__hov=0}});r.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest("details.o-hov>summary");if(m&&m.parentNode.__hov){e.preventDefault();m.parentNode.__hov=0}},true)})();</script>
+<!-- gfs-form-fx:begin -->
+<style id="gfs-form-fx-css">
+#gfs-form-pop.gfs-fx{border:0!important;border-top:4px solid #D00000!important;border-radius:14px!important;box-shadow:0 24px 60px rgba(11,11,12,.28),0 2px 8px rgba(11,11,12,.12)!important;padding:1.05rem 1.15rem 1.15rem!important;width:min(390px,calc(100vw - 1.5rem))!important;max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;overscroll-behavior:contain;font-family:Inter,Helvetica Neue,Helvetica,Arial,sans-serif}
+#gfs-form-pop.gfs-fx #gfs-form-pop-title{font-family:Oswald,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.06em!important;font-size:1.2rem!important;margin-bottom:.8rem!important}
+#gfs-form-pop.gfs-fx #gfs-form-pop-title:before{content:"";display:block;width:2.1rem;height:3px;background:#D00000;margin:0 0 .5rem}
+#gfs-form-pop.gfs-fx input[type=text], #gfs-form-pop.gfs-fx input[type=email], #gfs-form-pop.gfs-fx textarea{border-radius:8px!important;padding:.55rem .65rem!important;transition:border-color .15s,box-shadow .15s}
+#gfs-form-pop.gfs-fx input[readonly]{background:#F7F7F7!important;border-color:transparent!important;font-weight:600}
+#gfs-form-pop.gfs-fx input:focus, #gfs-form-pop.gfs-fx textarea:focus{outline:0;border-color:#D00000!important;box-shadow:0 0 0 3px #FF0000}
+#gfs-form-pop.gfs-fx [data-gfs-form-submit]{min-height:42px!important;padding:.5rem 1.15rem!important;border-radius:6px!important;font-size:.8rem!important;gap:.5rem;transition:background .15s,transform .1s}
+#gfs-form-pop.gfs-fx [data-gfs-form-submit]:hover:not(:disabled){background:#A30000!important}
+#gfs-form-pop.gfs-fx [data-gfs-form-submit]:active:not(:disabled){transform:translateY(1px)}
+#gfs-form-pop.gfs-fx [data-gfs-form-submit]:disabled{opacity:.92;cursor:progress}
+#gfs-form-pop.gfs-fx button:focus-visible{outline:2px solid #0B0B0C;outline-offset:2px}
+.gfs-fx-spin{width:14px;height:14px;border:2px solid #6B6B6B;border-top-color:#fff;border-radius:50%;animation:gfsfxspin .8s linear infinite;flex:none}
+.gfs-fx-bar{position:absolute;left:0;right:0;top:-4px;height:4px;overflow:hidden;border-radius:14px 14px 0 0;display:none}
+.gfs-fx-bar:after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,#fff 50%,transparent);opacity:.75;animation:gfsfxbar 1.3s ease-in-out infinite}
+#gfs-form-pop.is-sending .gfs-fx-bar{display:block}
+#gfs-form-pop.gfs-fx #gfs-form-status{padding:.6rem .7rem;border-radius:8px;background:#F7F7F7;font-size:.86rem!important}
+#gfs-form-pop.gfs-fx #gfs-form-status[hidden]{display:none}
+#gfs-form-pop.gfs-fx #gfs-form-status a{color:#D00000;font-weight:600}
+#gfs-form-pop.is-warn #gfs-form-status{background:#F7F7F7;color:#2A2A2D!important}
+#gfs-form-pop.is-err #gfs-form-status{background:#F7F7F7}
+#gfs-form-pop .gfs-fx-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.gfs-fx-done{display:none;text-align:center;padding:.6rem .2rem .2rem}
+#gfs-form-pop.is-done .gfs-fx-done{display:block}
+#gfs-form-pop.is-done #gfs-form-pop-body, #gfs-form-pop.is-done #gfs-form-pop-title{display:none!important}
+.gfs-fx-done svg{width:58px;height:58px;display:block;margin:.2rem auto .7rem}
+.gfs-fx-done svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:gfsfxdraw .6s .1s ease-out forwards}
+.gfs-fx-done h3{font:500 1.25rem/1.2 Oswald,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .45rem;color:#0B0B0C}
+.gfs-fx-done p{margin:0 auto .5rem;max-width:30ch;font-size:.92rem;line-height:1.45;color:#26231F}
+.gfs-fx-done .gfs-fx-course{font:600 .74rem/1 Oswald,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D00000;margin-bottom:.9rem}
+.gfs-fx-done button{margin-top:.5rem;min-height:40px;padding:.45rem 1.2rem;border:1.5px solid #0B0B0C;border-radius:6px;background:transparent;font:500 .74rem Oswald,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.gfs-fx-toast{position:fixed;z-index:2147483647;left:50%;bottom:1rem;transform:translateX(-50%);width:min(420px,calc(100vw - 1.5rem));box-sizing:border-box;background:#0B0B0C;color:#fff;border-left:4px solid #D00000;border-radius:10px;padding:.75rem 2.4rem .75rem .9rem;font:400 .88rem/1.4 Inter,Helvetica,Arial,sans-serif;box-shadow:0 12px 30px rgba(11,11,12,.3)}
+.gfs-fx-toast a{color:#fff;font-weight:600}
+.gfs-fx-toast button{position:absolute;top:.3rem;right:.35rem;background:none;border:0;color:#fff;font-size:1.25rem;cursor:pointer;width:2rem;height:2rem}
+@keyframes gfsfxspin{to{transform:rotate(360deg)}}
+@keyframes gfsfxbar{0%{left:-40%}100%{left:100%}}
+@keyframes gfsfxdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+ .gfs-fx-spin, .gfs-fx-bar:after{animation:none}
+ .gfs-fx-done svg path{animation:none;stroke-dashoffset:0}
+ #gfs-form-pop.gfs-fx *{transition:none!important}
+}
+.gfs-form-pop.gfs-fx .gfs-fx-kept{margin:0 0 .55rem;padding:.45rem .6rem;border-radius:8px;background:#F7F7F7;color:#2A2A2D;font-size:.85rem;line-height:1.35}
+.gfs-fx-toast a.gfs-fx-resume{display:inline-block;margin-left:.25rem;text-decoration:underline}
+.gfs-fx-ghost{position:fixed!important;right:12px;bottom:12px;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
+</style>
+<script>
+!function(){if(!window.GFS_FORM_SEND){var GFS_FORM_ENDPOINT="https://script.google.com/macros/s/AKfycby-gRY6-ixC97cRld2TIWw63_7eB0lEAfltgc05Q6Ve5CO9_SKbLNao9SZS0ep1zsc/exec",e=6e4,t=6e3,n=2e4,r=2e4,i=800,o={busy:!1,opened:0,sid:"",opener:null,toast:null,kind:"",contact:!1},a="gfs_pricing_viewed",s=20,l={crinoid:"Crinoid",ammonite:"Ammonite"},u=".gfs-tier-pill[data-gfs-tier],[data-gfs-tier-info],.gfs-tier-compare .cri,.gfs-tier-compare .amm,.gfs-pricing-duo .gfs-duo-card,#package .gfs-panel",c={westtexas:"West Texas",ainsa:"Aínsa",kilkee:"Kilkee"};window.addEventListener("click",function(e){A(e.target)},!0),window.addEventListener("focusin",function(e){A(e.target)},!0);var d=null;window.addEventListener("mouseover",function(e){var t=e.target&&e.target.closest?e.target.closest(u):null;d&&d.el===t||(d&&clearTimeout(d.t),d=t?{el:t,t:setTimeout(function(){O(_(t),C(t))},800)}:null)},!0),window.addEventListener("toggle",function(e){var t=e.target,n=t&&"DETAILS"===t.tagName&&t.open?t.querySelector("summary"):null,r=n?(n.textContent||"").toLowerCase():"",i=t?C(t):"";if(r){var o=r.indexOf("crinoid"),a=r.indexOf("ammonite");o>=0&&a>=0?(O(o<a?"crinoid":"ammonite",i),O(o<a?"ammonite":"crinoid",i)):o>=0?O("crinoid",i):a>=0&&O("ammonite",i)}},!0),GFS_FORM_ENDPOINT&&!x("gfs_landing")&&k("gfs_landing",{u:L(location.href,!0),r:document.referrer?L(document.referrer,!1):""});var f="gfs_form_draft",p=864e5,g=["name","email","company","note","preferred_timing"],m={name:"gfs-form-name",email:"gfs-form-email",company:"gfs-form-company",note:"gfs-form-note",preferred_timing:"gfs-form-timing"};window.GFS_FORM_SEND=function(a){var s=F();if(!(s&&a&&a.payload&&a.status))return!1;var l=a.els||{},u=a.status,c=a.mail||"";if(o.busy)return u("Still sending your first request — please keep this tab open.",!1),!0;o.busy=!0,o.sid||(o.sid=w()),o.contact&&(a=W(a)),B(!1),G(a.payload,o.sid);var d=v("gfs-form-website"),f=a.payload._subject||"",p=GFS_FORM_ENDPOINT||"undefined"==typeof AbortController?null:new AbortController,g=!1,m,y,h={payload:a.payload,page:a.page,sid:o.sid,ms:o.opened?Date.now()-o.opened:0,hp:d?d.value:""},b=function(){return!s.hidden&&"none"!==s.style.display};function x(){M(s,l.submit)}function k(e,t,n,r){if(clearTimeout(m),clearTimeout(y),o.busy=!1,D(s,!1),"done"!==e)q(l.submit,"retry","warn"===e?"Send again":"Try again"),N(s,"warn"===e?"is-warn":"is-err"),u(t,"err"===e),n&&c&&l.status&&(l.status.appendChild(document.createTextNode(" ")),l.status.appendChild(S(c,f)),l.status.appendChild(document.createTextNode("."))),b()?x():j([t+(n&&c?" ":""),n&&c?S(c,f):""],0);else{o.sid="",I(),q(l.submit,"done","Sent"),u("Sent — we'll reply by email.",!1);var i=(a.payload.name||"").split(/\s+/)[0],d=s.querySelector(".gfs-fx-done");if(d.querySelector("h3").textContent=i?"Thank you, "+i:"Thank you",d.querySelector(".gfs-fx-course").textContent=a.payload.course||"Geology Field School",d.querySelector(".gfs-fx-msg").textContent="Your request is with us. We'll reply to "+(a.payload.email||"you")+" by email.",N(s,"is-done"),x(),b())try{d.focus({preventScroll:!0})}catch(e){}else j(["Sent — we'll reply by email."],8e3)}}N(s,"is-sending"),D(s,!0),q(l.submit,"busy"),l.submit&&l.submit.setAttribute("data-label","Send"),u(GFS_FORM_ENDPOINT?"Sending…":"Sending… this can take up to a minute — please keep this tab open.",!1),x(),GFS_FORM_ENDPOINT&&(m=setTimeout(function(){u("Still sending… this can take up to a minute — please keep this tab open.",!1),x()},t)),p&&(y=setTimeout(function(){g=!0,p.abort()},e));var _="Too many requests just now — please wait a minute and try again. Your details are still here.",C="Couldn't send just now — your details are still here. Try again, or email us at",O="This is taking longer than usual. Your message may still arrive — if you don't hear back, email us at";var T={to:!1,logged:!1};function E(e){return Y(R(h),n).then(function(t){var n=t.data;return t.timeout&&(T.to=!0),t.res&&t.res.ok&&n&&!0===n.ok?"failed"!==n.mail&&"held"!==n.mail?"done":(T.logged=!0,"fb"):t.res&&(429===t.res.status||n&&"rate_limited"===n.error)?"rate":h.hp?"done":e<1?(u("Still sending… retrying — please keep this tab open.",!1),x(),J(i).then(function(){return E(e+1)})):"fb"})}return E(0).then(function(e){return"done"===e?k("done"):"rate"===e?k("err",_,!1):(clearTimeout(m),T.logged?k("done"):T.to?k("warn",O,!0):"undefined"!=typeof navigator&&!1===navigator.onLine?k("err","You appear to be offline — your details are still here. Reconnect and press Try again, or email us at",!0):void k("err",C,!0))}).catch(function(){o.busy&&k("err",C,!0)}),!0},window.GFS_FORM_SEND._req=R,window.addEventListener("click",function(e){var t=e.target,n=t&&t.closest?t.closest("[data-gfs-form]"):null;if(n)if(o.busy){e.preventDefault(),e.stopImmediatePropagation();var r=v("gfs-form-pop");r&&(r.hidden=!1,r.style.display="block")}else V(n,!1);else{var i=t&&t.closest?t.closest("[data-gfs-open]"):null;if(i){e.preventDefault();var a=$(i.getAttribute("data-gfs-open"));setTimeout(function(){z(a,i)},0)}}},!0);var y={sandiego:"San Diego",scotland:"Scotland",kanab:"Kanab, UT",utah:"Kanab, UT",westtexas:"West Texas",ainsa:"Ainsa, Spain",kilkee:"Kilkee, Ireland",ireland:"Kilkee, Ireland",rocksprings:"Rock Springs Uplift",rsu:"Rock Springs Uplift",inyankara:"Inyan Kara",ikf:"Inyan Kara",company:"Company internal"},h=null;window.GFS_FORM_OPEN=function(e){return z("string"==typeof e?$(e):e)},"loading"===document.readyState?document.addEventListener("DOMContentLoaded",ee):setTimeout(ee,0),window.addEventListener("hashchange",Q),document.addEventListener("keydown",function(e){var t=v("gfs-form-pop");if("Tab"===e.key&&t&&!t.hidden&&"none"!==t.style.display){var n=Array.prototype.filter.call(t.querySelectorAll("button,input,textarea,a[href],[tabindex]"),function(e){return e.tabIndex>=0&&!e.disabled&&null!==e.offsetParent});if(n.length){var r=n[0],i=n[n.length-1];t.contains(document.activeElement)?e.shiftKey&&document.activeElement===r?(e.preventDefault(),i.focus()):e.shiftKey||document.activeElement!==i||(e.preventDefault(),r.focus()):(e.preventDefault(),r.focus())}}}),"undefined"!=typeof MutationObserver&&new MutationObserver(function(e,t){var n=v("gfs-form-pop");n&&!n.__gfsObs&&(n.__gfsObs=1,t.disconnect(),new MutationObserver(function(){if(n.hidden&&o.opener&&document.activeElement&&(document.activeElement===document.body||n.contains(document.activeElement)))try{o.opener.focus({preventScroll:!0})}catch(e){}}).observe(n,{attributes:!0,attributeFilter:["hidden"]}))}).observe(document.body,{childList:!0})}function v(e){return document.getElementById(e)}function b(e,t,n){var r=document.createElement(e);return t&&(r.className=t),n&&(r.textContent=n),r}function w(){var e=new Uint8Array(12);try{crypto.getRandomValues(e)}catch(n){for(var t=0;t<12;t++)e[t]=256*Math.random()|0}return Array.prototype.map.call(e,function(e){return("0"+e.toString(16)).slice(-2)}).join("")}function S(e,t){var n=b("a","",e);return n.href="mailto:"+e+(t?"?subject="+encodeURIComponent(t):""),n}function x(e){try{return JSON.parse(sessionStorage.getItem(e)||"null")}catch(e){return null}}function k(e,t){try{sessionStorage.setItem(e,JSON.stringify(t))}catch(e){}}function _(e){var t=e.getAttribute("data-gfs-tier")||"";if(e.hasAttribute("data-gfs-tier-info")){var n=e.closest("[data-gfs-tier-cluster]");t=n&&n.getAttribute("data-gfs-tier-current")||""}else if(!t&&e.classList.contains("cri"))t="crinoid";else if(!t&&e.classList.contains("amm"))t="ammonite";else if(!t){var r=e.querySelector(".gfs-kick"),i=r?(r.textContent||"").trim().toLowerCase():"";t=/^crinoid/.test(i)?"crinoid":/^ammonite/.test(i)?"ammonite":""}return l[t]?t:""}function C(e){var t=e.closest("[data-gfs-tier-cluster]"),n=t&&t.querySelector(".gfs-tier-switch[aria-label]");if(n)return n.getAttribute("aria-label").replace(/\s*experience tier\s*$/i,"").slice(0,60);if(e.closest(".gfs-tier-compare"))return"pricing table";var r=e.closest("[id^='gfs-sq-landing-']"),i=r?r.id.replace("gfs-sq-landing-",""):"";return c[i]||i.slice(0,60)}function O(e,t){if(l[e]){var n=x(a);n&&n.list&&n.list.push||(n={v:1,list:[]});var r=(location.pathname||"/").slice(0,120),i=n.list[n.list.length-1];i&&i.t===l[e]&&i.c===t&&i.p===r||(n.list.push({t:l[e],c:t,p:r,ts:Date.now()}),n.list.length>s&&(n.list=n.list.slice(-s))),n.last=l[e],k(a,n)}}function A(e){var t=e&&e.closest?e.closest(u):null;t&&O(_(t),C(t))}function T(e){try{return new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"}).format(new Date(e))+" CT"}catch(t){return new Date(e).toISOString()}}function E(){var e=x(a),t=[],n={},r=[],i,o,l=e&&e.list&&e.list.slice?e.list.slice(-s):[];for(i=0;i<l.length;i++)o=l[i],!o||"Crinoid"!==o.t&&"Ammonite"!==o.t||t.push({t:o.t,c:String(o.c||"").slice(0,60),p:String(o.p||"").slice(0,120),ts:+o.ts||0});for(i=0;i<t.length;i++)n[t[i].t]=1,t[i].p&&r.indexOf(t[i].p)<0&&r.push(t[i].p);var u=["Crinoid","Ammonite"].filter(function(e){return n[e]}).join(", ");return{"Pricing viewed":u||"None","Pricing last viewed":t.length?t[t.length-1].t:"None","Pricing sequence":t.length?t.map(function(e){return e.t+(e.c?" ("+e.c+")":"")+" "+T(e.ts)+" · "+(e.p||"/")}).join(" → "):"None","Pricing viewed on":r.join(", ")||"None"}}function L(e,t){try{var n=new URL(e,location.href),r=[];return t&&n.searchParams.forEach(function(e,t){/^utm_(source|medium|campaign)$/.test(t)&&r.push(t+"="+encodeURIComponent(e.slice(0,100)))}),(n.origin+n.pathname+(r.length?"?"+r.join("&"):"")).slice(0,300)}catch(e){return""}}function P(){var e=x("gfs_landing")||{},t=String(e.u||""),n={};try{new URL(t||location.href).searchParams.forEach(function(e,t){n[t]=e})}catch(e){}return{_gfs_url:L(location.href,!0),_gfs_landing:t.slice(0,300),_gfs_ref:String(e.r||"").slice(0,300),_gfs_utm_source:String(n.utm_source||"").slice(0,100),_gfs_utm_medium:String(n.utm_medium||"").slice(0,100),_gfs_utm_campaign:String(n.utm_campaign||"").slice(0,100)}}function R(e,t,n){var r=E(),i={},o;for(o in e.payload)"_cc"!==o&&Object.prototype.hasOwnProperty.call(e.payload,o)&&(i[o]=e.payload[o]);for(o in r)Object.prototype.hasOwnProperty.call(i,o)||(i[o]=r[o]);i._gfs_page=e.page||"",i._gfs_sid=e.sid||"",i._gfs_ms=e.ms||0,i._gfs_hp=e.hp||"",i._gfs_v="1";var a=P();for(o in a)i[o]=a[o];return{url:GFS_FORM_ENDPOINT,init:{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(i),signal:t,redirect:"follow",credentials:"omit"}}}function F(){var e=v("gfs-form-pop");if(!e)return null;if(!e.classList.contains("gfs-fx")){e.classList.add("gfs-fx"),e.insertBefore(b("div","gfs-fx-bar"),e.firstChild);var t=b("div","gfs-fx-hp");t.setAttribute("aria-hidden","true");var n=b("input");n.type="text",n.id="gfs-form-website",n.name="website",n.tabIndex=-1,n.autocomplete="off",t.appendChild(n);var r=v("gfs-form-pop-body");r&&r.appendChild(t);var i=b("div","gfs-fx-done");i.setAttribute("tabindex","-1"),i.innerHTML='<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27" fill="#D00000"/><path d="M17 30l8 8 16-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="gfs-fx-course"></div><h3>Thank you</h3><p class="gfs-fx-msg"></p>';var o=b("button","","Close");o.type="button",o.setAttribute("data-gfs-form-close","1"),i.appendChild(o),e.appendChild(i)}return e}function N(e,t){["is-sending","is-warn","is-err","is-done"].forEach(function(t){e.classList.remove(t)}),t&&e.classList.add(t)}function D(e,t){for(var n=e.querySelectorAll(t?"#gfs-form-pop-body input:not([readonly]):not(#gfs-form-website),#gfs-form-pop-body textarea:not([readonly])":"[data-gfs-fx-ro]"),r=0;r<n.length;r++)t?(n[r].setAttribute("data-gfs-fx-ro","1"),n[r].setAttribute("aria-disabled","true"),n[r].readOnly=!0):(n[r].removeAttribute("data-gfs-fx-ro"),n[r].removeAttribute("aria-disabled"),n[r].readOnly=!1)}function q(e,t,n){e&&("busy"===t?(e.disabled=!0,e.setAttribute("aria-busy","true"),e.textContent="",e.appendChild(b("span","gfs-fx-spin")),e.appendChild(b("span","","Sending…"))):(e.removeAttribute("aria-busy"),e.disabled="done"===t,e.textContent=n))}function j(e,t){o.toast&&o.toast.remove();var n=b("div","gfs-fx-toast");n.setAttribute("role","status"),e.forEach(function(e){n.appendChild("string"==typeof e?document.createTextNode(e):e)});var r=b("button","","×");r.type="button",r.setAttribute("aria-label","Dismiss"),r.onclick=function(){n.remove()},n.appendChild(r),document.body.appendChild(n),o.toast=n,t&&setTimeout(function(){n.remove()},t)}function M(e,t){try{if(!e||e.hidden||"none"===e.style.display||"fixed"!==getComputedStyle(e).position)return;var n=window.innerHeight||document.documentElement.clientHeight||480,r=8,i=e.getBoundingClientRect();if(i.bottom>n-r||i.top<r){var o=Math.max(r,n-i.height-r),a=parseFloat(getComputedStyle(e).top)||0;e.style.setProperty("top",Math.round(a+(o-i.top))+"px","important"),e.style.setProperty("bottom","auto","important")}var s=document.documentElement.clientWidth||window.innerWidth||320;if(i.right>s-r||i.left<r){var l=Math.max(r,Math.min(i.left,s-i.width-r)),u=parseFloat(getComputedStyle(e).left)||0;e.style.setProperty("left",Math.round(u+(l-i.left))+"px","important"),e.style.setProperty("right","auto","important")}if(t&&t.getBoundingClientRect&&null!==t.offsetParent){var c=e.getBoundingClientRect(),d=t.getBoundingClientRect();d.bottom>c.bottom-4?e.scrollTop+=d.bottom-c.bottom+12:d.top<c.top&&(e.scrollTop-=c.top-d.top+12)}}catch(e){}}function I(){try{sessionStorage.removeItem(f)}catch(e){}}function U(){var e=x(f);return e&&e.f&&e.ts&&Date.now()-e.ts<p?e:(e&&I(),null)}function G(e,t){var n={};g.forEach(function(t){n[t]=String(e[t]||"").slice(0,4e3)}),n.Version=String(e.Version||"").slice(0,80),k(f,{v:1,k:"private"===e.intent?"private":"interest",c:String(e.course||"").slice(0,120),d:String(e.dates||"").slice(0,120),x:o.contact?1:0,p:(location.pathname||"/").slice(0,120),f:n,sid:t,ts:Date.now()})}function B(e){var t=document.querySelector(".gfs-fx-kept");t&&t.remove();var n=v("gfs-form-pop-body");e&&n&&n.insertBefore(b("p","gfs-fx-kept","We kept your unsent message — check it and press Send."),n.firstChild)}function K(){var e=U(),t=v("gfs-form-course"),n=v("gfs-form-name"),r=v("gfs-form-email");if(!e||!t||!n||n.value||r&&r.value||t.value!==e.c||(o.kind||"interest")!==e.k)return!1;g.forEach(function(t){var n=v(m[t]);n&&e.f[t]&&(n.value=e.f[t])});var i=String(e.f.Version||"").toLowerCase(),a=/^crinoid/.test(i)?v("gfs-form-version-crinoid"):/^ammonite/.test(i)?v("gfs-form-version-ammonite"):null;return!a||a.closest&&a.closest("[hidden]")||(a.checked=!0),e.sid&&(o.sid=e.sid),B(!0),!0}function W(e){var t={},n,r=e.payload.course||"Geology Field School";for(n in e.payload)Object.prototype.hasOwnProperty.call(e.payload,n)&&(t[n]=e.payload[n]);t._subject="Inquiry - "+r,t.intent="contact";var i={};for(n in e)Object.prototype.hasOwnProperty.call(e,n)&&(i[n]=e[n]);return i.payload=t,i}function J(e){return new Promise(function(t){setTimeout(t,e)})}function Y(e,t){var n="undefined"!=typeof AbortController?new AbortController:null,r=!1,i;return n&&(e.init.signal=n.signal,i=setTimeout(function(){r=!0,n.abort()},t)),fetch(e.url,e.init).then(function(e){return e.text().then(function(t){var n=null;try{n=JSON.parse(t)}catch(e){}return{res:e,data:n}},function(){return{res:e,data:null,timeout:r}})}).then(function(e){return clearTimeout(i),e},function(){return clearTimeout(i),{res:null,data:null,timeout:r}})}function V(e,t){o.opener=e,o.opened=Date.now(),o.sid="",o.kind=e&&e.getAttribute("data-gfs-form")||"interest",o.contact=!!t,setTimeout(function(){var e=F();if(e){N(e,""),D(e,!1);var t=v("gfs-form-website");if(t&&(t.value=""),B(!1),o.contact){var n=v("gfs-form-pop-title");n&&(n.textContent="Contact us")}K(),M(e),e.scrollTop=0}},0)}function H(e){e=String(e||"");try{e=e.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}catch(e){}return e.toLowerCase().split(",")[0].trim()}function $(e){var t=/^#?(inquire|contact|register-interest|private)(?:=([a-z0-9-]+))?$/i.exec(String(e||"").trim());if(!t)return null;var n=t[1].toLowerCase(),r=t[2]?y[t[2].toLowerCase().replace(/-/g,"")]:"";return t[2]&&!r&&(r=""),{k:"private"===n?"private":"interest",c:r||"",x:"inquire"===n||"contact"===n?1:0}}function z(e,t){if(!e||"function"!=typeof window.GFS_OPEN_FORM)return!1;if(o.busy){var n=v("gfs-form-pop");return n&&(n.hidden=!1,n.style.display="block"),!0}var r=document.querySelectorAll('[data-gfs-form="'+e.k+'"]'),i=e.c?H(e.c):"",a="private"===e.k?"company internal":"geology field school",s={},l=0,u=null,c=-1,d,f,p,g;for(d=0;d<r.length;d++)p=H(r[d].getAttribute("data-gfs-course")),s[p]||(s[p]=1,l++);for(i||(i=s[a]?a:1===l?Object.keys(s)[0]:""),d=0;d<r.length;d++)f=r[d],f!==h&&H(f.getAttribute("data-gfs-course"))===i&&(g=(f.getClientRects().length&&null!==f.offsetParent?2:0)+(/coming soon/i.test(f.getAttribute("data-gfs-dates")||"")?0:1)+(null!=e.d&&(f.getAttribute("data-gfs-dates")||"")===e.d?4:0),g>c&&(c=g,u=f));var m=u;u&&u.getClientRects().length&&null!==u.offsetParent&&!(f=u.closest&&u.closest(".gfs-cc"))||(h||(h=b("button","gfs-fx-ghost"),h.type="button",h.tabIndex=-1,h.setAttribute("aria-hidden","true"),document.body.appendChild(h)),h.setAttribute("data-gfs-form",e.k),h.setAttribute("data-gfs-course",u?u.getAttribute("data-gfs-course")||"":e.c||("private"===e.k?"":"Geology Field School")),h.setAttribute("data-gfs-dates",u?u.getAttribute("data-gfs-dates")||"":e.d||""),m=h),V(m,e.x),o.opener=t&&t.focus?t:m===h?null:m;try{window.GFS_OPEN_FORM(m)}catch(e){return!1}return!0}function Z(){try{var e=performance.getEntriesByType("navigation")[0],t=e&&e.name||"";return t.indexOf("#")>=0?t.slice(t.indexOf("#")):""}catch(e){return""}}function Q(e){var t=e&&e.newURL?e.newURL.indexOf("#")>=0?e.newURL.slice(e.newURL.indexOf("#")):"":location.hash||Z(),n=$(t);if(!n)return!1;try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}return function e(t){"function"==typeof window.GFS_OPEN_FORM?z(n):t<50&&setTimeout(function(){e(t+1)},100)}(0),!0}function X(){var e=U();if(e&&e.p===(location.pathname||"/").slice(0,120)&&"function"==typeof window.GFS_OPEN_FORM){var t=b("a","gfs-fx-resume","Finish sending");t.href="#",t.setAttribute("role","button"),t.onclick=function(t){t.preventDefault(),o.toast&&o.toast.remove(),setTimeout(function(){z({k:e.k,c:e.c,d:e.d,x:e.x})},0)},j(["You have an unsent message"+(e.c?" ("+e.c+")":"")+". ",t],0)}}function ee(){Q()||setTimeout(X,300)}}();</script>
+<!-- gfs-form-fx:end -->
+
+<!-- gfs-request:begin -->
+<style id="gfs-request-css">
+#gfs-form-pop[data-gfs-req] select{display:block;width:100%;box-sizing:border-box;margin:0 0 .55rem;padding:.55rem .65rem;border:1px solid rgba(11,11,12,.22);border-radius:8px;font:400 .9rem/1.3 Inter,Helvetica Neue,Helvetica,Arial,sans-serif;color:#0B0B0C;background:#fff}
+#gfs-form-pop[data-gfs-req] select:focus{outline:0;border-color:#D00000;box-shadow:0 0 0 3px #FF0000}
+#gfs-form-pop[data-gfs-req] .gfs-req-checks{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .6rem;padding:0;border:0}
+#gfs-form-pop[data-gfs-req] .gfs-req-checks label{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .6rem;border:1px solid rgba(11,11,12,.18);border-radius:999px;font:400 .82rem/1.2 Inter,Helvetica Neue,Helvetica,Arial,sans-serif;color:#0B0B0C;cursor:pointer;background:#fff}
+#gfs-form-pop[data-gfs-req] .gfs-req-checks input{accent-color:#D00000;margin:0}
+#gfs-form-pop[data-gfs-req] .gfs-req-checks label:has(input:checked){border-color:#D00000;background:#F7F7F7}
+#gfs-form-pop[data-gfs-req] .gfs-req-lead{margin:0 0 .7rem;font:400 .86rem/1.45 Inter,Helvetica Neue,Helvetica,Arial,sans-serif;color:#26231F}
+#gfs-form-pop[data-gfs-req] .gfs-req-two{display:grid;grid-template-columns:1fr 1fr;gap:0 .5rem}
+@media (max-width:420px){#gfs-form-pop[data-gfs-req] .gfs-req-two{grid-template-columns:1fr}}
+</style>
+<script>
+/* gfs-request v1 — "Request a 3D model" and "License this dataset" pop-up.
+   Same look and the same sending engine as the site's Register interest form (gfs-form-fx above):
+   one Google Apps Script endpoint, honeypot, time-on-form, retries, saved drafts, "Thank you" panel.
+   Buttons: <button type="button" data-gfs-form="request" data-gfs-course="3D model request">…</button>
+            <button type="button" data-gfs-form="license" data-gfs-course="Dataset license: Aínsa Quarry" data-gfs-site="Aínsa Quarry">…</button>
+   Use on pages WITHOUT the course Register-interest pop-up (Atlas, outcrop pages, a /request page). */
+(function(){
+  if(window.GFS_REQ_READY) return; window.GFS_REQ_READY = 1;
+  var MAIL = String.fromCharCode.apply(null,[99,104,114,105,115,46,111,115,119,97,108,116,64,103,101,111,108,111,103,121,102,105,101,108,100,115,99,104,111,111,108,46,99,111,109]);
+  var KINDS = { request: 1, license: 1, atlas: 1 };
+  var pop = null, els = {}, anchorBtn = null, kind = "request";
+
+  function el(tag, attrs, kids){
+    var n = document.createElement(tag);
+    if(attrs) Object.keys(attrs).forEach(function(k){
+      var v = attrs[k]; if(v == null || v === false) return;
+      if(k === "text"){ n.textContent = v; return; }
+      if(k === "style" && typeof v === "object"){ Object.keys(v).forEach(function(s){ n.style[s] = v[s]; }); return; }
+      n.setAttribute(k, v === true ? "" : String(v));
+    });
+    (kids ? [].concat(kids) : []).forEach(function(c){ if(c != null) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function fieldStyle(){ return { display:"block", width:"100%", boxSizing:"border-box", margin:"0 0 .55rem", padding:".45rem .55rem",
+    border:"1px solid rgba(11,11,12,.22)", borderRadius:"6px", fontFamily:"Inter,Helvetica Neue,Helvetica,Arial,sans-serif", fontSize:"0.9rem", color:"#0B0B0C", background:"#fff" }; }
+  function labelStyle(){ return { display:"block", fontFamily:"Oswald,system-ui,sans-serif", fontSize:"0.68rem", letterSpacing:"0.08em",
+    textTransform:"uppercase", fontWeight:"500", color:"#6B6B6B", margin:"0 0 .2rem" }; }
+  function btnStyle(primary){ return { display:"inline-flex", alignItems:"center", justifyContent:"center", minHeight:"36px", padding:".4rem .85rem",
+    borderRadius:"4px", border: primary ? "0" : "1.5px solid #0B0B0C", background: primary ? "#D00000" : "transparent", color: primary ? "#fff" : "#0B0B0C",
+    fontFamily:"Oswald,system-ui,sans-serif", fontWeight:"500", fontSize:"0.72rem", letterSpacing:"0.04em", textTransform:"uppercase", cursor:"pointer" }; }
+  function lab(forId, text){ return el("label", { "for": forId, text: text, style: labelStyle() }); }
+  function input(id, type, extra){ var a = { id: id, type: type || "text", style: fieldStyle() }; if(extra) Object.keys(extra).forEach(function(k){ a[k] = extra[k]; }); return el("input", a); }
+  function wrap(id, kids){ return el("div", { id: id }, kids); }
+  function select(id, opts){ var s = el("select", { id: id }); opts.forEach(function(o){ s.appendChild(el("option", { value: o, text: o || "Choose…" })); }); return s; }
+  function checks(id, name, opts){
+    var f = el("div", { id: id, class: "gfs-req-checks", role: "group" });
+    opts.forEach(function(o, i){ var cid = id + "-" + i; f.appendChild(el("label", { "for": cid }, [el("input", { type: "checkbox", id: cid, name: name, value: o }), o])); });
+    return f;
+  }
+
+  function ensurePop(){
+    if(pop && pop.isConnected) return pop;
+    var title = el("h3", { id: "gfs-form-pop-title", text: "Request a 3D model", style: { margin: "0 2rem .45rem 0", fontFamily: "Oswald,system-ui,sans-serif", fontWeight: "500", fontSize: "1.15rem", letterSpacing: "0.02em", color: "#0B0B0C" } });
+    var lead = el("p", { class: "gfs-req-lead" });
+    var course = input("gfs-form-course", "text", { readonly: true }); course.readOnly = true;
+    var outcrop = input("gfs-req-outcrop", "text", { placeholder: "e.g. Tabernas Basin channels, Spain", autocomplete: "off" });
+    var where = input("gfs-req-where", "text", { placeholder: "Coordinates, map link or town", autocomplete: "off" });
+    var target = input("gfs-req-target", "text", { placeholder: "Formation or system", autocomplete: "off" });
+    var purpose = select("gfs-req-purpose", ["", "Reservoir analog study", "Training or field course", "Research", "Other"]);
+    var use = select("gfs-req-use", ["", "Interpretation in VRGS or similar", "Reservoir or geomodel building", "Training", "Research", "Other"]);
+    var timing = input("gfs-form-timing", "text", { placeholder: "e.g. before Q3 2027" });
+    var seats = input("gfs-req-seats", "text", { placeholder: "e.g. 3 geoscientists, one team" });
+    var wants = checks("gfs-req-wants", "gfs-req-wants", ["Atlas page and technical write-up", "Full-resolution dataset license", "Interpretation support", "Exclusive access for a period"]);
+    var company = input("gfs-form-company", "text", { autocomplete: "organization" });
+    var nameIn = input("gfs-form-name", "text", { autocomplete: "name" });
+    var emailIn = input("gfs-form-email", "email", { autocomplete: "email" });
+    var noteLabel = lab("gfs-form-note", "Note");
+    var note = el("textarea", { id: "gfs-form-note", placeholder: "Anything else we should know", style: Object.assign(fieldStyle(), { minHeight: "4rem", resize: "vertical" }) });
+    var submit = el("button", { type: "button", text: "Send", "data-gfs-form-submit": "1", style: btnStyle(true) });
+    var cancel = el("button", { type: "button", text: "Cancel", "data-gfs-form-close": "1", style: btnStyle(false) });
+    var close = el("button", { type: "button", text: "×", "data-gfs-form-close": "1", "aria-label": "Close", style: { position: "absolute", top: "0.35rem", right: "0.45rem", width: "2rem", height: "2rem", border: "0", background: "transparent", fontSize: "1.4rem", lineHeight: "1", cursor: "pointer", color: "#0B0B0C" } });
+    var outW = wrap("gfs-req-outcrop-wrap", [lab("gfs-req-outcrop", "Outcrop or area"), outcrop]);
+    var whereW = wrap("gfs-req-where-wrap", [lab("gfs-req-where", "Location"), where]);
+    var targetW = wrap("gfs-req-target-wrap", [lab("gfs-req-target", "Target unit (optional)"), target]);
+    var purposeW = wrap("gfs-req-purpose-wrap", [lab("gfs-req-purpose", "Purpose"), purpose]);
+    var useW = wrap("gfs-req-use-wrap", [lab("gfs-req-use", "Intended use"), use]);
+    var timingW = wrap("gfs-form-timing-wrap", [lab("gfs-form-timing", "Timeline (optional)"), timing]);
+    var seatsW = wrap("gfs-req-seats-wrap", [lab("gfs-req-seats", "Users (optional)"), seats]);
+    var wantsW = wrap("gfs-req-wants-wrap", [el("label", { text: "What you need", style: labelStyle() }), wants]);
+    var body = el("div", { id: "gfs-form-pop-body" }, [
+      lead, lab("gfs-form-course", "Request"), course,
+      outW, el("div", { class: "gfs-req-two" }, [whereW, targetW]),
+      el("div", { class: "gfs-req-two" }, [purposeW, useW, timingW, seatsW]),
+      wantsW,
+      lab("gfs-form-company", "Company"), company,
+      el("div", { class: "gfs-req-two" }, [wrap("gfs-req-name-wrap", [lab("gfs-form-name", "Name"), nameIn]), wrap("gfs-req-email-wrap", [lab("gfs-form-email", "Email"), emailIn])]),
+      noteLabel, note,
+      el("div", { style: { display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "0.7rem", alignItems: "center" } }, [submit, cancel])
+    ]);
+    pop = el("div", { id: "gfs-form-pop", class: "gfs-form-pop", "data-gfs-req": "1", role: "dialog", "aria-modal": "true", "aria-labelledby": "gfs-form-pop-title" }, [close, title, body]);
+    pop.hidden = true; pop.style.display = "none";
+    els = { title: title, lead: lead, course: course, outcrop: outcrop, outW: outW, where: where, whereW: whereW, target: target, targetW: targetW,
+      purpose: purpose, purposeW: purposeW, use: use, useW: useW, timing: timing, seats: seats, seatsW: seatsW, wants: wants, wantsW: wantsW,
+      company: company, name: nameIn, email: emailIn, note: note, noteLabel: noteLabel, submit: submit, status: null };
+    pop.addEventListener("input", function(){ if(els.status && !els.status.hidden && els.status.style.color !== "#0B0B0C") setStatus("", false); });
+    pop.addEventListener("change", function(){ if(els.status && !els.status.hidden && els.status.style.color !== "#0B0B0C") setStatus("", false); });
+    try { document.body.appendChild(pop); } catch(e){}
+    return pop;
+  }
+
+  function shell(){
+    var s = pop.style;
+    s.position = "fixed"; s.zIndex = "2147483646"; s.margin = "0"; s.transform = "none"; s.background = "#fff"; s.color = "#0B0B0C";
+    s.border = "1px solid rgba(11,11,12,.16)"; s.borderRadius = "10px"; s.boxShadow = "0 14px 40px rgba(11,11,12,.22)"; s.padding = ".9rem 1rem 1rem";
+    s.width = "min(440px, calc(100vw - 1.5rem))"; s.minWidth = "280px"; s.maxWidth = "calc(100vw - 1.5rem)"; s.maxHeight = "calc(100vh - 16px)";
+    s.overflowY = "auto"; s.boxSizing = "border-box"; s.pointerEvents = "auto"; s.display = "block";
+    try { s.setProperty("right", "auto", "important"); s.setProperty("bottom", "auto", "important"); } catch(e){}
+  }
+  function place(btn){
+    if(!pop) return; shell();
+    var pad = 8, vw = window.innerWidth || 360, vh = window.innerHeight || 600, w = pop.offsetWidth || 440, h = pop.offsetHeight || 520;
+    var r = btn && btn.getClientRects().length ? btn.getBoundingClientRect() : null, left, top;
+    if(!r || vw < 560){ left = (vw - w) / 2; top = Math.max(pad, (vh - h) / 2); }
+    else { left = r.left; top = r.bottom + pad; if(top + h > vh - pad){ var above = r.top - h - pad; top = above >= pad ? above : Math.max(pad, vh - h - pad); } }
+    left = Math.min(Math.max(pad, left), Math.max(pad, vw - w - pad));
+    top = Math.min(Math.max(pad, top), Math.max(pad, vh - h - pad));
+    try { pop.style.setProperty("left", Math.round(left) + "px", "important"); pop.style.setProperty("top", Math.round(top) + "px", "important"); }
+    catch(e){ pop.style.left = Math.round(left) + "px"; pop.style.top = Math.round(top) + "px"; }
+  }
+  function closeForm(){ if(!pop) return; pop.hidden = true; pop.style.display = "none"; pop.style.visibility = ""; anchorBtn = null; }
+  function setStatus(text, isErr){
+    if(!els.status){
+      els.status = el("p", { id: "gfs-form-status", role: "status", style: { margin: "0.55rem 0 0", fontSize: "0.88rem", lineHeight: "1.35" } });
+      els.submit.parentNode.parentNode.insertBefore(els.status, els.submit.parentNode);
+    }
+    els.status.style.color = isErr ? "#D00000" : "#0B0B0C";
+    els.status.textContent = text || ""; els.status.hidden = !text;
+  }
+
+  function openForm(k, btn){
+    ensurePop(); anchorBtn = btn; kind = KINDS[k] ? k : "request";
+    var acc = kind === "atlas", lic = kind === "license" || acc;
+    var site = (btn && btn.getAttribute("data-gfs-site")) || "";
+    var course = (btn && btn.getAttribute("data-gfs-course")) || (acc ? "Full 3D Outcrop Atlas early access" : lic ? "Dataset license" + (site ? ": " + site : "") : "3D model request");
+    els.course.value = course;
+    [els.outcrop, els.where, els.target, els.timing, els.seats, els.company, els.name, els.email, els.note].forEach(function(i){ i.value = ""; });
+    els.purpose.value = ""; els.use.value = "";
+    Array.prototype.forEach.call(els.wants.querySelectorAll("input"), function(c){ c.checked = false; });
+    if(els.submit){ els.submit.disabled = false; els.submit.textContent = "Send"; }
+    if(els.status) setStatus("", false);
+    els.title.textContent = acc ? "Get the full 3D Outcrop Atlas" : lic ? "License this dataset" : "Request a 3D model";
+    els.lead.textContent = acc
+      ? "The full 3D Outcrop Atlas adds technical descriptions, notes for petroleum geologists, reservoir engineers, geophysicists, hydrogeologists and geothermal teams, key numbers and the full reference list for every outcrop. Leave your details and we'll tell you when it opens."
+      : lic
+      ? "Full-resolution drone data for interpretation at your workstation (we recommend VRGS). Tell us who will use it and we'll send terms and a quote."
+      : "Need an analog we haven't flown? We fly it and handle the permits. Tell us where and why.";
+    els.outW.hidden = lic; els.whereW.hidden = lic; els.targetW.hidden = lic; els.purposeW.hidden = lic; els.wantsW.hidden = lic;
+    els.useW.hidden = !lic; els.seatsW.hidden = !lic || acc;
+    var ll = btn && btn.getAttribute("data-gfs-ll"); if(ll && !lic) els.where.value = ll;
+    var oc = btn && btn.getAttribute("data-gfs-outcrop"); if(oc && !lic) els.outcrop.value = oc;
+    els.noteLabel.textContent = lic ? "Note (optional)" : "Note (optional)";
+    if(pop.parentNode !== document.body) document.body.appendChild(pop);
+    shell(); pop.style.visibility = "hidden"; pop.hidden = false; place(btn);
+    requestAnimationFrame(function(){ place(btn); pop.style.visibility = ""; var f = lic ? els.company : els.outcrop; try { f.focus({ preventScroll: true }); } catch(e){} });
+  }
+
+  function submitForm(){
+    var v = function(i){ return (i.value || "").trim(); };
+    var acc = kind === "atlas", lic = kind === "license" || acc;
+    var name = v(els.name), email = v(els.email), company = v(els.company), course = v(els.course);
+    var outcrop = v(els.outcrop), where = v(els.where), target = v(els.target), timing = v(els.timing), seats = v(els.seats), note = v(els.note);
+    var purpose = els.purpose.value, use = els.use.value;
+    var wants = Array.prototype.filter.call(els.wants.querySelectorAll("input"), function(c){ return c.checked; }).map(function(c){ return c.value; }).join("; ");
+    if(!lic && !outcrop && !where){ els.outcrop.focus(); setStatus("Tell us the outcrop or where it is.", true); return; }
+    if(lic && !acc && !company){ els.company.focus(); setStatus("Company is required for a license.", true); return; }
+    if(!name || !email){ (name ? els.email : els.name).focus(); setStatus("Name and email are required.", true); return; }
+    var lines = acc
+      ? ["Request: full 3D Outcrop Atlas access" + (course && course !== "Full 3D Outcrop Atlas early access" ? " (" + course + ")" : ""), "Intended use: " + (use || "(not stated)"), "Company: " + (company || "(not stated)")]
+      : lic
+      ? ["Dataset: " + (course.replace(/^Dataset license:?\s*/, "") || "(not stated)"), "Intended use: " + (use || "(not stated)"), "Users: " + (seats || "(not stated)"), "Company: " + company]
+      : ["Outcrop or area: " + (outcrop || "(not stated)"), "Location: " + (where || "(not stated)"), "Target unit: " + (target || "(not stated)"),
+         "Purpose: " + (purpose || "(not stated)"), "Timeline: " + (timing || "(not stated)"), "What they need: " + (wants || "(not stated)"), "Company: " + (company || "(not stated)")];
+    var payload = {
+      _subject: acc ? "Full 3D Outcrop Atlas early access" + (company ? " - " + company : "") : lic ? "Dataset license - " + (course.replace(/^Dataset license:?\s*/, "") || "Geology Field School") : "3D model request - " + (outcrop || where || "new outcrop"),
+      _template: "table", _captcha: "false", _replyto: email,
+      name: name, email: email, company: company, note: lines.join("\n") + (note ? "\n\nNote:\n" + note : ""),
+      preferred_timing: timing, course: course, dates: "",
+      intent: acc ? "atlas" : lic ? "license" : "request", ask: acc ? "atlas" : lic ? "license" : "model",
+      outcrop: outcrop, location: where, target_unit: target, purpose: purpose, deliverables: wants, intended_use: use, users: seats,
+      source: "geologyfieldschool.com " + (location.pathname || "/") + " " + (acc ? "full 3D Outcrop Atlas" : lic ? "license" : "model request") + " popup"
+    };
+    if(window.GFS_FORM_SEND && window.GFS_FORM_SEND({ els: els, payload: payload, mail: MAIL, page: acc ? "gfs-atlas" : lic ? "gfs-license" : "gfs-request", status: setStatus })) return;
+    setStatus("Couldn't send just now. Please email us at " + MAIL + ".", true);
+  }
+
+  window.GFS_OPEN_REQUEST = function(btn){ openForm(btn && btn.getAttribute("data-gfs-form"), btn); return false; };
+  window.addEventListener("click", function(e){
+    var t = e.target; if(!t || !t.closest) return;
+    var btn = t.closest("[data-gfs-form]");
+    if(btn && KINDS[btn.getAttribute("data-gfs-form")]){
+      e.preventDefault(); e.stopPropagation(); try { e.stopImmediatePropagation(); } catch(x){}
+      openForm(btn.getAttribute("data-gfs-form"), btn); return;
+    }
+    if(!pop || pop.hidden) return;
+    var inPop = t.closest("#gfs-form-pop[data-gfs-req]");
+    if(inPop && t.closest("[data-gfs-form-close]")){ e.preventDefault(); closeForm(); return; }
+    if(inPop && t.closest("[data-gfs-form-submit]")){ e.preventDefault(); e.stopPropagation(); submitForm(); return; }
+    if(!inPop && !t.closest(".gfs-fx-toast")) closeForm();
+  }, true);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && pop && !pop.hidden) closeForm(); });
+  window.addEventListener("resize", function(){ if(pop && !pop.hidden) place(anchorBtn); });
+})();
+</script>
+<!-- gfs-request:end -->

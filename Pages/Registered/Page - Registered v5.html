@@ -1,0 +1,295 @@
+<!-- Geology Field School — Registered · v5 · 2026-12-03 -->
+<!-- Page title: Registered -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+<div id="gfs-sq-registered" data-gfs-pasty-version="5">
+  <style>
+    #gfs-sq-registered,
+    #gfs-sq-registered *,
+    #gfs-sq-registered *::before,
+    #gfs-sq-registered *::after{box-sizing:border-box}
+
+    #gfs-sq-registered{
+      --gfs-red:#D00000;
+      --gfs-red-dark:#A30000;
+      --gfs-ink:#0B0B0C;
+      --gfs-grey:#6B6B6B;
+      --gfs-line:rgba(11,11,12,.16);
+      --gfs-soft:#F7F7F7;
+      --gfs-tint:#F7F7F7;
+      --gfs-display:"Oswald",system-ui,sans-serif;
+      --gfs-body:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+      width:100%;
+      max-width:760px;
+      margin:0 auto;
+      padding:clamp(1.75rem,5vw,3.25rem) clamp(1rem,3.5vw,1.75rem);
+      background:#FFFFFF;
+      color:var(--gfs-ink);
+      font-family:var(--gfs-body);
+      font-size:16px;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    #gfs-sq-registered .gfs-reg-kicker{
+      margin:0 0 .65rem;
+      color:var(--gfs-red);
+      font-family:var(--gfs-display);
+      font-size:.78rem;
+      font-weight:600;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    #gfs-sq-registered .gfs-reg-title{
+      margin:0 0 .5rem;
+      font-family:var(--gfs-display);
+      font-size:clamp(1.7rem,4.5vw,2.25rem);
+      font-weight:500;
+      letter-spacing:.02em;
+      line-height:1.15;
+      text-transform:uppercase;
+    }
+
+    #gfs-sq-registered .gfs-reg-lede{
+      margin:0 0 1.75rem;
+      color:var(--gfs-grey);
+      font-size:1.02rem;
+      max-width:38rem;
+    }
+
+    #gfs-sq-registered .gfs-reg-card{
+      border:1px solid var(--gfs-line);
+      border-radius:12px;
+      background:#fff;
+      padding:clamp(1.15rem,3vw,1.55rem);
+      margin:0 0 1.15rem;
+      box-shadow:0 6px 22px rgba(11,11,12,.05);
+    }
+
+    #gfs-sq-registered .gfs-reg-card h2{
+      margin:0 0 .85rem;
+      font-family:var(--gfs-display);
+      font-size:1.15rem;
+      font-weight:500;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--gfs-ink);
+    }
+
+    #gfs-sq-registered .gfs-reg-steps,
+    #gfs-sq-registered .gfs-reg-list,
+    #gfs-sq-registered .gfs-reg-check{
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+
+    #gfs-sq-registered .gfs-reg-steps li,
+    #gfs-sq-registered .gfs-reg-list li,
+    #gfs-sq-registered .gfs-reg-check li{
+      position:relative;
+      padding:.4rem 0 .4rem 1.85rem;
+      font-size:.95rem;
+    }
+
+    #gfs-sq-registered .gfs-reg-steps li{
+      counter-increment:gfsstep;
+    }
+
+    #gfs-sq-registered .gfs-reg-steps{
+      counter-reset:gfsstep;
+    }
+
+    #gfs-sq-registered .gfs-reg-steps li::before{
+      content:counter(gfsstep);
+      position:absolute;
+      left:0;top:.35rem;
+      width:1.35rem;height:1.35rem;
+      border-radius:50%;
+      background:var(--gfs-red);
+      color:#fff;
+      font-family:var(--gfs-display);
+      font-size:.72rem;
+      font-weight:600;
+      letter-spacing:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      line-height:1;
+    }
+
+    #gfs-sq-registered .gfs-reg-list li::before,
+    #gfs-sq-registered .gfs-reg-check li::before{
+      content:"";
+      position:absolute;
+      left:.2rem;top:.78rem;
+      width:.45rem;height:.45rem;
+      border-radius:50%;
+      background:var(--gfs-red);
+    }
+
+    #gfs-sq-registered .gfs-reg-access{
+      margin:1rem 0 0;
+      padding:.7rem .95rem;
+      border-left:3px solid var(--gfs-red);
+      background:var(--gfs-tint);
+      font-size:.9rem;
+    }
+
+    #gfs-sq-registered .gfs-reg-contact{
+      font-size:.95rem;
+    }
+
+    #gfs-sq-registered .gfs-reg-contact a{
+      color:var(--gfs-red);
+      font-weight:600;
+    }
+
+    #gfs-sq-registered .gfs-reg-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.65rem;
+      margin:1.5rem 0 0;
+    }
+
+    #gfs-sq-registered .gfs-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:.75rem 1.2rem;
+      border-radius:999px;
+      font-family:var(--gfs-display);
+      font-size:.92rem;
+      font-weight:500;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      text-decoration:none;
+      border:1.5px solid transparent;
+      transition:background .15s ease,color .15s ease,border-color .15s ease;
+    }
+
+    #gfs-sq-registered .gfs-btn-primary{
+      background:var(--gfs-red);
+      color:#fff;
+    }
+
+    #gfs-sq-registered .gfs-btn-primary:hover{
+      background:var(--gfs-red-dark);
+      color:#fff;
+    }
+
+    #gfs-sq-registered .gfs-btn-ghost{
+      background:transparent;
+      color:var(--gfs-ink);
+      border-color:var(--gfs-ink);
+    }
+
+    #gfs-sq-registered .gfs-btn-ghost:hover{
+      background:var(--gfs-red);
+      border-color:var(--gfs-red);
+      color:#fff;
+    }
+
+    #gfs-sq-registered .gfs-reg-note{
+      margin:1.25rem 0 0;
+      color:var(--gfs-grey);
+      font-size:.85rem;
+    }
+
+    #gfs-sq-registered .gfs-reg-version{
+      margin:1.75rem 0 0;
+      text-align:center;
+      color:var(--gfs-grey);
+      font-size:.72rem;
+      letter-spacing:.04em;
+    }
+
+    #gfs-sq-registered #gfs-reg-paid-banner{
+      display:none;
+      margin:0 0 1.25rem;
+      padding:.75rem 1rem;
+      border-radius:8px;
+      background:#EDEBE8;
+      border:1px solid #0E7A3B;
+      color:#0E7A3B;
+      font-size:.92rem;
+    }
+
+    #gfs-sq-registered #gfs-reg-paid-banner.is-on{display:block}
+  </style>
+
+  <p class="gfs-reg-kicker">Geology Field School</p>
+  <h1 class="gfs-reg-title">You’re registered</h1>
+  <p class="gfs-reg-lede">Thank you. Payment received — or your seat is confirmed. Save the confirmation email when it arrives, and use the checklist below to prepare.</p>
+
+  <div id="gfs-reg-paid-banner" role="status">Payment received. A confirmation email is on its way to the address you used at checkout.</div>
+
+  <section class="gfs-reg-card" aria-labelledby="gfs-reg-next-h">
+    <h2 id="gfs-reg-next-h">What happens next</h2>
+    <ol class="gfs-reg-steps">
+      <li><strong>Confirmation email</strong> — course name, amount, and a link back to this page. Save it for your records.</li>
+      <li><strong>Calendar hold</strong> — block the course week on your calendar once dates are confirmed for your seat.</li>
+      <li><strong>Logistics packet</strong> — closer to the start date you’ll receive lodging, meeting point, and day-by-day field notes.</li>
+      <li><strong>Course website access</strong> — opens <strong>1 month before</strong> the course start date and remains available for <strong>3 months</strong>.</li>
+      <li><strong>Company PO / wire</strong> — if your organization pays by purchase order or wire instead of card, <a href="https://www.geologyfieldschool.com/#inquire">send us a note through the site form</a> and we’ll send instructions.</li>
+    </ol>
+    <p class="gfs-reg-access"><strong>Access reminder:</strong> course website, 3D models, technical materials, and field tools open <strong>1 month before</strong> the course start date and stay available for <strong>3 months</strong>.</p>
+  </section>
+
+  <section class="gfs-reg-card" aria-labelledby="gfs-reg-expect-h">
+    <h2 id="gfs-reg-expect-h">What to expect</h2>
+    <ul class="gfs-reg-list">
+      <li>Lodging, breakfasts, field lunches, and ground transport are typically included in the public package (see your course page for exact inclusions).</li>
+      <li><strong>Flights are not included</strong> — book your own travel to/from the course gateway airport.</li>
+      <li>A safety briefing and field protocols are part of every Geology Field School week.</li>
+      <li>Materials and 3D models are delivered on the course website (access timing above).</li>
+      <li>Field instruction is led by the published course instructors; Geology Field School runs logistics and field safety.</li>
+    </ul>
+  </section>
+
+  <section class="gfs-reg-card" aria-labelledby="gfs-reg-prep-h">
+    <h2 id="gfs-reg-prep-h">Prep checklist</h2>
+    <ul class="gfs-reg-check">
+      <li>Valid passport or government ID if your travel requires it</li>
+      <li>Travel insurance is optional but worth considering for international or multi-leg trips</li>
+      <li>Field clothes, sturdy closed-toe boots, sun protection, and layers for coastal or upland weather</li>
+      <li>Laptop or tablet if you plan to work with course models and materials on site</li>
+      <li>Personal medications and any items you normally travel with — this is not medical advice; pack what you know you need</li>
+    </ul>
+  </section>
+
+  <section class="gfs-reg-card" aria-labelledby="gfs-reg-contact-h">
+    <h2 id="gfs-reg-contact-h">Contact</h2>
+    <p class="gfs-reg-contact">Questions, PO / wire, or seating changes — through the site form only:<br/>
+      <a href="https://www.geologyfieldschool.com/#inquire">Send us a note</a>
+    </p>
+    <p class="gfs-reg-note">We reply in writing. Please do not expect a phone call.</p>
+  </section>
+
+  <div class="gfs-reg-actions">
+    <a class="gfs-btn gfs-btn-primary" href="/#courses">All courses</a>
+    <a class="gfs-btn gfs-btn-ghost" href="/sandiego">San Diego course</a>
+  </div>
+
+
+  <script>
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search || "");
+    if (q.get("paid") === "1") {
+      var banner = document.getElementById("gfs-reg-paid-banner");
+      if (banner) {
+        var course = q.get("course");
+        if (course) {
+          banner.textContent = "Payment received for " + course + ". A confirmation email is on its way to the address you used at checkout.";
+        }
+        banner.classList.add("is-on");
+      }
+    }
+  } catch (e) { /* ignore */ }
+})();
+  </script>
+</div>

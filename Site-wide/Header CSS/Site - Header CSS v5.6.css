@@ -1,0 +1,758 @@
+/* ============================================================================
+   Geology Field School: site header, back-to-top button, page docking   v5.6
+   Install: Design > Custom CSS. Replace the old "GFS HEADER v4.8" block and the
+   old #gfs-back-to-top rules with this. Works together with footer-injection.html.
+
+   Written to be safe for Squarespace's LESS compiler:
+   no "/" inside values, no calc() maths (the two that remain are escaped).
+   Rollback: delete everything from START to END.
+
+   v5.4.1 (2026-11-19): blur value escaped for Squarespace's LESS compiler (v5.4 failed to compile).
+   v5.4 (2026-11-19): menu reads Courses (with dates), Explore, Why us, E-Rocks (Community tag);
+   no index numbers; For Participants is a person icon on the right; smaller social icons.
+   v5.3 (2026-11-08): the E-Rocks logo in the menu is 20% smaller (same artwork and purple) so it sits at the
+   size of the other menu items; set --gfs-er-h to change it (16px; 14.5px on a narrow desktop; 20px in the phone menu).
+   v5.1 (2026-11-05): version bump with the rebuilt footer script and logo strip. Page docking
+   no longer lists the retired Safety page (it became /why-us). Nothing else changed in the look.
+   ========================================================================== */
+/* ==== GFS HEADER v5.4 START ==== */
+
+/* ---------------------------------------------------------------------------
+   1. Tokens (brand colours and fonts live here and nowhere else)
+   ------------------------------------------------------------------------ */
+:root {
+  --gfs-hdr-red: #D00000;
+  --gfs-hdr-red-dk: #A30000;
+  --gfs-hdr-ink: #0B0B0C;
+  --gfs-hdr-text: #26231F;
+  --gfs-hdr-muted: #6B6B6B;
+  --gfs-hdr-purple: #551A8B;
+  --gfs-hdr-purple-lt: #8146B9;
+  --gfs-hdr-line: rgba(11,11,12,.12);
+  --gfs-hdr-chip: rgba(255,255,255,.60);
+  --gfs-hdr-chip-hi: rgba(255,255,255,.85);
+  --gfs-hdr-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gfs-hdr-display: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --gfs-hdr-h: 68px;           /* bottom edge of the bar; the footer script keeps it exact */
+  --gfs-er-h: 16px;            /* height of the E-Rocks logo in the menu bar (the logo keeps its proportions) */
+  --gfs-hdr-ease: cubic-bezier(.25, .8, .25, 1);
+}
+@media (max-width: 799px) { :root { --gfs-hdr-h: 58px; } }
+
+/* E-Rocks logo: arch mark + wordmark (images from your v4.8 CSS). If either is set to "none",
+   the tab shows the word E-Rocks in purple instead. */
+:root {
+  --gfs-er-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32.3 249 1677.4 683.2'%3E%3Cg fill='%23551A8B'%3E%3Cpath fill-rule='evenodd' d='M0 900L1612.9 900L1611.6 887C1537.8 869.4 1484.4 828.2 1419.2 787.9C1327.8 731.3 1227.3 676.9 1117.9 669.8C975.1 660.6 804.7 715.1 673.9 767.8C613.7 792.1 528.6 829.3 481.6 849.1C477.1 851 471.7 852.4 466.8 852.8C433.4 855.3 407.7 832.9 380.7 817C354.6 801.7 326.6 789.7 297.3 782.3C222 763.3 145.4 770.6 82.1 817.4C53.4 838.5 30.2 865.6 1.3 886.4L0 900Z'/%3E%3Cpath d='M1101.9 285.3L1101.4 284.2L1100.7 283.3L1099.9 282.5L1098.9 281.9L1098.3 281.6L1097.2 281.4L1096.6 281.3L1095.4 281.4L1094.2 281.6L1093.7 281.9L1092.7 282.5L1092.2 282.9L1091.8 283.3L1091.1 284.2L1090.6 285.3L1090.4 285.9L1073.1 409.7L1027.4 378L1026.3 377.5L1025.7 377.4L1024.5 377.2L1023.3 377.4L1022.2 377.7L1021.1 378.2L1020.6 378.6L1019.8 379.4L1019.1 380.4L1018.7 381.5L1018.5 382.7L1018.5 383.9L1018.7 385.1L1018.9 385.6L1019.5 386.7L1050.9 431.9L927.6 449.1L926.5 449.4L925.4 449.9L924.5 450.6L924 451L923.3 452L922.8 453.1L922.5 454.2L922.5 454.8L922.5 456L922.8 457.1L923.1 457.7L923.7 458.7L924.5 459.6L925.4 460.3L926.5 460.8L927.6 461L1050.9 478.3L1019.2 524L1018.7 525.1L1018.5 526.3L1018.4 526.9L1018.5 528.1L1018.9 529.2L1019.4 530.3L1020.2 531.2L1021.1 531.9L1022.2 532.5L1022.7 532.7L1023.9 532.9L1025.1 532.9L1026.3 532.7L1027.4 532.2L1027.9 531.9L1073.1 500.4L1090.3 623.7L1090.6 624.9L1091.1 625.9L1091.4 626.4L1092.2 627.3L1093.2 628L1094.2 628.5L1095.4 628.8L1096 628.9L1097.2 628.8L1098.3 628.5L1098.9 628.3L1099.9 627.7L1100.7 626.9L1101.4 625.9L1101.9 624.9L1102.2 623.7L1119.5 500.4L1165.2 532.2L1166.3 532.7L1167.5 532.9L1168.1 532.9L1169.2 532.8L1170.4 532.5L1171.4 531.9L1172.4 531.2L1173.1 530.3L1173.7 529.2L1173.9 528.6L1174.1 527.5L1174.1 526.3L1173.8 525.1L1173.6 524.6L1173 523.5L1141.6 478.3L1264.9 461L1265.5 460.9L1266.6 460.5L1267.6 459.9L1268.5 459.1L1269.2 458.2L1269.7 457.1L1270 456L1270.1 455.4L1270 454.2L1269.7 453.1L1269.2 452L1268.5 451L1267.6 450.3L1266.6 449.7L1265.5 449.3L1264.9 449.1L1141.6 431.9L1173.4 386.2L1173.6 385.6L1174 384.5L1174.1 383.3L1174 382.1L1173.7 381L1173.1 379.9L1172.4 379L1171.4 378.2L1170.4 377.7L1169.8 377.5L1169.2 377.4L1168.1 377.2L1166.9 377.4L1165.7 377.7L1164.7 378.3L1119.5 409.7L1102.2 286.5Z'/%3E%3C/g%3E%3C/svg%3E");
+  --gfs-er-word: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -13.2 1633.7 317.4'%3E%3Cg fill='%23551A8B'%3E%3Cpath d='M205.6 300H0V0H205.6V60H60V120.1H158.6V180.1H60V240H205.6ZM412.8 120.1V177H237V120.1ZM526.2 60V180.1H586.2Q598.5 180.1 609.4 175.4Q620.3 170.7 628.5 162.6Q636.6 154.4 641.3 143.4Q646 132.4 646 120.1Q646 107.7 641.3 96.8Q636.6 85.8 628.5 77.6Q620.3 69.5 609.4 64.7Q598.5 60 586.2 60ZM526.2 300H466.1V0H586.2Q602.7 0 618 4.3Q633.3 8.6 646.5 16.4Q659.8 24.3 670.8 35.3Q681.8 46.2 689.6 59.6Q697.5 73 701.8 88.3Q706.1 103.6 706.1 120.1Q706.1 135.6 702.2 150.2Q698.3 164.9 691.1 178Q683.9 191.2 673.4 202.3Q663 213.4 650 221.5L683.3 300H619.5L593.3 239.5L526.2 240ZM953.3 186Q953.3 211.1 944.4 232.7Q935.4 254.4 919.9 270.2Q904.4 286 883.6 295.1Q862.8 304.2 838.9 304.2Q815.3 304.2 794.5 295.1Q773.6 286 758.1 270.2Q742.5 254.4 733.5 232.7Q724.5 211.1 724.5 186Q724.5 160.5 733.5 138.7Q742.5 116.9 758.1 101.2Q773.6 85.4 794.5 76.4Q815.3 67.4 838.9 67.4Q862.8 67.4 883.6 75.8Q904.4 84.3 919.9 99.9Q935.4 115.5 944.4 137.3Q953.3 159.2 953.3 186ZM895.8 186Q895.8 172.2 891.3 161Q886.8 149.8 879.1 141.7Q871.3 133.7 861 129.4Q850.6 125.1 838.9 125.1Q827.2 125.1 816.8 129.4Q806.5 133.7 798.8 141.7Q791.2 149.8 786.8 161Q782.4 172.2 782.4 186Q782.4 199 786.8 210Q791.2 221.1 798.8 229.3Q806.5 237.4 816.8 242.2Q827.2 246.9 838.9 246.9Q850.6 246.9 861 242.5Q871.3 238.1 879.1 230.1Q886.8 222.2 891.3 210.9Q895.8 199.6 895.8 186ZM1180.8 120.5 1138.9 162.6Q1135.8 153.8 1130.3 146.8Q1124.9 139.7 1118.1 134.9Q1111.3 130.1 1103.3 127.6Q1095.4 125.1 1087 125.1Q1075.3 125.1 1065 129.9Q1054.6 134.7 1047 143.4Q1039.3 152.1 1034.9 164Q1030.5 175.9 1030.5 190.4Q1030.5 202.1 1034.9 212.3Q1039.3 222.6 1047 230.3Q1054.6 238.1 1065 242.5Q1075.3 246.9 1087 246.9Q1095.4 246.9 1103.1 244.6Q1110.9 242.3 1117.7 238Q1124.5 233.7 1129.8 227.5Q1135.1 221.3 1138.5 213.8L1180.3 255.9Q1172.4 267.2 1162 276.2Q1151.7 285.1 1139.6 291.4Q1127.6 297.7 1114.3 300.9Q1101 304.2 1087 304.2Q1063.4 304.2 1042.6 295.3Q1021.8 286.4 1006.2 270.9Q990.6 255.4 981.6 234.7Q972.6 214 972.6 190.4Q972.6 164.6 981.6 142.3Q990.6 119.9 1006.2 103.2Q1021.8 86.6 1042.6 77Q1063.4 67.4 1087 67.4Q1101 67.4 1114.5 70.9Q1128 74.5 1140.3 81.3Q1152.5 88.1 1162.9 97.9Q1173.2 107.7 1180.8 120.5ZM1266.1 300H1208.6V-13.2H1266.1V184.3L1351.3 76.4H1416.9L1342.7 169.7L1416.9 300H1351.3L1305.9 218.6L1266.1 271.3ZM1562.6 300H1432V243.1H1562.6Q1568.4 243.1 1572.6 238.9Q1576.8 234.7 1576.8 228.9Q1576.8 222.8 1572.6 220.9Q1568.4 219 1562.6 219H1503.1Q1488.3 219 1475.3 213.4Q1462.3 207.7 1452.7 198Q1443.1 188.3 1437.6 175.3Q1432 162.3 1432 147.5Q1432 132.6 1437.6 119.7Q1443.1 106.7 1452.7 97.1Q1462.3 87.4 1475.3 81.9Q1488.3 76.4 1503.1 76.4H1618.8V133.3H1503.1Q1497.3 133.3 1493.1 137.4Q1488.9 141.6 1488.9 147.5Q1488.9 153.6 1493.1 157.8Q1497.3 162.1 1503.1 162.1H1562.6Q1577.2 162.1 1590.2 167.1Q1603.1 172 1612.8 180.8Q1622.4 189.5 1628 201.9Q1633.7 214.2 1633.7 228.9Q1633.7 243.7 1628 256.6Q1622.4 269.5 1612.8 279.2Q1603.1 288.9 1590.2 294.5Q1577.2 300 1562.6 300Z'/%3E%3C/g%3E%3C/svg%3E");
+  --gfs-ig-glyph: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'/%3E%3C/svg%3E");
+  --gfs-li-glyph: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'/%3E%3C/svg%3E");
+}
+
+html { scroll-padding-top: var(--gfs-hdr-h); }
+
+/* ---------------------------------------------------------------------------
+   2. The bar
+   ------------------------------------------------------------------------ */
+#header {
+  position: fixed !important;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483100;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none;
+  font-family: var(--gfs-hdr-font);
+}
+#header .header-background,
+#header .header-border,
+#header .header-dropshadow { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+#header .header-announcement-bar-wrapper { padding: 0 clamp(26px, 3vw, 46px) !important; }
+#header .header-inner { height: 68px; min-height: 0; padding: 0 !important; }
+@media (max-width: 799px) {
+  #header .header-inner { height: 58px; }
+  #header .header-announcement-bar-wrapper { padding: 0 20px !important; }
+}
+
+/* the glass surface */
+#header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px 12px 3px;
+  border-radius: 18px;
+  pointer-events: none;
+  background: #26231F;
+  box-shadow: 0 18px 40px -18px rgba(11,11,12,.30), 0 2px 6px rgba(11,11,12,.06),
+              inset 0 1px 0 rgba(11,11,12,0.22), inset 0 0 0 1px rgba(11,11,12,.05);
+  transition: box-shadow .25s ease;
+}
+html.gfs-hdr-scrolled #header::before {
+  box-shadow: 0 22px 48px -18px rgba(11,11,12,.38), 0 2px 6px rgba(11,11,12,.08),
+              inset 0 1px 0 rgba(11,11,12,0.22), inset 0 0 0 1px rgba(11,11,12,.06);
+}
+@media (max-width: 799px) { #header::before { inset: 5px 8px 2px; border-radius: 15px; } }
+
+/* skip link (first Tab stop on every page) */
+#header .header-skip-link:focus,
+#header .header-skip-link:focus-visible {
+  position: fixed !important; left: 12px !important; top: 12px !important;
+  z-index: 2147483300;
+  padding: 12px 18px !important;
+  background: var(--gfs-hdr-ink) !important; color: #fff !important;
+  font: 600 15px var(--gfs-hdr-font);
+  outline: 3px solid var(--gfs-hdr-red);
+}
+
+/* ---------------------------------------------------------------------------
+   3. Logo: arch image + "GEOLOGY FIELD SCHOOL" drawn by CSS (no layout shift)
+   ------------------------------------------------------------------------ */
+#header .header-display-desktop { height: 100%; }
+#header .header-title-nav-wrapper { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; height: 100%; }
+#header .header-title {
+  display: flex; align-items: center; height: 100%;
+  margin: 0 !important; padding-right: clamp(16px, 1.8vw, 28px); flex: 0 0 auto;
+}
+#header .header-title-logo a {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--gfs-hdr-ink); text-decoration: none;
+}
+#header .header-title-logo img {
+  height: 48px !important; width: auto !important; max-width: none; max-height: none;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(11,11,12,0.22));
+}
+#header .header-title-logo a::after,
+.gfs-hdr-drawer-top a::after {
+  content: "Geology\A Field School";
+  display: block; flex: 0 0 auto; min-width: 6.5em; width: max-content; white-space: pre;
+  font-family: var(--gfs-hdr-display); font-weight: 600; font-size: 15px;
+  line-height: 1.12; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--gfs-hdr-ink);
+}
+#header .header-title-logo a::after {
+  background: #FFFFFF; border-radius: 6px; padding: 3px 6px; margin: -3px -6px;
+}
+@media (max-width: 799px) { #header .header-title-logo img { height: 40px !important; } }
+@media (max-width: 359px) { #header .header-title-logo a::after, .gfs-hdr-drawer-top a::after { font-size: 13px; } }
+
+/* ---------------------------------------------------------------------------
+   4. Desktop navigation chips
+   Each top-level item is one chip. States: rest, hover/open, current page.
+   ------------------------------------------------------------------------ */
+#header .header-nav { flex: 1 1 auto; height: 100%; padding-left: clamp(10px, 1.1vw, 16px); }
+#header .header-nav-wrapper,
+#header .header-nav-list { display: flex; align-items: center; height: 100%; }
+#header .header-nav-list { gap: 2px; }
+
+#header .header-display-desktop .header-nav-item {
+  position: relative; display: flex; align-items: center; box-sizing: border-box;
+  height: 44px; margin: 0 !important; padding: 0;
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  border-radius: 12px; background-clip: padding-box;
+  background-color: var(--gfs-hdr-chip);
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+#header .header-nav-item > a,
+#header .header-nav-folder-title {
+  display: flex; align-items: center; gap: 7px; box-sizing: border-box;
+  height: 100%; margin: 0; padding: 0 14px !important;
+  font-family: var(--gfs-hdr-font); font-size: 14px; font-weight: 600; line-height: 1;
+  letter-spacing: .09em; text-transform: uppercase; white-space: nowrap;
+  color: var(--gfs-hdr-text) !important;
+  background: none !important; border: 0 !important; border-radius: 12px; box-shadow: none;
+  text-decoration: none !important; cursor: pointer;
+}
+/* index number, inserted by the footer script (hidden from screen readers) */
+.gfs-n {
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--gfs-hdr-text);
+  transform: translateY(-4px);
+}
+
+/* hover or open: ring + red line that draws in from the left */
+#header .header-display-desktop .header-nav-item:hover,
+#header .header-display-desktop .header-nav-item.gfs-open { box-shadow: inset 0 0 0 1px #FF0000; }
+#header .header-nav-item::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px;
+  border-radius: 1px; background: var(--gfs-hdr-red); box-shadow: 0 0 6px rgba(11,11,12,0.22);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .45s var(--gfs-hdr-ease); pointer-events: none;
+}
+#header .header-nav-item:hover::after,
+#header .header-nav-item.gfs-open::after,
+#header .header-nav-item:has(:focus-visible)::after { transform: scaleX(1); }
+
+/* current page: raised chip, bold label, red number, small red bar */
+#header .header-display-desktop .header-nav-item--active {
+  background-color: var(--gfs-hdr-chip-hi);
+  box-shadow: 0 10px 20px -12px rgba(11,11,12,.40), inset 0 0 0 1px rgba(11,11,12,.09);
+}
+#header .header-display-desktop .header-nav-item--active > a,
+#header .header-display-desktop .header-nav-item--active .header-nav-folder-title { font-weight: 800; color: var(--gfs-hdr-ink) !important; }
+#header .header-nav-item--active .gfs-n { color: var(--gfs-hdr-red-dk); }
+#header .header-nav-item--active::before {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 20px; height: 4px; margin-left: -10px;
+  border-radius: 2px; background: var(--gfs-hdr-red); box-shadow: 0 0 8px 1px rgba(11,11,12,0.22);
+  transition: opacity .2s ease; pointer-events: none;
+}
+#header .header-nav-item--active:hover::before { opacity: 0; }
+
+/* Courses: one split chip [ Courses | v ] */
+#header .gfs-hdr-has-panel > a { padding-right: 2px !important; }
+.gfs-hdr-caret {
+  display: flex; align-items: center; justify-content: flex-start; box-sizing: border-box;
+  width: 30px; min-width: 30px; height: 100%; margin: 0; padding: 0 0 0 5px;
+  background: none; border: 0; border-radius: 12px; color: var(--gfs-hdr-text); cursor: pointer;
+}
+.gfs-hdr-caret i,
+#header .header-nav-folder-title-text::after,
+.gfs-hdr-acc i {
+  content: ""; display: inline-block; width: 7px; height: 7px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .18s ease;
+}
+#header .header-nav-folder-title-text { display: inline-flex; align-items: center; gap: 7px; }
+.gfs-hdr-caret[aria-expanded="true"] i,
+#header .header-nav-item--folder:hover .header-nav-folder-title-text::after,
+#header .header-nav-folder-title[aria-expanded="true"] .header-nav-folder-title-text::after { transform: translateY(1px) rotate(225deg); }
+
+/* E-Rocks: always purple, a little apart from the rest */
+#header .header-display-desktop .gfs-erocks { margin-left: 10px !important; }
+#header .header-display-desktop .gfs-erocks.header-nav-item--active { background-color: var(--gfs-hdr-chip-hi); }   /* v4.9: same 60% as the other chips; 85% only on the E-Rocks page */
+#header .gfs-erocks > a { color: var(--gfs-hdr-purple) !important; font-weight: 700; letter-spacing: .02em; text-transform: none; }
+#header .gfs-erocks .gfs-n { color: var(--gfs-hdr-purple); font-weight: 700; }
+#header .header-display-desktop .gfs-erocks:hover { box-shadow: inset 0 0 0 1px #551A8B; }
+#header .gfs-erocks::after { background: var(--gfs-hdr-purple-lt); box-shadow: 0 0 6px rgba(11,11,12,0.22); }
+#header .gfs-erocks.header-nav-item--active::before { background: var(--gfs-hdr-purple-lt); box-shadow: 0 0 8px 1px rgba(11,11,12,0.22); }
+#header .gfs-erocks.header-nav-item--active > a { font-weight: 800; color: var(--gfs-hdr-purple) !important; }
+#header .gfs-erocks.header-nav-item--active .gfs-n { color: var(--gfs-hdr-purple); }
+
+/* E-Rocks logo mark + wordmark: only when the two --gfs-er-* values above are filled in
+   (the footer script adds html.gfs-er-logo). The word E-Rocks stays in the page for screen readers. */
+html.gfs-er-logo .gfs-erocks > a { font-size: 0 !important; }
+html.gfs-er-logo .gfs-erocks > a::after,
+html.gfs-er-logo .gfs-hdr-drawer a.gfs-erocks::after {
+  content: ""; display: block; flex: 0 0 auto; background-color: currentColor;
+  width: ~'calc(var(--gfs-er-h) * 7.4)'; height: var(--gfs-er-h);
+  -webkit-mask-image: var(--gfs-er-mark), var(--gfs-er-word); mask-image: var(--gfs-er-mark), var(--gfs-er-word);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: left center, right center; mask-position: left center, right center;
+  -webkit-mask-size: ~'calc(var(--gfs-er-h) * 2.45) var(--gfs-er-h), calc(var(--gfs-er-h) * 5.144) calc(var(--gfs-er-h) * .9)';
+          mask-size: ~'calc(var(--gfs-er-h) * 2.45) var(--gfs-er-h), calc(var(--gfs-er-h) * 5.144) calc(var(--gfs-er-h) * .9)';
+}
+html.gfs-er-logo .gfs-hdr-drawer a.gfs-erocks { font-size: 0; }
+html.gfs-er-logo .gfs-hdr-drawer a.gfs-erocks::after { --gfs-er-h: 20px; }
+
+/* Items kept out of the menus (the pages stay live) */
+#header .gfs-hdr-navhide { display: none !important; }
+
+/* ---------------------------------------------------------------------------
+   5. Dropdown panels (Courses panel from courses.json, plus native folders)
+   ------------------------------------------------------------------------ */
+#header .header-nav-folder-content,
+.gfs-hdr-panel {
+  position: absolute; top: 100%; left: 0; margin: 11px 0 0; padding: 14px !important; z-index: 5;
+  min-width: 240px; text-align: left;
+  background: #FFFFFF !important; border: 0; border-radius: 20px;
+  box-shadow: 0 34px 70px -24px rgba(11,11,12,.35), 0 4px 14px rgba(11,11,12,.07), inset 0 0 0 1px rgba(11,11,12,.05);
+}
+/* invisible bridge so the pointer can travel from chip to panel */
+#header .header-nav-folder-content::before,
+.gfs-hdr-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+
+html.gfs-hdr #header .header-nav-folder-content,
+.gfs-hdr-panel { display: none; }
+html.gfs-hdr #header .header-nav-item--folder:hover .header-nav-folder-content,
+html.gfs-hdr #header .header-nav-folder-title[aria-expanded="true"] + .header-nav-folder-content { display: block; }
+html.gfs-hdr #header .header-nav-item:hover .gfs-hdr-panel,
+html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel {
+  display: grid; grid-template-columns: repeat(var(--gfs-cols, 2), minmax(230px, 1fr)); gap: 4px 16px; min-width: 540px;
+}
+
+#header .header-nav-folder-item { display: block; margin: 0 !important; }
+#header .header-nav-folder-item a,
+.gfs-hdr-panel a {
+  position: relative; display: block; box-sizing: border-box; min-height: 44px; padding: 12px !important;
+  border-radius: 10px; background: none !important;
+  font-family: var(--gfs-hdr-font); font-size: 15px; font-weight: 600; line-height: 1.25;
+  color: var(--gfs-hdr-ink) !important; text-decoration: none !important;
+}
+#header .header-nav-folder-item a:hover,
+.gfs-hdr-panel a:hover { color: var(--gfs-hdr-red-dk) !important; text-decoration: underline !important; text-decoration-color: #D00000; text-underline-offset: 4px; }
+.gfs-hdr-panel a small,
+.gfs-hdr-drawer a small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--gfs-hdr-muted); }
+.gfs-hdr-panel a[aria-current="page"],
+#header .header-nav-folder-item a[aria-current="page"] { font-weight: 800; }
+.gfs-hdr-panel a[aria-current="page"]::before,
+#header .header-nav-folder-item a[aria-current="page"]::before {
+  content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gfs-hdr-red); box-shadow: 0 0 8px 2px rgba(11,11,12,0.22);
+}
+.gfs-hdr-grp {
+  margin: 0; padding: 4px 12px 6px;
+  font-family: var(--gfs-hdr-display); font-size: 12px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--gfs-hdr-muted);
+}
+.gfs-hdr-col { display: flex; flex-direction: column; min-width: 230px; }
+.gfs-hdr-panel ul,
+.gfs-hdr-drawer ul { list-style: none; margin: 0; padding: 0; }
+.gfs-hdr-panel li,
+.gfs-hdr-drawer li { margin: 0; padding: 0; }
+.gfs-hdr-foot {
+  grid-column-start: 1; grid-column-end: -1;
+  display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; padding-top: 8px;
+  border-top: 1px solid rgba(11,11,12,.06);
+}
+.gfs-hdr-foot a { color: var(--gfs-hdr-red-dk) !important; }
+
+/* "Coming soon" entries: plain text, not links */
+.gfs-hdr-soon { grid-column-start: 1; grid-column-end: -1; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(11,11,12,.06); }
+.gfs-hdr-soon ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.gfs-hdr-soonitem {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 10px 12px; min-height: 40px; box-sizing: border-box;
+  font-family: var(--gfs-hdr-font); font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--gfs-hdr-muted); cursor: default;
+}
+.gfs-hdr-soon-tag {
+  display: inline-block; padding: 2px 7px; border: 1px solid currentColor; border-radius: 999px;
+  font-family: var(--gfs-hdr-display); font-size: 10.5px; font-weight: 600; line-height: 1.3;
+  letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: var(--gfs-hdr-muted);
+}
+#header .header-nav-folder-content .gfs-hdr-soon { min-width: 260px; }
+#header .header-nav-folder-content .gfs-hdr-soon ul { flex-direction: column; }
+.gfs-hdr-vh {
+  position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+  overflow: hidden !important; clip: rect(0 0 0 0); white-space: nowrap; border: 0 !important;
+}
+
+/* ---------------------------------------------------------------------------
+   6. Right side: social icons, Register interest, Menu button
+   ------------------------------------------------------------------------ */
+#header .header-actions {
+  display: flex; align-items: center; flex: 0 0 auto; height: 100%; gap: 12px;
+  margin-left: clamp(10px, 1.1vw, 16px);
+}
+#header .header-actions-action--social { display: flex; gap: 6px; margin: 0 !important; }
+#header .header-actions-action--social .header-icon {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 44px; height: 44px; padding: 10px !important; margin: 0 !important;
+  border-radius: 12px; background: var(--gfs-hdr-chip-hi); color: var(--gfs-hdr-red) !important;
+  box-shadow: none !important; transition: color .2s ease, box-shadow .2s ease;
+}
+#header .header-actions-action--social .header-icon svg { width: 100%; height: 100%; fill: currentColor; }
+#header .header-actions-action--social .header-icon:hover { color: var(--gfs-hdr-red-dk) !important; box-shadow: inset 0 0 0 1.5px #FF0000 !important; }
+
+#header .gfs-hdr-cta,
+#header .header-actions-action--cta .btn {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-height: 44px; padding: 0 22px !important; white-space: nowrap;
+  font-family: var(--gfs-hdr-font) !important; font-size: 13.5px !important; font-weight: 700 !important;
+  letter-spacing: .09em !important; text-transform: uppercase !important; text-decoration: none !important;
+  color: var(--gfs-hdr-ink) !important; background: var(--gfs-hdr-chip) !important;
+  border: 0 !important; border-radius: 12px !important;
+  box-shadow: inset 0 0 0 2px var(--gfs-hdr-red) !important; transition: box-shadow .18s ease;
+}
+#header .gfs-hdr-cta:hover,
+#header .header-actions-action--cta .btn:hover { box-shadow: inset 0 0 0 3px var(--gfs-hdr-red-dk) !important; }
+
+.gfs-hdr-burger {
+  display: none; align-items: center; justify-content: center; gap: 8px;
+  min-width: 48px; height: 44px; margin: 0; padding: 0 12px;
+  background: var(--gfs-hdr-chip-hi); border: 0; border-radius: 12px; color: var(--gfs-hdr-ink) !important;
+  font-family: var(--gfs-hdr-display); font-size: 13px; font-weight: 600; line-height: 1;
+  letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+}
+.gfs-hdr-burger svg { width: 24px; height: 24px; }
+
+
+/* Social icons: your own Instagram and LinkedIn glyphs (drawn in the icon colour) in place of Squarespace's default icons */
+#header .header-actions-action--social .header-icon svg,
+.gfs-hdr-drawer-social a svg { display: none !important; }
+#header .header-actions-action--social .header-icon::before,
+.gfs-hdr-drawer-social a::before {
+  content: ""; display: block; width: 20px; height: 20px; background-color: currentColor;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.gfs-hdr-drawer-social a::before { width: 24px; height: 24px; }
+#header .header-icon[aria-label*="nstagram"]::before, #header .header-icon[href*="instagram.com"]::before,
+.gfs-hdr-drawer-social a[aria-label*="nstagram"]::before, .gfs-hdr-drawer-social a[href*="instagram.com"]::before { -webkit-mask-image: var(--gfs-ig-glyph); mask-image: var(--gfs-ig-glyph); }
+#header .header-icon[aria-label*="inked"]::before, #header .header-icon[href*="linkedin.com"]::before,
+.gfs-hdr-drawer-social a[aria-label*="inked"]::before, .gfs-hdr-drawer-social a[href*="linkedin.com"]::before { -webkit-mask-image: var(--gfs-li-glyph); mask-image: var(--gfs-li-glyph); }
+@media (forced-colors: active) { #header .header-icon::before, .gfs-hdr-drawer-social a::before { forced-color-adjust: none; background-color: LinkText; } }
+
+/* ---------------------------------------------------------------------------
+   7. Script-on layout: custom bar at every width, Menu button below 1140px
+   ------------------------------------------------------------------------ */
+html.gfs-hdr #header .header-display-mobile,
+html.gfs-hdr #header .header-burger { display: none !important; }
+html.gfs-hdr #header .header-display-desktop { display: flex !important; width: 100%; height: 100%; }
+html.gfs-hdr #header .header-display-desktop .header-actions { display: flex !important; }
+
+@media (max-width: 1139px) {
+  html.gfs-hdr #header .header-nav,
+  html.gfs-hdr #header .header-actions-action--social { display: none !important; }
+  html.gfs-hdr .gfs-hdr-burger { display: inline-flex; }
+}
+@media (max-width: 599px) {
+  html.gfs-hdr #header .gfs-hdr-cta,
+  html.gfs-hdr #header .header-actions-action--cta { display: none !important; }
+  .gfs-hdr-burger .gfs-hdr-burger-txt { display: none; }
+}
+/* tighter chips so the whole row fits between 1140 and 1319 */
+@media (min-width: 1140px) and (max-width: 1319px) {
+  :root { --gfs-er-h: 14.5px; }
+  #header .header-nav-item > a, #header .header-nav-folder-title { gap: 4px; padding: 0 8px !important; font-size: 12.5px; letter-spacing: .05em; }
+  #header .gfs-hdr-has-panel > a { padding-right: 2px !important; }
+  #header .header-nav-item::after { left: 8px; right: 8px; }
+  #header .header-display-desktop .gfs-erocks { margin-left: 4px !important; }
+  .gfs-n { font-size: 10px; }
+  .gfs-hdr-caret { width: 28px; min-width: 28px; }
+  #header .gfs-hdr-cta, #header .header-actions-action--cta .btn { padding: 0 16px !important; font-size: 13px !important; letter-spacing: .07em !important; }
+}
+@media (min-width: 1320px) and (max-width: 1499px) {
+  #header .header-nav-item > a, #header .header-nav-folder-title { padding: 0 12px !important; letter-spacing: .08em; }
+  #header .header-nav-item::after { left: 12px; right: 12px; }
+}
+
+/* ---------------------------------------------------------------------------
+   8. Phone / tablet menu (the drawer the footer script builds)
+   ------------------------------------------------------------------------ */
+html.gfs-hdr-lock, html.gfs-hdr-lock body { overflow: hidden !important; }
+.gfs-hdr-drawer {
+  position: fixed; inset: 0; z-index: 2147483200; display: flex; flex-direction: column;
+  background: #fff; color: var(--gfs-hdr-ink); font-family: var(--gfs-hdr-font);
+  overflow-y: auto; overscroll-behavior: contain; border-top: 3px solid var(--gfs-hdr-red);
+}
+.gfs-hdr-drawer[hidden] { display: none !important; }
+.gfs-hdr-drawer, .gfs-hdr-drawer * { box-sizing: border-box; }
+@media (min-width: 600px) {
+  .gfs-hdr-drawer { left: auto; width: min(440px, 100%); box-shadow: -20px 0 50px rgba(11,11,12,.22); }
+  html.gfs-hdr-lock::after { content: ""; position: fixed; inset: 0; z-index: 2147483150; background: rgba(11,11,12,.45); }
+}
+.gfs-hdr-drawer-top {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+  min-height: 61px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--gfs-hdr-line);
+}
+.gfs-hdr-drawer-top a { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--gfs-hdr-ink); text-decoration: none; }
+.gfs-hdr-drawer-top img { height: 40px; width: auto; }
+.gfs-hdr-close {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 48px; height: 48px; margin-right: -6px; padding: 0 8px;
+  background: none; border: 0; border-radius: 6px; color: var(--gfs-hdr-ink);
+  font-family: var(--gfs-hdr-display); font-size: 13px; font-weight: 600; line-height: 1;
+  letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+}
+.gfs-hdr-close svg { width: 24px; height: 24px; }
+.gfs-hdr-drawer nav { padding: 6px 12px 0; }
+.gfs-hdr-drawer > nav > ul > li { position: relative; border-bottom: 1px solid rgba(11,11,12,.07); }
+.gfs-hdr-drawer > nav > ul > li > a,
+.gfs-hdr-acc {
+  position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 14px;
+  width: 100%; min-height: 58px; margin: 0; padding: 0 12px 0 50px;
+  font-family: var(--gfs-hdr-font); font-size: 17px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--gfs-hdr-ink); text-decoration: none;
+  background: none; border: 0; text-align: left; cursor: pointer;
+}
+.gfs-hdr-acc i { margin-left: auto; width: 9px; height: 9px; }
+.gfs-hdr-drawer .gfs-n { position: absolute; left: 18px; top: 50%; margin-top: -6px; font-size: 12px; color: var(--gfs-hdr-muted); transform: none; }
+.gfs-hdr-drawer > nav > ul > li > a:hover,
+.gfs-hdr-acc:hover,
+.gfs-hdr-acc[aria-expanded="true"] { color: var(--gfs-hdr-red-dk); }
+.gfs-hdr-acc[aria-expanded="true"] i { transform: translateY(2px) rotate(225deg); }
+/* current page */
+.gfs-hdr-drawer > nav > ul > li > a[aria-current="page"],
+.gfs-hdr-acc.gfs-hdr-on { font-weight: 800; }
+.gfs-hdr-drawer > nav > ul > li > a[aria-current="page"] .gfs-n,
+.gfs-hdr-acc.gfs-hdr-on .gfs-n { color: var(--gfs-hdr-red-dk); }
+.gfs-hdr-drawer > nav > ul > li > a[aria-current="page"]::before,
+.gfs-hdr-acc.gfs-hdr-on::before {
+  content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+  background: var(--gfs-hdr-red); box-shadow: 0 0 8px 2px rgba(11,11,12,0.22);
+}
+/* E-Rocks row */
+.gfs-hdr-drawer > nav > ul > li > a.gfs-erocks { color: var(--gfs-hdr-purple); font-weight: 700; letter-spacing: .02em; text-transform: none; }
+.gfs-hdr-drawer a.gfs-erocks .gfs-n { color: var(--gfs-hdr-purple); }
+.gfs-hdr-drawer > nav > ul > li > a.gfs-erocks[aria-current="page"]::before { background: var(--gfs-hdr-purple-lt); box-shadow: 0 0 8px 2px rgba(11,11,12,0.22); }
+/* sub lists */
+.gfs-hdr-sub { padding: 0 4px 10px 18px; }
+.gfs-hdr-sub[hidden] { display: none; }
+.gfs-hdr-sub a {
+  display: block; min-height: 48px; padding: 12px; border-radius: 10px;
+  font-size: 16px; font-weight: 600; color: var(--gfs-hdr-ink); text-decoration: none;
+}
+.gfs-hdr-sub a:hover { color: var(--gfs-hdr-red-dk); text-decoration: underline; text-underline-offset: 4px; }
+.gfs-hdr-sub a[aria-current="page"] { font-weight: 800; text-decoration: underline; text-decoration-color: var(--gfs-hdr-red); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.gfs-hdr-sub .gfs-hdr-grp { display: block; padding: 12px 12px 4px; }
+.gfs-hdr-sub .gfs-hdr-all { color: var(--gfs-hdr-red-dk); }
+.gfs-hdr-soonsep { height: 0; margin: 6px 12px 0; border-top: 1px solid rgba(11,11,12,.10); }
+.gfs-hdr-drawer .gfs-hdr-soonitem { font-size: 15px; padding: 12px; min-height: 48px; }
+.gfs-hdr-drawer-cta { padding: 20px; }
+.gfs-hdr-drawer-cta .gfs-hdr-cta {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px;
+  font-family: var(--gfs-hdr-font); font-size: 15px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: #fff; background: var(--gfs-hdr-red); border-radius: 12px; text-decoration: none;
+}
+.gfs-hdr-drawer-cta .gfs-hdr-cta:hover { background: var(--gfs-hdr-red-dk); }
+.gfs-hdr-drawer-social { display: flex; gap: 10px; padding: 0 20px 28px; }
+.gfs-hdr-drawer-social a {
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 10px;
+  border-radius: 12px; color: var(--gfs-hdr-red); background: rgba(11,11,12,.04);
+}
+.gfs-hdr-drawer-social a:hover { color: var(--gfs-hdr-red-dk); box-shadow: inset 0 0 0 1.5px #FF0000; }
+.gfs-hdr-drawer-social svg { width: 100%; height: 100%; fill: currentColor; }
+
+/* ---------------------------------------------------------------------------
+   9. Hide on scroll down, show on scroll up (the footer script toggles the class)
+   Pages that dock under the bar follow it, because --gfs-hdr-h drops to 0 while hidden.
+   ------------------------------------------------------------------------ */
+html.gfs-hdr #header { transition: transform .28s cubic-bezier(.2, .7, .3, 1); }
+html.gfs-hdr.gfs-hdr-hidden #header { transform: translateY(-100%) !important; }
+html.gfs-hdr.gfs-hdr-hidden #header::before { box-shadow: none; }
+html.gfs-hdr.gfs-hdr-hidden { --gfs-hdr-h: 0px !important; }
+
+/* ---------------------------------------------------------------------------
+   10. Page docking: sticky rows on other pages sit just under the bar.
+   Kept as in v4.8, minus the retired Safety page. Any new page can simply add class "gfs-dock"
+   to its sticky row instead of adding a line here.
+   ------------------------------------------------------------------------ */
+.gfs-dock,
+.gfs-sticky.is-fixed,
+#gfs-sq-landing-geohikes .gfs-sticky,
+#gfs-sq-landing-whyus .wu-chips,
+.er-a11ybar { top: var(--gfs-hdr-h) !important; }
+.gfs-sticky-ph { position: relative; top: ~'calc(-1 * var(--gfs-hdr-h))'; }
+#gfs-sq-landing-erocks.er-nostick .er-a11ybar,
+#gfs-sq-landing-erocks.er-stkfix:not(.er-fixedbar) .er-a11ybar { top: auto !important; }
+#gfs-sq-landing-erocks .er-a11ybar + .er-navwrap { top: ~'calc(var(--gfs-hdr-h) + var(--er-bar-h,56px))' !important; }
+html.gfs-hdr .gfs-dock,
+html.gfs-hdr .gfs-sticky.is-fixed,
+html.gfs-hdr #gfs-sq-landing-geohikes .gfs-sticky,
+html.gfs-hdr #gfs-sq-landing-whyus .wu-chips,
+html.gfs-hdr .er-a11ybar,
+html.gfs-hdr #gfs-sq-landing-erocks .er-a11ybar + .er-navwrap { transition: top .28s cubic-bezier(.2, .7, .3, 1); }
+
+/* ---------------------------------------------------------------------------
+   11. Keyboard focus: a two-tone ring so it shows on light chips AND dark photos
+   ------------------------------------------------------------------------ */
+#header a:focus-visible,
+#header button:focus-visible,
+.gfs-hdr-drawer a:focus-visible,
+.gfs-hdr-drawer button:focus-visible,
+#gfs-back-to-top:focus-visible {
+  outline: 2px solid var(--gfs-hdr-ink) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff;
+  border-radius: 8px;
+}
+.gfs-hdr-drawer a:focus-visible,
+.gfs-hdr-drawer button:focus-visible { outline-offset: -4px; box-shadow: none; }
+
+/* ---------------------------------------------------------------------------
+   12. Scripts-off fallback (Squarespace's own menu, tidied to match)
+   ------------------------------------------------------------------------ */
+#header .header-menu .header-menu-bg { background: #fff !important; }
+#header .header-menu .header-menu-nav-item a,
+#header .header-menu .header-menu-nav-item-content,
+#header .header-menu .header-menu-controls-control { color: var(--gfs-hdr-ink) !important; font-family: var(--gfs-hdr-font); font-weight: 600; }
+#header .header-menu .header-menu-nav-item > a { display: block; min-height: 52px; border-bottom: 1px solid rgba(11,11,12,.08); }
+#header .header-menu .header-menu-nav-item a[aria-current="page"]:not([href="/"]) .header-menu-nav-item-content {
+  font-weight: 700; text-decoration: underline; text-decoration-color: var(--gfs-hdr-red); text-decoration-thickness: 2px; text-underline-offset: 8px;
+}
+#header .header-menu .header-menu-nav-item a[href="/erocks"] { color: var(--gfs-hdr-purple) !important; }
+#header .header-burger-btn { color: var(--gfs-hdr-ink) !important; }
+#header .header-burger-btn .top-bun,
+#header .header-burger-btn .patty,
+#header .header-burger-btn .bottom-bun { background-color: var(--gfs-hdr-ink) !important; }
+
+/* ---------------------------------------------------------------------------
+   13. Accessibility preferences
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  #header, #header *, #header *::before, #header *::after,
+  .gfs-hdr-drawer, .gfs-hdr-drawer *, .gfs-hdr-drawer *::before, .gfs-hdr-drawer *::after,
+  .gfs-dock, .gfs-sticky, #gfs-back-to-top { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  #header::before { background: Canvas; border: 1px solid CanvasText; }
+  #header .header-display-desktop .header-nav-item,
+  .gfs-hdr-burger,
+  #header .header-actions-action--social .header-icon { background: Canvas; border: 1px solid CanvasText; }
+  #header .header-nav-item > a, #header .header-nav-folder-title, .gfs-hdr-caret, .gfs-hdr-burger { color: CanvasText !important; }
+  #header .header-nav-item--active { border-bottom: 4px solid Highlight; }
+  #header .header-nav-item::after, #header .header-nav-item--active::before { background: Highlight; box-shadow: none; }
+  .gfs-hdr-panel, .gfs-hdr-drawer, #header .header-nav-folder-content { background: Canvas !important; border: 1px solid CanvasText; }
+  .gfs-hdr-panel a, .gfs-hdr-drawer a, #header .header-nav-folder-item a { color: LinkText !important; }
+  #header .gfs-hdr-cta, #header .header-actions-action--cta .btn { border: 2px solid ButtonText !important; color: ButtonText !important; background: ButtonFace !important; box-shadow: none !important; }
+  html.gfs-er-logo .gfs-erocks > a::after, html.gfs-er-logo .gfs-hdr-drawer a.gfs-erocks::after { forced-color-adjust: none; background-color: LinkText; }
+}
+@media print {
+  #header { position: static !important; box-shadow: none; }
+  .gfs-hdr-drawer, #gfs-back-to-top { display: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   14. Back-to-top button (the button itself is in the footer injection)
+   ------------------------------------------------------------------------ */
+#gfs-back-to-top {
+  position: fixed; right: 22px; bottom: 22px; margin-bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 9999; display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--gfs-hdr-red); color: #fff; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(11,11,12,.16);
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease, background .15s ease;
+}
+#gfs-back-to-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+#gfs-back-to-top:hover { background: var(--gfs-hdr-red-dk); }
+@media (max-width: 640px) { #gfs-back-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; } }
+
+
+/* ---------------------------------------------------------------------------
+   v5.4 additions: Explore dropdown, course dates, E-Rocks tag, person icon, small socials
+   ------------------------------------------------------------------------ */
+.gfs-n { display: none !important; }                       /* index numbers retired in v5.4 */
+
+/* Explore: a chip that is a button (no page of its own) */
+#header .gfs-hdr-xbtn {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; height: 100%; margin: 0; padding: 0 14px;
+  font-family: var(--gfs-hdr-font); font-size: 14px; font-weight: 600; line-height: 1;
+  letter-spacing: .09em; text-transform: uppercase; white-space: nowrap;
+  color: var(--gfs-hdr-text); background: none; border: 0; border-radius: 12px; cursor: pointer;
+}
+#header .gfs-hdr-xbtn i { display: inline-block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .18s ease; }
+#header .gfs-hdr-xbtn[aria-expanded="true"] i { transform: translateY(1px) rotate(225deg); }
+#header .header-display-desktop .gfs-hdr-explore.header-nav-item--active .gfs-hdr-xbtn { font-weight: 800; color: var(--gfs-hdr-ink); }
+
+/* one-column panels (Explore, person icon) */
+html.gfs-hdr #header .header-nav-item:hover .gfs-hdr-panel--one,
+html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel--one { display: block; min-width: 320px; }
+.gfs-hdr-panel--one ul { display: flex; flex-direction: column; }
+
+/* course dates in the Courses panel */
+.gfs-hdr-cname { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.gfs-hdr-date {
+  display: inline-block; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--gfs-hdr-display); font-size: 11px; font-weight: 600; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--gfs-hdr-red-dk); background: #F7F7F7;
+}
+.gfs-hdr-date.is-tba { color: var(--gfs-hdr-muted); background: rgba(11,11,12,.06); }
+html.gfs-hdr #header .header-nav-item:hover .gfs-hdr-panel:not(.gfs-hdr-panel--one),
+html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel:not(.gfs-hdr-panel--one) { grid-template-columns: repeat(var(--gfs-cols, 2), minmax(270px, 1fr)); min-width: 600px; }
+.gfs-hdr-drawer .gfs-hdr-cname { gap: 4px 10px; }
+
+/* E-Rocks: plain menu text, small mountain mark, Community tag (still purple, on purpose) */
+#header .gfs-erocks > a { gap: 7px; }
+.gfs-er-ico { display: inline-block; flex: 0 0 auto; width: 20px; height: 12px; color: var(--gfs-hdr-purple-lt); }
+.gfs-er-name { text-transform: uppercase; letter-spacing: .09em; }
+.gfs-er-tag {
+  display: inline-block; padding: 2px 6px; border: 1px solid #8146B9; border-radius: 999px;
+  font-family: var(--gfs-hdr-display); font-size: 10px; font-weight: 600; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gfs-hdr-purple);
+}
+#header .header-display-desktop .gfs-erocks { margin-left: 2px !important; }
+#header .gfs-erocks > a { letter-spacing: .09em; }
+.gfs-hdr-drawer a.gfs-erocks { display: flex !important; align-items: center; gap: 8px; }
+.gfs-hdr-drawer a.gfs-erocks .gfs-er-ico { width: 24px; height: 14px; }
+
+/* person icon: For Participants pages */
+#header .gfs-hdr-person { position: relative; display: flex; align-items: center; height: 44px; }
+#header .gfs-hdr-pbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-sizing: border-box;
+  height: 44px; min-width: 44px; margin: 0; padding: 0 9px 0 10px;
+  background: var(--gfs-hdr-chip); border: 0; border-radius: 12px; color: var(--gfs-hdr-text); cursor: pointer;
+  transition: box-shadow .2s ease, color .2s ease;
+}
+#header .gfs-hdr-pbtn svg { width: 22px; height: 22px; }
+#header .gfs-hdr-pbtn i { display: inline-block; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .18s ease; }
+#header .gfs-hdr-pbtn[aria-expanded="true"] i { transform: translateY(1px) rotate(225deg); }
+#header .gfs-hdr-pbtn:hover,
+#header .gfs-hdr-person.gfs-open .gfs-hdr-pbtn { box-shadow: inset 0 0 0 1px #FF0000; color: var(--gfs-hdr-red-dk); }
+#header .gfs-hdr-person.is-on .gfs-hdr-pbtn { background: var(--gfs-hdr-chip-hi); color: var(--gfs-hdr-red-dk); box-shadow: inset 0 0 0 1.5px #FF0000; }
+html.gfs-hdr #header .gfs-hdr-person:hover .gfs-hdr-panel,
+html.gfs-hdr #header .gfs-hdr-person.gfs-open .gfs-hdr-panel { display: block; min-width: 240px; }
+#header .gfs-hdr-panel--right { left: auto; right: 0; }
+.gfs-hdr-acc--person svg { width: 20px; height: 20px; flex: 0 0 auto; margin-right: 8px; }
+
+/* social icons: smaller, plain, behind a thin divider */
+#header .gfs-hdr-social { gap: 2px; padding-left: 10px; border-left: 1px solid var(--gfs-hdr-line); }
+#header .gfs-hdr-social .header-icon {
+  width: 32px; height: 32px; padding: 6px !important; border-radius: 9px;
+  background: none !important; color: var(--gfs-hdr-muted) !important;
+}
+#header .gfs-hdr-social .header-icon::before { width: 17px; height: 17px; }
+#header .gfs-hdr-social .header-icon:hover { color: var(--gfs-hdr-red-dk) !important; box-shadow: inset 0 0 0 1px #FF0000 !important; }
+
+/* narrow desktop: tighter, and the socials move into the menu panel below 1240px */
+@media (min-width: 1140px) and (max-width: 1319px) {
+  #header .gfs-hdr-xbtn { gap: 6px; padding: 0 8px; font-size: 12.5px; letter-spacing: .05em; }
+  #header .gfs-erocks > a, .gfs-er-name { letter-spacing: .05em; }
+  .gfs-er-tag { font-size: 9px; padding: 1px 5px; }
+}
+
+@media (min-width: 1320px) and (max-width: 1499px) { #header .gfs-hdr-xbtn { padding: 0 12px; letter-spacing: .08em; } }
+@media (max-width: 1139px) { html.gfs-hdr #header .gfs-hdr-person { display: none !important; } }
+
+
+/* calmer bar (v5.4): one frosted panel, plain items, one solid button
+   The bar stays see-through but blurs what is behind it, so text reads the same on every page;
+   items have no box of their own until hovered, opened or current; Find a course is the one solid red button. */
+#header::before {
+  background: #FFFFFF;
+  -webkit-backdrop-filter: ~'blur(18px) saturate(170%)'; backdrop-filter: ~'blur(18px) saturate(170%)';
+}
+html[data-gfs-theme=dark] #header::before { -webkit-backdrop-filter: ~'blur(18px) saturate(140%)'; backdrop-filter: ~'blur(18px) saturate(140%)'; }
+#header .header-title-logo a::after { background: transparent; }
+#header .header-display-desktop .header-nav-item { background-color: transparent; }
+#header .header-display-desktop .header-nav-item:hover,
+#header .header-display-desktop .header-nav-item.gfs-open { background-color: var(--gfs-hdr-chip-hi); }
+#header .header-display-desktop .header-nav-item--active { background-color: var(--gfs-hdr-chip-hi); }
+#header .gfs-hdr-pbtn,
+#header .gfs-theme-toggle,
+.gfs-hdr-burger { background: transparent; }
+#header .gfs-hdr-pbtn:hover,
+#header .gfs-theme-toggle:hover,
+.gfs-hdr-burger:hover { background: var(--gfs-hdr-chip-hi); }
+#header .gfs-hdr-cta,
+#header .header-actions-action--cta .btn {
+  color: #fff !important; background: var(--gfs-hdr-red) !important; box-shadow: 0 6px 14px -8px rgba(11,11,12,0.22) !important;
+}
+#header .gfs-hdr-cta:hover,
+#header .header-actions-action--cta .btn:hover { background: var(--gfs-hdr-red-dk) !important; box-shadow: 0 8px 18px -8px rgba(11,11,12,0.22) !important; }
+html[data-gfs-theme=dark] #header .gfs-hdr-cta:hover { background: #A30000 !important; }
+#header .gfs-hdr-social .header-icon { color: var(--gfs-hdr-text) !important; }
+
+/* dark mode */
+/* phone menu: no number column any more */
+.gfs-hdr-drawer > nav > ul > li > a,
+.gfs-hdr-drawer .gfs-hdr-acc { padding-left: 14px !important; }
+.gfs-hdr-drawer > nav > ul > li > a[aria-current="page"]::before,
+.gfs-hdr-acc.gfs-hdr-on::before { left: 2px !important; }
+.gfs-hdr-drawer .gfs-hdr-sub { padding-left: 6px; }
+.gfs-hdr-drawer-cta { padding: 16px 20px 6px; }
+.gfs-hdr-drawer-social { padding-top: 18px; }
+
+html[data-gfs-theme=dark] .gfs-hdr-date { background: #161618; }
+html[data-gfs-theme=dark] .gfs-hdr-date.is-tba { background: #161618; }
+html[data-gfs-theme=dark] #header .header-actions .gfs-hdr-social .header-icon { color: var(--gfs-hdr-text) !important; }
+html[data-gfs-theme=dark] #header .header-actions .gfs-hdr-social .header-icon:hover { color: var(--gfs-hdr-red-dk) !important; }
+html[data-gfs-theme=dark] .gfs-er-tag { border-color: #8146B9; }
+
+@media (forced-colors: active) {
+  #header .gfs-hdr-xbtn, #header .gfs-hdr-pbtn { color: CanvasText !important; }
+  .gfs-hdr-date, .gfs-er-tag { border: 1px solid CanvasText; }
+}
+/* shop bag (v5.5): a small icon link before the person icon, same size and hover as the other icons */
+#header .gfs-hdr-shopbtn {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 12px;
+  background: transparent; color: var(--gfs-hdr-text); text-decoration: none !important;
+  transition: box-shadow .2s ease, color .2s ease, background-color .2s ease;
+}
+#header .gfs-hdr-shopbtn svg { width: 22px; height: 22px; }
+#header .gfs-hdr-shopbtn:hover { background: var(--gfs-hdr-chip-hi); box-shadow: inset 0 0 0 1px #FF0000; color: var(--gfs-hdr-red-dk); }
+#header .gfs-hdr-shopbtn:focus-visible { outline: 2px solid var(--gfs-hdr-red); outline-offset: 2px; }
+#header .gfs-hdr-shopbtn.is-on { background: var(--gfs-hdr-chip-hi); color: var(--gfs-hdr-red-dk); box-shadow: inset 0 0 0 1.5px #FF0000; }
+@media (max-width: 1139px) { html.gfs-hdr #header .gfs-hdr-shopbtn { display: none !important; } }
+.gfs-hdr-drawer a.gfs-hdr-shopline { display: flex !important; align-items: center; gap: 8px; }
+.gfs-hdr-drawer a.gfs-hdr-shopline svg { width: 20px; height: 20px; flex: 0 0 auto; }
+@media (forced-colors: active) { #header .gfs-hdr-shopbtn { color: CanvasText !important; } }
+/* ==== GFS HEADER v5.6 END ==== */

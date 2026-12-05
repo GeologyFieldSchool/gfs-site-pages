@@ -1,0 +1,656 @@
+<!-- ==== GFS HEADER v5.5 · 2026-12-01 · START ==== -->
+<!-- ============================================================================
+  Geology Field School: site menu + back-to-top                          v5.5
+  Install: Settings > Advanced > Code Injection > FOOTER. Replace the whole block from the START line to the END line
+  (an older GFS HEADER block, v4.x or v5.x, goes; anything else already in the Footer box stays).
+  Needs custom-css.css in Design > Custom CSS.
+
+  What this does, in plain English:
+   1. Back-to-top button.
+   2. Rebuilds the top menu so it reads: Courses (dropdown with dates, read from the course
+      list below), Explore (3D Outcrop Atlas, Geo-Hikes), Why us, E-Rocks (community tag).
+      Squarespace's own item that points at "/" (often named "Home") is shown as Courses and
+      linked to /courses. The "For Participants" folder moves to a person icon on the right
+      with the same dropdown. A small shopping-bag icon before it links to the Shop.
+      Also adds the Find a course button and the phone menu.
+   3. Hides the bar when you scroll down, shows it when you scroll up.
+   4. If anything goes wrong it removes what it added and Squarespace's normal
+      menu stays in place.
+  To change the course list: edit the JSON block below. Nothing else needs touching.
+============================================================================= -->
+
+<button id="gfs-back-to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 5l-7 7h4v7h6v-7h4l-7-7z" fill="currentColor"/>
+  </svg>
+</button>
+
+<!-- COURSE LIST: single source of truth. Edit here only. -->
+<script type="application/json" id="gfs-courses">
+{
+  "regions": [
+    "United States",
+    "Europe"
+  ],
+  "comingSoon": [
+    "Calgary & Canadian Rockies",
+    "Bakken / Three Forks"
+  ],
+  "courses": [
+    {
+      "id": "sandiego",
+      "path": "/sandiego",
+      "name": "San Diego",
+      "region": "United States",
+      "subtitle": "Deepwater Reservoir Architecture",
+      "navLine": "Deepwater reservoir architecture",
+      "status": "scheduled",
+      "priceUSD": 9499,
+      "sessions": [
+        {
+          "start": "2027-02-21",
+          "end": "2027-02-26"
+        }
+      ]
+    },
+    {
+      "id": "kanabut",
+      "path": "/kanabut",
+      "name": "Kanab, UT",
+      "region": "United States",
+      "subtitle": "Updip-to-downdip play element prediction and linkage",
+      "navLine": "Western Interior Seaway",
+      "status": "dates-tba",
+      "priceUSD": null,
+      "sessions": []
+    },
+    {
+      "id": "westtexas",
+      "path": "/westtexas",
+      "name": "West Texas",
+      "region": "United States",
+      "subtitle": "Play, prospect and field characterization across carbonate, clastic and unconventional systems",
+      "navLine": "Permian Basin sequence stratigraphy",
+      "status": "scheduled",
+      "priceUSD": 8200,
+      "sessions": [
+        {
+          "start": "2027-04-26",
+          "end": "2027-04-30"
+        }
+      ]
+    },
+    {
+      "id": "ikf",
+      "path": "/ikf",
+      "name": "Inyan Kara",
+      "region": "United States",
+      "subtitle": "Williston Basin SWD/CCS",
+      "navLine": "SWD & CCS · Black Hills",
+      "status": "scheduled",
+      "priceUSD": 9995,
+      "note": "Fall dates coming soon",
+      "sessions": [
+        {
+          "start": "2027-05-10",
+          "end": "2027-05-15"
+        }
+      ]
+    },
+    {
+      "id": "rsu",
+      "path": "/rsu",
+      "name": "Rock Springs Uplift",
+      "region": "United States",
+      "subtitle": "Continental clastic systems",
+      "navLine": "Mesaverde sequence stratigraphy · WY",
+      "status": "dates-tba",
+      "priceUSD": 8499,
+      "sessions": []
+    },
+    {
+      "id": "scotland",
+      "path": "/scotland",
+      "name": "Scotland",
+      "region": "Europe",
+      "subtitle": "Play, Prospect & Field Characterization",
+      "navLine": "North Sea analog · Moray Firth",
+      "status": "scheduled",
+      "priceUSD": 5800,
+      "sessions": [
+        {
+          "start": "2027-04-11",
+          "end": "2027-04-14"
+        },
+        {
+          "start": "2027-04-15",
+          "end": "2027-04-18"
+        }
+      ]
+    },
+    {
+      "id": "ainsa",
+      "path": "/ainsa",
+      "name": "Ainsa, Spain",
+      "region": "Europe",
+      "subtitle": "Deepwater Systems & Source-to-Sink",
+      "navLine": "Pyrenees deepwater turbidites",
+      "status": "on-demand",
+      "priceUSD": 8200,
+      "sessions": []
+    },
+    {
+      "id": "ireland",
+      "path": "/ireland",
+      "name": "Kilkee, Ireland",
+      "region": "Europe",
+      "subtitle": "Deepwater Depositional Systems",
+      "navLine": "Ross Formation deepwater fan",
+      "status": "on-demand",
+      "priceUSD": 9400,
+      "sessions": []
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  /* ===== SETTINGS: links and behaviour you may want to change ===== */
+  var S = {
+    lead:         { text: "Why us", href: "/why-us" },               /* first menu item (a native Squarespace item with this link is used instead, never doubled) */
+    courses:      { text: "Courses", href: "/courses" },            /* second menu item: whatever Squarespace calls it ("Home", "Courses"), it is shown and linked as this */
+    cta:          { text: "Find a course", href: "/courses" },       /* top-right button: opens the Courses page */
+    ctaOpensForm: false,                                             /* true brings back the old behaviour: the button opens the interest form (set text to "Register interest", href "/#cta") */
+    allCourses:   { text: "All upcoming field schools", href: "/courses" },
+    extraLinks:   [{ text: "Payment & cancellation", href: "/cancellation" }],
+    explore:      { text: "Explore", items: [                        /* second menu item: a dropdown of these links */
+                    { text: "3D Outcrop Atlas", href: "/atlas", line: "Drone 3D models of outcrops, on one map" },
+                    { text: "Geo-Hikes", href: "/geo-hikes", line: "Open geology hikes with our friends at Geologic Maps Foundation" }
+                  ] },
+    shopIcon:     { text: "Shop", href: "/shop" },                   /* small bag icon before the person icon, and a Shop line in the phone menu; null hides it */
+    shop:         null,                                              /* to show the Shop: { text: "Shop", href: "/shop" } (sits after Explore) */
+    erocksTag:    "Community",                                       /* small tag after E-Rocks; "" for none */
+    participants: { label: "For participants", match: /participants/i },   /* the Squarespace folder whose pages the person icon lists */
+    hideFromNav:  ["/geo-hikes", "/atlas", "/shop"],                 /* top-level items kept out of the bar (the menus above show them); the pages stay live */
+    registerHash: "#register-interest",                              /* Home opens the interest form when it sees this */
+    wide:         1140,                                              /* below this width the Menu button replaces the bar */
+    hide:         { topZone: 80, delta: 10 },                        /* hide-on-scroll: always shown in the top 80px; hides after 10px of downward scroll */
+    topButtonAfter: 280
+  };
+
+  /* ===== Helpers ===== */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function make(tag, attrs, html) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]);
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function norm(p) { return (p || "/").replace(/\/+$/, "").toLowerCase() || "/"; }
+  function url(href) {              /* a bare "#" or javascript: link (Squarespace folder titles) points nowhere, never at the current page */
+    var raw = String(href == null ? "" : href).replace(/^\s+|\s+$/g, "");
+    if (!raw || raw === "#" || /^javascript:/i.test(raw)) return null;
+    try { return new URL(raw, location.href); } catch (e) { return null; }
+  }
+  function pathOf(href) { var u = url(href); return u ? norm(u.pathname) : ""; }
+  function isHere(href) { var u = url(href); return !!u && !u.hash && norm(u.pathname) === norm(location.pathname); }
+  function localHref(href) {          /* "/#cta" on the home page becomes "#cta" so the page scrolls itself */
+    var u = url(href);
+    return u && u.hash && norm(u.pathname) === norm(location.pathname) && document.getElementById(u.hash.slice(1)) ? u.hash : href;
+  }
+  function topLink(row) { var a = row.firstElementChild; while (a && a.tagName !== "A") a = a.nextElementSibling; return a; }
+  function calm() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+
+  /* One scroll listener and one resize listener for everything (work happens once per frame) */
+  var onScrollFns = [], onResizeFns = [], sQ = false, rQ = false;
+  function onScroll(fn) { onScrollFns.push(fn); }
+  function onResize(fn) { onResizeFns.push(fn); }
+  window.addEventListener("scroll", function () {
+    if (sQ) return; sQ = true;
+    requestAnimationFrame(function () { sQ = false; onScrollFns.forEach(function (f) { f(); }); });
+  }, { passive: true });
+  window.addEventListener("resize", function () {
+    if (rQ) return; rQ = true;
+    requestAnimationFrame(function () { rQ = false; onResizeFns.forEach(function (f) { f(); }); });
+  });
+
+  /* ===== Course data (from the JSON block above) ===== */
+  var DATA = (function () {
+    try {
+      var d = JSON.parse(document.getElementById("gfs-courses").textContent.replace(/\/\*[\s\S]*?\*\//g, ""));
+      if (!d || !Array.isArray(d.courses)) return null;
+      window.GFS_COURSES = d;          /* other scripts on the site can read the same list */
+      return d;
+    } catch (e) { return null; }
+  })();
+  function courseGroups() {
+    if (!DATA) return [];
+    return (DATA.regions || []).map(function (r) {
+      return { name: r, items: DATA.courses.filter(function (c) { return c.region === r; }) };
+    }).filter(function (g) { return g.items.length; });
+  }
+  function onCoursePage() { return norm(location.pathname) === norm(S.courses.href) || (!!DATA && DATA.courses.some(function (c) { return norm(c.path) === norm(location.pathname); })); }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function ymd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null; }
+  function span(a, b) {               /* "Feb 21–26, 2027", "Jun 28 – Jul 3, 2027", "Dec 30, 2026 – Jan 3, 2027" */
+    if (!b) return MON[a.m] + " " + a.d + ", " + a.y;
+    if (a.y !== b.y) return MON[a.m] + " " + a.d + ", " + a.y + " \u2013 " + MON[b.m] + " " + b.d + ", " + b.y;
+    if (a.m !== b.m) return MON[a.m] + " " + a.d + " \u2013 " + MON[b.m] + " " + b.d + ", " + b.y;
+    return MON[a.m] + " " + a.d + "\u2013" + b.d + ", " + b.y;
+  }
+  function dateTag(c) {               /* next session that has not ended; "Dates TBA" / "On request" otherwise */
+    var now = new Date(), today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    var next = (c.sessions || []).map(function (x) { return { a: ymd(x.start), b: ymd(x.end) }; })
+      .filter(function (x) { return x.a && (x.b || x.a).y * 10000 + ((x.b || x.a).m + 1) * 100 + (x.b || x.a).d >= today; })
+      .sort(function (p, q) { return (p.a.y - q.a.y) || (p.a.m - q.a.m) || (p.a.d - q.a.d); })[0];
+    if (next) return '<span class="gfs-hdr-date">' + esc(span(next.a, next.b)) + "</span>";
+    if (c.status === "on-demand") return '<span class="gfs-hdr-date is-tba">On request</span>';
+    return '<span class="gfs-hdr-date is-tba">Dates TBA</span>';
+  }
+  function courseLink(c) {
+    return '<li><a href="' + esc(c.path) + '"' + (isHere(c.path) ? ' aria-current="page"' : "") + "><span class=\"gfs-hdr-cname\">" + esc(c.name) + dateTag(c) + "</span><small>" + esc(c.navLine || c.subtitle || "") + "</small></a></li>";
+  }
+  function exploreLink(x) {
+    return '<li><a href="' + esc(x.href) + '"' + (isHere(x.href) ? ' aria-current="page"' : "") + ">" + esc(x.text) + (x.line ? "<small>" + esc(x.line) + "</small>" : "") + "</a></li>";
+  }
+  var BAG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 8.5h13.6l-1.1 11.2a1.5 1.5 0 0 1-1.5 1.3H7.8a1.5 1.5 0 0 1-1.5-1.3L5.2 8.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ER_MARK = '<svg class="gfs-er-ico" viewBox="0 0 24 14" aria-hidden="true" focusable="false"><path d="M0 14 7.5 3.5l3.6 5 3-3.6L24 14z" fill="currentColor"/><path d="M19 1.2l.55 1.6 1.65.05-1.3 1 .45 1.6-1.35-.95-1.35.95.45-1.6-1.3-1 1.65-.05z" fill="currentColor"/></svg>';
+  function soonItem(name) {   /* plain text, no link, skipped by Tab */
+    return '<li class="gfs-hdr-soonitem">' + esc(name) + ' <span class="gfs-hdr-soon-tag">Coming soon</span><span class="gfs-hdr-vh">, not yet available</span></li>';
+  }
+  function soonList() { return (DATA && DATA.comingSoon) || []; }
+
+  /* ===== 1. Back-to-top ===== */
+  function backToTop() {
+    var btn = $("#gfs-back-to-top");
+    if (!btn) return;
+    onScroll(function () { btn.classList.toggle("is-visible", (window.pageYOffset || 0) > S.topButtonAfter); });
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
+      var first = $("#header .header-skip-link") || $("#header a[href], #header button");   /* keep keyboard focus from being lost */
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+    });
+    btn.classList.toggle("is-visible", (window.pageYOffset || 0) > S.topButtonAfter);
+  }
+
+  /* ===== 2. Header ===== */
+  var made = [];                       /* everything we add, so a failure can be undone */
+  function add(parent, node, before) { parent.insertBefore(node, before || null); made.push(node); return node; }
+  var toggles = [];                    /* every dropdown button, so scrolling never hides an open one */
+  function wire(row, btn, panel) {     /* one dropdown: click or Enter toggles, ArrowDown opens and focuses, arrows move, Esc closes, outside click closes */
+    toggles.push(btn);
+    function setOpen(open, focusFirst) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      row.classList.toggle("gfs-open", open);
+      if (open && focusFirst) { var f = $("a", panel); if (f) f.focus(); }
+    }
+    btn.addEventListener("click", function (e) { e.preventDefault(); setOpen(btn.getAttribute("aria-expanded") !== "true"); });
+    btn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true, true); } });
+    row.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { setOpen(false); btn.focus(); }
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && panel.contains(document.activeElement)) {
+        var links = $$("a", panel), i = links.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
+        if (i >= 0 && i < links.length) { e.preventDefault(); links[i].focus(); }
+      }
+    });
+    row.addEventListener("focusout", function (e) { if (!row.contains(e.relatedTarget)) setOpen(false); });
+    document.addEventListener("click", function (e) { if (!row.contains(e.target)) setOpen(false); });
+  }
+
+  function buildHeader() {
+    var header = $("#header"), desk = header && $(".header-display-desktop", header);
+    var list = desk && $(".header-nav-list", desk), actions = desk && $(".header-actions", desk);
+    if (!header || !desk || !list || !actions) return false;    /* Squarespace changed its markup: leave the normal menu alone */
+    if (header.hasAttribute("data-gfs-hdr")) return true;
+
+    /* logo: one accessible name, the arch image is decorative */
+    var logoA = $(".header-title-logo a", desk), logoImg = logoA && $("img", logoA);
+    if (logoA) logoA.setAttribute("aria-label", "Geology Field School home");
+    if (logoImg) logoImg.setAttribute("alt", "");
+
+    /* E-Rocks: plain menu text with a small mountain mark and a tag (v5.4; the big purple logo is no longer used) */
+
+    /* --- top-level rows --- */
+    function rows() { return $$(":scope > .header-nav-item", list); }
+    var lead = null, template = null;
+    rows().forEach(function (r) {
+      var a = topLink(r);
+      if (a && !template && !r.classList.contains("header-nav-item--folder")) template = r;
+      if (a && pathOf(a.getAttribute("href")) === norm(S.lead.href) && !url(a.getAttribute("href")).hash) {
+        if (lead) r.classList.add("gfs-hdr-navhide"); else lead = r;
+      }
+    });
+    if (!lead) {
+      lead = template ? template.cloneNode(true) : make("div", { "class": "header-nav-item header-nav-item--collection" }, "<a></a>");
+      lead.classList.remove("header-nav-item--active", "gfs-hdr-navhide");
+      $$(":scope > :not(a)", lead).forEach(function (x) { x.parentNode.removeChild(x); });
+      var la = topLink(lead); la.setAttribute("href", S.lead.href); la.removeAttribute("aria-current"); la.textContent = S.lead.text;
+      made.push(lead);
+    }
+    list.insertBefore(lead, list.firstElementChild);
+    var leadOn = isHere(S.lead.href);
+    lead.classList.toggle("header-nav-item--active", leadOn);
+    if (leadOn) topLink(lead).setAttribute("aria-current", "page"); else topLink(lead).removeAttribute("aria-current");
+
+    rows().forEach(function (r) {
+      var a = topLink(r) || $(".header-nav-folder-title", r);
+      var href = a && a.getAttribute && a.getAttribute("href");
+      if (href && S.hideFromNav.some(function (h) { return norm(h) === pathOf(href); })) r.classList.add("gfs-hdr-navhide");
+      if (href && pathOf(href) === "/erocks") r.classList.add("gfs-erocks");
+    });
+
+    /* --- the menu is: Courses, Explore, (Shop), Why us, E-Rocks; For Participants moves to the person icon ---
+       Squarespace's own item for the course list may be called "Home" (it links to "/") or "Courses": either becomes Courses, linked to the Courses page.
+       If the site has both a "/" item and a real "/courses" item, the real one is used and the other is hidden. */
+    var cands = rows().filter(function (r) {
+      if (r === lead || r.classList.contains("header-nav-item--folder") || r.classList.contains("gfs-hdr-navhide") || r.classList.contains("gfs-erocks")) return false;
+      var a = topLink(r), p = a ? pathOf(a.getAttribute("href")) : "";
+      return p === "/" || p === norm(S.courses.href) || /^(home|courses)$/.test((r.textContent || "").replace(/\s+/g, " ").trim().toLowerCase());
+    });
+    var cRow = cands.filter(function (r) { return pathOf((topLink(r) || {}).getAttribute ? topLink(r).getAttribute("href") : "") === norm(S.courses.href); })[0] || cands[0];
+    cands.forEach(function (r) { if (r !== cRow) r.classList.add("gfs-hdr-navhide"); });
+    if (cRow) {
+      var ca0 = topLink(cRow);
+      if (ca0) { ca0.setAttribute("href", S.courses.href); ca0.textContent = S.courses.text; }
+      cRow.classList.remove("header-nav-item--homepage");
+    }
+    var pRow = rows().filter(function (r) { return r.classList.contains("header-nav-item--folder") && /participants/i.test(r.textContent || ""); })[0];
+    var eRow = rows().filter(function (r) { return r.classList.contains("gfs-erocks"); })[0];
+    if (pRow) pRow.classList.add("gfs-hdr-navhide");      /* shown under the person icon instead */
+    function mkRow(cls) {                                    /* a new top-level row shaped like Squarespace's own */
+      var r = template ? template.cloneNode(true) : make("div", { "class": "header-nav-item header-nav-item--collection" }, "<a></a>");
+      r.classList.remove("header-nav-item--active", "gfs-hdr-navhide", "gfs-erocks", "header-nav-item--homepage");
+      $$(":scope > :not(a)", r).forEach(function (x) { x.parentNode.removeChild(x); });
+      r.classList.add(cls); made.push(r); return r;
+    }
+    var xRow = null, shopRow = null;
+    if (S.explore && S.explore.items && S.explore.items.length) {
+      xRow = mkRow("gfs-hdr-explore");
+      var xa = topLink(xRow); if (xa) xRow.removeChild(xa);
+      xRow.insertBefore(make("button", { type: "button", "class": "gfs-hdr-xbtn", "aria-expanded": "false", "aria-controls": "gfs-hdr-explore" }, esc(S.explore.text) + '<i aria-hidden="true"></i>'), xRow.firstChild);
+      xRow.classList.toggle("header-nav-item--active", S.explore.items.some(function (x) { return isHere(x.href); }));
+    }
+    if (S.shop && S.shop.href) {
+      shopRow = mkRow("gfs-hdr-shop"); var sa = topLink(shopRow);
+      sa.setAttribute("href", S.shop.href); sa.textContent = S.shop.text; sa.removeAttribute("aria-current");
+      if (isHere(S.shop.href)) { shopRow.classList.add("header-nav-item--active"); sa.setAttribute("aria-current", "page"); }
+    }
+    if (eRow) {
+      var ea = topLink(eRow);
+      if (ea && !$(".gfs-er-ico", ea)) {
+        var et = (ea.textContent || "E-Rocks").replace(/\s+/g, " ").trim();
+        ea.innerHTML = ER_MARK + '<span class="gfs-er-name">' + esc(et) + "</span>" + (S.erocksTag ? '<span class="gfs-er-tag">' + esc(S.erocksTag) + "</span>" : "");
+      }
+    }
+    [eRow, lead, shopRow, xRow, cRow].forEach(function (r) { if (r) list.insertBefore(r, list.firstElementChild); });   /* last one placed ends up first */
+    $$('.header-menu [data-folder="root"] .header-menu-nav-item').forEach(function (r) {   /* Squarespace's own phone menu, if it ever shows */
+      var a = topLink(r);
+      if (a && S.hideFromNav.some(function (h) { return norm(h) === pathOf(a.getAttribute("href")); })) r.classList.add("gfs-hdr-navhide");
+    });
+
+    /* --- Courses: dropdown panel built from the course list --- */
+    var coursesRow = rows().filter(function (r) {
+      return !r.classList.contains("header-nav-item--folder") && (r.textContent || "").replace(/\s+/g, " ").trim().toLowerCase() === "courses";
+    })[0];
+    var groups = courseGroups(), caret = null, panel = null;
+    if (coursesRow && groups.length) {
+      var ca = topLink(coursesRow);
+      if (ca && ca.getAttribute("href") === "/") ca.setAttribute("href", localHref(S.allCourses.href));
+      var h = "";
+      groups.forEach(function (g) {
+        h += '<div class="gfs-hdr-col"><p class="gfs-hdr-grp">' + esc(g.name) + '</p><ul aria-label="' + esc(g.name) + '">' + g.items.map(courseLink).join("") + "</ul></div>";
+      });
+      if (soonList().length) h += '<div class="gfs-hdr-soon"><ul aria-label="Coming soon">' + soonList().map(soonItem).join("") + "</ul></div>";
+      h += '<div class="gfs-hdr-foot"><a href="' + esc(localHref(S.allCourses.href)) + '">' + esc(S.allCourses.text) + " &rarr;</a>" +
+           S.extraLinks.map(function (x) { return '<a href="' + esc(x.href) + '">' + esc(x.text) + "</a>"; }).join("") + "</div>";
+      panel = make("div", { "class": "gfs-hdr-panel", id: "gfs-hdr-courses" }, h);
+      panel.style.setProperty("--gfs-cols", groups.length);
+      caret = make("button", { type: "button", "class": "gfs-hdr-caret", "aria-expanded": "false", "aria-controls": "gfs-hdr-courses", "aria-label": "Show courses" }, '<i aria-hidden="true"></i>');
+      coursesRow.classList.add("gfs-hdr-has-panel");
+      /* Squarespace marks "Courses" current on Home (its link is "/"); only show it current on a course page */
+      coursesRow.classList.toggle("header-nav-item--active", onCoursePage());
+      if (ca) { if (onCoursePage()) ca.setAttribute("aria-current", "true"); else ca.removeAttribute("aria-current"); }
+      add(coursesRow, caret); add(coursesRow, panel);
+      wire(coursesRow, caret, panel);
+    } else {
+      /* If Courses is a Squarespace folder instead, just add the coming-soon names to its dropdown */
+      var folder = rows().filter(function (r) {
+        var t = $(".header-nav-folder-title-text", r);
+        return r.classList.contains("header-nav-item--folder") && t && t.textContent.replace(/\s+/g, " ").trim().toLowerCase() === "courses";
+      })[0];
+      var fc = folder && $(".header-nav-folder-content", folder);
+      if (fc && soonList().length) add(fc, make("div", { "class": "gfs-hdr-soon" }, '<ul aria-label="Coming soon">' + soonList().map(soonItem).join("") + "</ul>"));
+    }
+
+    /* --- Explore: dropdown of the S.explore links --- */
+    if (xRow) {
+      var xbtn = $(".gfs-hdr-xbtn", xRow);
+      var xpanel = make("div", { "class": "gfs-hdr-panel gfs-hdr-panel--one", id: "gfs-hdr-explore" }, '<ul aria-label="' + esc(S.explore.text) + '">' + S.explore.items.map(exploreLink).join("") + "</ul>");
+      add(xRow, xpanel); wire(xRow, xbtn, xpanel);
+    }
+
+    /* --- person icon: the For Participants folder's pages, in a small dropdown on the right --- */
+    var visible = rows().filter(function (r) { return !r.classList.contains("gfs-hdr-navhide"); });
+    var pLinks = pRow ? $$(".header-nav-folder-item a", pRow).map(function (a) { return { text: a.textContent.replace(/\s+/g, " ").trim(), href: a.getAttribute("href") }; }) : [];
+    var pWrap = null;
+    if (pLinks.length) {
+      pWrap = make("div", { "class": "gfs-hdr-person" });
+      var pbtn = make("button", { type: "button", "class": "gfs-hdr-pbtn", "aria-expanded": "false", "aria-controls": "gfs-hdr-people", "aria-label": S.participants.label, title: S.participants.label }, PERSON + '<i aria-hidden="true"></i>');
+      var ppanel = make("div", { "class": "gfs-hdr-panel gfs-hdr-panel--one gfs-hdr-panel--right", id: "gfs-hdr-people" },
+        '<p class="gfs-hdr-grp">' + esc(S.participants.label) + '</p><ul aria-label="' + esc(S.participants.label) + '">' + pLinks.map(function (x) {
+          return '<li><a href="' + esc(x.href) + '"' + (isHere(x.href) ? ' aria-current="page"' : "") + ">" + esc(x.text) + "</a></li>"; }).join("") + "</ul>");
+      pWrap.appendChild(pbtn); pWrap.appendChild(ppanel);
+      if (pLinks.some(function (x) { return isHere(x.href); })) pWrap.classList.add("is-on");
+      add(actions, pWrap, actions.firstChild); wire(pWrap, pbtn, ppanel);
+    }
+
+    /* --- shop bag: one small link, placed before the person icon --- */
+    var shopA = null;
+    if (S.shopIcon && S.shopIcon.href) {
+      shopA = make("a", { "class": "gfs-hdr-shopbtn", href: S.shopIcon.href, "aria-label": S.shopIcon.text, title: S.shopIcon.text }, BAG);
+      if (isHere(S.shopIcon.href)) { shopA.classList.add("is-on"); shopA.setAttribute("aria-current", "page"); }
+      add(actions, shopA, actions.firstChild);
+    }
+
+    /* --- Find a course button (settings above decide label and link; a native Squarespace button is relabelled, never doubled) --- */
+    var sqCta = $(".header-actions-action--cta a", actions);
+    var ctaHref = S.cta.href, ctaText = S.cta.text;
+    if (sqCta) { sqCta.setAttribute("href", localHref(ctaHref)); sqCta.textContent = ctaText; }
+    else add(actions, make("a", { "class": "gfs-hdr-cta", href: localHref(ctaHref) }, esc(ctaText)));
+    var socialBox = $(".header-actions-action--social", actions), ctaEl = sqCta ? sqCta.closest(".header-actions-action--cta") || sqCta : $(".gfs-hdr-cta", actions);
+    if (pWrap && ctaEl && ctaEl.parentNode === actions) actions.insertBefore(pWrap, ctaEl);          /* order: shop, person, Find a course, socials */
+    if (shopA && (pWrap || ctaEl) && (pWrap || ctaEl).parentNode === actions) actions.insertBefore(shopA, pWrap || ctaEl);
+    if (socialBox && ctaEl && ctaEl.parentNode === actions) { actions.insertBefore(socialBox, ctaEl.nextSibling); socialBox.classList.add("gfs-hdr-social"); }
+
+    /* --- phone / tablet menu --- */
+    var burger = add(actions, make("button", { type: "button", "class": "gfs-hdr-burger", "aria-expanded": "false", "aria-controls": "gfs-hdr-drawer", "aria-label": "Open menu" },
+      '<span class="gfs-hdr-burger-txt">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>'));
+
+    var dh = '<div class="gfs-hdr-drawer-top"><a href="/" aria-label="Geology Field School home">' +
+      (logoImg ? '<img src="' + esc(logoImg.currentSrc || logoImg.src) + '" alt="" width="45" height="40">' : "") + '</a>' +
+      '<button type="button" class="gfs-hdr-close" aria-label="Close menu">Close<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>' +
+      '<div class="gfs-hdr-drawer-cta"><a class="gfs-hdr-cta" href="' + esc(localHref(ctaHref)) + '">' + esc(ctaText) + '</a></div><nav aria-label="Site"><ul>';
+    visible.forEach(function (r, i) {
+      var num = "", sub = "i" + i;
+      if (r === xRow) {
+        dh += '<li><button type="button" class="gfs-hdr-acc' + (r.classList.contains("header-nav-item--active") ? " gfs-hdr-on" : "") + '" aria-expanded="false" aria-controls="gfs-hdr-' + sub + '">' + esc(S.explore.text) + '<i aria-hidden="true"></i></button><ul class="gfs-hdr-sub" id="gfs-hdr-' + sub + '" hidden>' + S.explore.items.map(exploreLink).join("") + "</ul></li>";
+      } else if (r.classList.contains("header-nav-item--folder")) {
+        var title = ($(".header-nav-folder-title-text", r) || r).textContent.trim();
+        var items = $$(".header-nav-folder-item a", r).map(function (a) {
+          return '<li><a href="' + esc(a.getAttribute("href")) + '"' + (isHere(a.getAttribute("href")) ? ' aria-current="page"' : "") + ">" + esc(a.textContent.trim()) + "</a></li>";
+        }).join("");
+        dh += '<li><button type="button" class="gfs-hdr-acc" aria-expanded="false" aria-controls="gfs-hdr-' + sub + '">' + num + esc(title) + '<i aria-hidden="true"></i></button><ul class="gfs-hdr-sub" id="gfs-hdr-' + sub + '" hidden>' + items + "</ul></li>";
+      } else if (r === coursesRow && groups.length) {
+        var body = groups.map(function (g) { return '<li><span class="gfs-hdr-grp">' + esc(g.name) + '</span><ul aria-label="' + esc(g.name) + '">' + g.items.map(courseLink).join("") + "</ul></li>"; }).join("");
+        if (soonList().length) body += '<li class="gfs-hdr-soonsep" aria-hidden="true"></li>' + soonList().map(soonItem).join("");
+        body += '<li><a class="gfs-hdr-all" href="' + esc(localHref(S.allCourses.href)) + '">' + esc(S.allCourses.text) + " &rarr;</a></li>" +
+                S.extraLinks.map(function (x) { return '<li><a href="' + esc(x.href) + '">' + esc(x.text) + "</a></li>"; }).join("");
+        dh += '<li><button type="button" class="gfs-hdr-acc' + (onCoursePage() ? " gfs-hdr-on" : "") + '" aria-expanded="false" aria-controls="gfs-hdr-' + sub + '">' + num + 'Courses<i aria-hidden="true"></i></button><ul class="gfs-hdr-sub" id="gfs-hdr-' + sub + '" hidden>' + body + "</ul></li>";
+      } else {
+        var a = topLink(r); if (!a) return;
+        var hr = a.getAttribute("href"), isER = r.classList.contains("gfs-erocks");
+        var inner = isER ? a.innerHTML : esc((a.textContent || "").trim());
+        dh += '<li><a href="' + esc(hr) + '"' + (isER ? ' class="gfs-erocks"' : "") + (isHere(hr) ? ' aria-current="page"' : "") + ">" + inner + "</a></li>";
+      }
+    });
+    if (pLinks.length) {
+      dh += '<li><button type="button" class="gfs-hdr-acc gfs-hdr-acc--person' + (pWrap && pWrap.classList.contains("is-on") ? " gfs-hdr-on" : "") + '" aria-expanded="false" aria-controls="gfs-hdr-ppl">' + PERSON + esc(S.participants.label) + '<i aria-hidden="true"></i></button><ul class="gfs-hdr-sub" id="gfs-hdr-ppl" hidden>' +
+        pLinks.map(function (x) { return '<li><a href="' + esc(x.href) + '"' + (isHere(x.href) ? ' aria-current="page"' : "") + ">" + esc(x.text) + "</a></li>"; }).join("") + "</ul></li>";
+    }
+    if (shopA) dh += '<li><a class="gfs-hdr-shopline" href="' + esc(S.shopIcon.href) + '"' + (isHere(S.shopIcon.href) ? ' aria-current="page"' : "") + ">" + BAG + esc(S.shopIcon.text) + "</a></li>";
+    dh += "</ul></nav>";
+    var social = $$(".header-actions-action--social a", actions);
+    if (social.length) dh += '<div class="gfs-hdr-drawer-social">' + social.map(function (s) {
+      var c = s.cloneNode(true); c.removeAttribute("style"); c.removeAttribute("class"); c.setAttribute("rel", "noopener noreferrer"); return c.outerHTML;
+    }).join("") + "</div>";
+    var drawer = add(document.body, make("div", { "class": "gfs-hdr-drawer", id: "gfs-hdr-drawer", role: "dialog", "aria-modal": "true", "aria-label": "Site menu", hidden: "" }, dh));
+    var closeBtn = $(".gfs-hdr-close", drawer), lastFocus = null, holdUntil = 0, holdStart = 0;
+    function hold() { holdStart = Date.now(); holdUntil = holdStart + 1000; }
+
+    function openDrawer() { lastFocus = document.activeElement; drawer.removeAttribute("hidden"); burger.setAttribute("aria-expanded", "true"); root.classList.add("gfs-hdr-lock"); closeBtn.focus(); }
+    function closeDrawer(restore) {
+      if (drawer.hasAttribute("hidden")) return;
+      drawer.setAttribute("hidden", ""); burger.setAttribute("aria-expanded", "false"); root.classList.remove("gfs-hdr-lock"); hold();
+      if (restore !== false) (lastFocus && document.contains(lastFocus) ? lastFocus : burger).focus();
+    }
+    burger.addEventListener("click", function () { if (drawer.hasAttribute("hidden")) openDrawer(); else closeDrawer(); });
+    closeBtn.addEventListener("click", function () { closeDrawer(); });
+    drawer.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); closeDrawer(); return; }
+      if (e.key !== "Tab") return;
+      var f = $$("a[href],button:not([disabled])", drawer).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    drawer.addEventListener("click", function (e) {
+      var accBtn = e.target.closest && e.target.closest(".gfs-hdr-acc");
+      if (accBtn) {
+        var open = accBtn.getAttribute("aria-expanded") !== "true", box = document.getElementById(accBtn.getAttribute("aria-controls"));
+        accBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (box) { if (open) box.removeAttribute("hidden"); else box.setAttribute("hidden", ""); }
+        return;
+      }
+      if (e.target.closest && e.target.closest("a[href]")) closeDrawer(false);
+    });
+    document.addEventListener("click", function (e) {      /* a tap on the dimmed page closes the menu */
+      if (!drawer.hasAttribute("hidden") && !drawer.contains(e.target) && !burger.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closeDrawer(); }
+    }, true);
+    onResize(function () { if (window.innerWidth >= S.wide && !drawer.hasAttribute("hidden")) closeDrawer(false); });
+
+    /* --- bar height: tells the pages that dock under the bar where it ends --- */
+    function syncHeight() {
+      if (root.classList.contains("gfs-hdr-hidden")) return;            /* CSS holds it at 0 while hidden */
+      var r = header.getBoundingClientRect();
+      if (r.height) root.style.setProperty("--header-height", r.height + "px");
+      if (getComputedStyle(header).position === "fixed") root.style.setProperty("--gfs-hdr-h", Math.max(0, Math.round(header.offsetTop + header.offsetHeight)) + "px");
+      else root.style.removeProperty("--gfs-hdr-h");
+    }
+    if (window.ResizeObserver) new ResizeObserver(syncHeight).observe(header);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeight);
+    window.addEventListener("load", syncHeight);
+    onResize(syncHeight);
+
+    /* --- hide on scroll down, show on any scroll up --- */
+    var lastY = Math.max(0, window.pageYOffset || 0), down = 0;
+    function setHidden(h) {
+      if (h === root.classList.contains("gfs-hdr-hidden")) return;
+      root.classList.toggle("gfs-hdr-hidden", h);
+      if (!h) syncHeight();
+    }
+    function keepShown() {      /* never hide while the menu is open, a dropdown is open, keyboard focus is in the bar, or just after a jump */
+      if (!drawer.hasAttribute("hidden")) return true;
+      if (toggles.some(function (t) { return t.getAttribute("aria-expanded") === "true"; })) return true;
+      if ($('.header-nav-folder-title[aria-expanded="true"]', header)) return true;
+      try { if ($(".header-nav-item:hover", header) && $(".gfs-hdr-panel, .header-nav-folder-content", $(".header-nav-item:hover", header))) return true; } catch (e) {}
+      try { if ($(":focus-visible", header)) return true; } catch (e) {}
+      return Date.now() < holdUntil;
+    }
+    onScroll(function () {
+      root.classList.toggle("gfs-hdr-scrolled", (window.pageYOffset || 0) > 8);
+      var max = Math.max(0, (root.scrollHeight || 0) - window.innerHeight);
+      var y = Math.min(max, Math.max(0, window.pageYOffset || root.scrollTop || 0)), d = y - lastY;      /* clamped: iOS rubber-band cannot flicker the bar */
+      lastY = y;
+      if (holdUntil && Date.now() < holdUntil && d !== 0) holdUntil = Math.min(holdStart + 2500, Date.now() + 200);
+      if (y <= S.hide.topZone || d < -0.5 || keepShown()) { down = 0; setHidden(false); return; }
+      if (d > 0) { down += d; if (down >= S.hide.delta && y > header.offsetHeight) setHidden(true); }
+    });
+    header.addEventListener("focusin", function () { setHidden(false); });
+    window.addEventListener("hashchange", function () { hold(); setHidden(false); });
+    onResize(function () { down = 0; setHidden(false); });
+
+    /* --- Optional (S.ctaOpensForm): the button opens the page's own interest form; other pages go Home with the hash --- */
+    var arrived = (location.hash || "").toLowerCase() === S.registerHash;
+    try { var note = +sessionStorage.getItem("gfs-hdr-reg") || 0; if (note) { sessionStorage.removeItem("gfs-hdr-reg"); if (Date.now() - note < 30000) arrived = true; } } catch (e) {}
+    function watchReturn(ret) {
+      var pop = document.getElementById("gfs-form-pop");
+      if (!pop || !window.MutationObserver) return;
+      var mo = new MutationObserver(function () {
+        if (pop.hidden || pop.style.display === "none" || !pop.isConnected) {
+          mo.disconnect();
+          setTimeout(function () { if (document.contains(ret) && ret.offsetParent !== null) { try { ret.focus({ preventScroll: true }); } catch (x) { ret.focus(); } } }, 0);
+        }
+      });
+      mo.observe(pop, { attributes: true, attributeFilter: ["hidden", "style"] });
+    }
+    function openInterest(btn, e) {
+      var inDrawer = drawer.contains(btn);
+      if (typeof window.GFS_OPEN_FORM === "function") {
+        e.preventDefault(); e.stopPropagation();
+        if (inDrawer) closeDrawer(false);
+        var ret = inDrawer ? burger : btn, ok = true;
+        try {
+          if (typeof window.GFS_FORM_OPEN === "function") ok = window.GFS_FORM_OPEN({ k: "interest", c: "" }) !== false;
+          else { btn.setAttribute("data-gfs-form", "interest"); btn.setAttribute("data-gfs-course", "Geology Field School"); btn.setAttribute("data-gfs-dates", ""); window.GFS_OPEN_FORM(btn); }
+        } catch (x) { ok = false; }
+        btn.removeAttribute("data-gfs-form"); btn.removeAttribute("data-gfs-course"); btn.removeAttribute("data-gfs-dates");
+        if (!ok) { var hr = btn.getAttribute("href"); if (hr) location.href = hr; return; }
+        setTimeout(function () { watchReturn(ret); }, 0);
+        return;
+      }
+      if (norm(location.pathname) !== "/") {
+        e.preventDefault(); e.stopPropagation();
+        if (inDrawer) closeDrawer(false);
+        try { sessionStorage.setItem("gfs-hdr-reg", String(Date.now())); } catch (x) {}
+        location.href = "/" + S.registerHash;
+      }
+    }
+    window.addEventListener("click", function (e) {      /* capture: runs before the page's own click handlers */
+      if (e.defaultPrevented || e.button || !e.target || !e.target.closest) return;
+      var cta = e.target.closest(".gfs-hdr-cta,#header .header-actions-action--cta a");
+      if (cta && S.ctaOpensForm && (header.contains(cta) || drawer.contains(cta))) { openInterest(cta, e); return; }
+      var a = e.target.closest('a[href*="#"]');
+      if (a) { var u = url(a.getAttribute("href")); if (u && u.hash && norm(u.pathname) === norm(location.pathname)) { hold(); setHidden(false); } }
+    }, true);
+    if (arrived && norm(location.pathname) === "/") {
+      setTimeout(function () { if (typeof window.GFS_OPEN_FORM !== "function") { var c = document.getElementById("cta"); if (c) c.scrollIntoView(); } }, 2500);
+    }
+
+    header.setAttribute("data-gfs-hdr", "1");
+    root.classList.add("gfs-hdr");
+    syncHeight();
+    return true;
+  }
+
+  /* ===== Start ===== */
+  function start() {
+    try { backToTop(); } catch (e) { if (window.console) console.warn("GFS back-to-top failed", e); }
+    try { buildHeader(); }
+    catch (err) {          /* undo everything we added; Squarespace's normal menu remains */
+      root.classList.remove("gfs-hdr", "gfs-hdr-lock", "gfs-hdr-hidden");
+      made.forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+      var h = $("#header"); if (h) h.removeAttribute("data-gfs-hdr");
+      if (window.console) console.warn("GFS header: fell back to the normal menu", err);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+<!-- ==== GFS HEADER v5.5 · END ==== -->

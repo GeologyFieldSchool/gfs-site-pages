@@ -1,0 +1,124 @@
+<!-- Geology Field School — homepage hero title · v8 · 2026-12-03 (standard palette)
+  Soft glass + barely-visible white Red Arch ghost · 1px blur.
+  EMT LOCK: never claim EMT on every trip. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<div id="gfs-home-title" data-gfs-pasty-version="8" class="gfs-home-title">
+<style>
+#gfs-home-title{
+  --gfs-red:#FF0000;
+  --gfs-ink:#0B0B0C;
+  --gfs-logo:url("https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/dca6c960-d6f7-4050-867c-9f53c822270c/RedArch2026large.png");
+  --font-display:"Oswald",system-ui,sans-serif;
+  --font-body:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  box-sizing:border-box;
+  width:100%;
+  max-width:34rem;
+  margin:0;
+  padding:0;
+  font-family:var(--font-body);
+  color:var(--gfs-ink);
+}
+#gfs-home-title *,#gfs-home-title *::before,#gfs-home-title *::after{box-sizing:border-box}
+#gfs-home-title .gfs-ht-glass{
+  position:relative;
+  display:block;
+  width:100%;
+  overflow:hidden;
+  padding:clamp(1.2rem,2.8vw,1.75rem) clamp(1.2rem,3vw,1.9rem) clamp(1.3rem,2.9vw,1.85rem);
+  background:#FFFFFF;
+  backdrop-filter:blur(1px);
+  -webkit-backdrop-filter:blur(1px);
+  border:0;
+  border-radius:1.1rem;
+}
+#gfs-home-title .gfs-ht-glass::before{
+  content:"";
+  position:absolute;
+  right:-4%;
+  top:50%;
+  transform:translateY(-52%);
+  width:min(58%, 15rem);
+  aspect-ratio:767 / 681;
+  background:var(--gfs-logo) center / contain no-repeat;
+  opacity:0.18;
+  pointer-events:none;
+  z-index:0;
+  /* wash logo to soft white so it barely reads */
+  filter:brightness(0) invert(1) opacity(0.85);
+}
+#gfs-home-title .gfs-ht-inner{position:relative;z-index:1;max-width:21.5rem}
+#gfs-home-title .gfs-ht-lines{margin:0;padding:0}
+#gfs-home-title .gfs-ht-line{
+  margin:0;padding:0;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(2rem,4.6vw,3.1rem);
+  line-height:1.05;
+  letter-spacing:0.01em;
+  color:var(--gfs-red);
+}
+#gfs-home-title .gfs-ht-line + .gfs-ht-line{margin-top:0.06em}
+#gfs-home-title .gfs-ht-points{
+  margin:0.95rem 0 0;
+  padding:0;
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(0.9rem,1.5vw,1.02rem);
+  line-height:1.4;
+  letter-spacing:0.015em;
+  color:#26231F;
+}
+#gfs-home-title .gfs-ht-sep{
+  display:inline-block;
+  margin:0 0.4em;
+  font-weight:400;
+  color:#A3A3A3;
+}
+#gfs-home-title .gfs-ht-tag{
+  margin:1rem 0 0;
+  padding:0.55rem 0 0;
+  border-top:1px solid #FFE8E8;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(1.2rem,2.4vw,1.55rem);
+  line-height:1.25;
+  letter-spacing:0.01em;
+  color:var(--gfs-ink);
+}
+#gfs-home-title .gfs-ht-tag em{font-style:normal;color:var(--gfs-red)}
+#gfs-home-title .gfs-ht-tm{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:0.55em;
+  line-height:1;
+  vertical-align:super;
+  margin-left:0.12em;
+  color:var(--gfs-ink);
+  letter-spacing:0;
+}
+@media (max-width:640px){
+  #gfs-home-title{max-width:100%}
+  #gfs-home-title .gfs-ht-line{font-size:clamp(1.7rem,8.2vw,2.35rem)}
+  #gfs-home-title .gfs-ht-tag{font-size:clamp(1.12rem,5vw,1.35rem)}
+  #gfs-home-title .gfs-ht-glass::before{width:min(48%, 11rem); opacity:0.14}
+  #gfs-home-title .gfs-ht-inner{max-width:100%}
+}
+</style>
+
+  <div class="gfs-ht-glass">
+    <div class="gfs-ht-inner">
+      <div class="gfs-ht-lines" role="heading" aria-level="1">
+        <p class="gfs-ht-line">Instructors.</p>
+        <p class="gfs-ht-line">Outcrops.</p>
+        <p class="gfs-ht-line">No middlemen.</p>
+      </div>
+      <p class="gfs-ht-points">
+        <span>Published fees</span><span class="gfs-ht-sep" aria-hidden="true">|</span><span>Built on safety</span><span class="gfs-ht-sep" aria-hidden="true">|</span><span>No contracts</span>
+      </p>
+      <p class="gfs-ht-tag">Find your way <em>back to the field.</em><sup class="gfs-ht-tm" aria-label="trademark">™</sup></p>
+    </div>
+  </div>
+</div>

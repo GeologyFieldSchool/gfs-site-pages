@@ -1,0 +1,180 @@
+<!-- Geology Field School — footer logo strip · v6 · 2026-12-03
+  Install: in the site footer, edit the Code Block that holds the "We Work With" strip, select all, and paste this over it. Paste once.
+  Needs nothing else. To add or remove an organization, edit tools/make_footer_logos.py and run python3 tools/build.py.
+
+  v4 changes from v3 (the look is the same):
+   1. One list in the markup. The script adds the second, hidden copy that makes the loop seamless (v3 had 22 hand-written links).
+   2. The hidden copy is out of the Tab order and out of screen readers. In v3 it added 11 extra Tab stops.
+   3. Scrolling pauses on hover and on keyboard focus.
+   4. Reduced motion, or script off: a centred, wrapped row of all logos. In v3 the track was frozen and the right-hand logos were cut off.
+   5. A logo that fails to load shows the organization's name instead of a broken-image icon.
+   6. The label has the id gfs-footer-clients so the home page's "Some of our clients" link can scroll straight to it.
+   7. html:has(#gfs-sq-landing-footer) gets overflow-x:clip so the full-width bar cannot add a sideways scrollbar.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+<div id="gfs-sq-landing-footer" data-gfs-pasty-version="6">
+<style>
+#gfs-sq-landing-footer{
+  --font-display:"Oswald",system-ui,sans-serif;
+  --font-body:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-family:var(--font-body);
+  width:100%;
+}
+#gfs-sq-landing-footer,#gfs-sq-landing-footer *,#gfs-sq-landing-footer *::before,#gfs-sq-landing-footer *::after{box-sizing:border-box}
+html:has(#gfs-sq-landing-footer){overflow-x:clip}
+#gfs-sq-landing-footer img{max-width:none;height:36px;width:auto;display:block}
+
+/* The bar: translucent white so the bluebonnet photo shows through. */
+#gfs-sq-landing-footer .gfs-footer-scroll{
+  background:rgba(255,255,255,0.32);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  width:100vw;
+  max-width:100vw;
+  position:relative;
+  left:50%;
+  transform:translateX(-50%);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  padding:8px 0 10px;
+  margin:0;
+}
+#gfs-sq-landing-footer .gfs-footer-label{
+  text-align:center;
+  font-family:var(--font-display);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#2E3134;
+  padding:0 16px 6px;
+  margin:0;
+}
+#gfs-sq-landing-footer .gfs-footer-viewport{width:100%;overflow:hidden}
+#gfs-sq-landing-footer .gfs-footer-track{display:flex;width:100%}
+#gfs-sq-landing-footer .gfs-footer-list{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:12px 44px;list-style:none;margin:0;padding:0 16px;width:100%;
+}
+#gfs-sq-landing-footer .gfs-footer-list li{display:flex;align-items:center;margin:0;padding:0}
+#gfs-sq-landing-footer .gfs-footer-list a{
+  display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;color:#0B0B0C;
+}
+#gfs-sq-landing-footer .gfs-footer-list a:focus-visible{outline:2px solid #0B0B0C;outline-offset:3px;border-radius:4px;box-shadow:0 0 0 5px #FFFFFF}
+#gfs-sq-landing-footer .gfs-footer-vrgs-word{
+  font-family:var(--font-display);font-weight:600;font-size:1.05rem;letter-spacing:.08em;line-height:1;color:#0B0B0C;text-transform:uppercase;
+}
+#gfs-sq-landing-footer .gfs-footer-txt{
+  font-family:var(--font-display);font-weight:600;font-size:1.05rem;letter-spacing:.08em;line-height:1;color:#0B0B0C;text-transform:uppercase;white-space:nowrap;
+}
+
+/* Script on: the loop. Two equal lists side by side, moved left by half their width. */
+#gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-viewport{
+  -webkit-mask-image:linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image:linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+#gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-track{
+  width:max-content;
+  animation:gfsFooterLogoSlide 50s linear infinite;
+}
+#gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-list{
+  flex:0 0 auto;width:max-content;flex-wrap:nowrap;justify-content:flex-start;gap:80px;padding:0 80px 0 0;
+}
+#gfs-sq-landing-footer .gfs-footer-scroll.is-live:hover .gfs-footer-track,
+#gfs-sq-landing-footer .gfs-footer-scroll.is-live:focus-within .gfs-footer-track{animation-play-state:paused}
+#gfs-sq-landing-footer .gfs-footer-contact{margin:0;padding:8px 16px 10px;text-align:center;font-size:13px;line-height:1.5;color:#0B0B0C;background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+#gfs-sq-landing-footer .gfs-footer-contact a{color:#0B0B0C;text-decoration:underline;text-underline-offset:2px}
+@keyframes gfsFooterLogoSlide{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media (max-width:768px){
+  #gfs-sq-landing-footer .gfs-footer-scroll{padding:6px 0 8px}
+  #gfs-sq-landing-footer .gfs-footer-label{font-size:10px;letter-spacing:.12em;padding-bottom:4px}
+  #gfs-sq-landing-footer img{height:28px}
+  #gfs-sq-landing-footer .gfs-footer-vrgs-word,#gfs-sq-landing-footer .gfs-footer-txt{font-size:.9rem}
+  #gfs-sq-landing-footer .gfs-footer-list{gap:10px 28px}
+  #gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-list{gap:56px;padding:0 56px 0 0}
+}
+/* Reduced motion: no loop; the first list is shown as a centred, wrapped row and the copy is hidden. */
+@media (prefers-reduced-motion:reduce){
+  #gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-viewport{-webkit-mask-image:none;mask-image:none}
+  #gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-track{animation:none;width:100%}
+  #gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-list{width:100%;flex-wrap:wrap;justify-content:center;gap:12px 44px;padding:0 16px}
+  #gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-list[aria-hidden="true"]{display:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:768px){
+  #gfs-sq-landing-footer .gfs-footer-scroll.is-live .gfs-footer-list{gap:10px 28px}
+}
+@media (forced-colors:active){
+  #gfs-sq-landing-footer .gfs-footer-scroll{background:Canvas;border-top:1px solid CanvasText}
+  #gfs-sq-landing-footer .gfs-footer-label,#gfs-sq-landing-footer .gfs-footer-list a,#gfs-sq-landing-footer .gfs-footer-txt,#gfs-sq-landing-footer .gfs-footer-vrgs-word{color:CanvasText}
+}
+</style>
+
+<!-- Logos open each organization's site in a new tab. The VRGS mark has no text, so the word VRGS sits beside it. -->
+<div class="gfs-footer-scroll" role="region" aria-label="Organizations we work with">
+  <p class="gfs-footer-label" id="gfs-footer-clients">We Work With</p>
+  <div class="gfs-footer-viewport">
+    <div class="gfs-footer-track">
+      <ul class="gfs-footer-list" aria-labelledby="gfs-footer-clients">
+      <li><a href="https://act-geo.com" target="_blank" rel="noopener"><img src="https://act-geo.com/wp-content/uploads/2025/01/Header-Logo-Retina.png" alt="ACT-GEO" data-n="ACT-GEO" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.shell.com" target="_blank" rel="noopener"><img src="https://www.shell.com/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/favicon.svg" alt="Shell" data-n="Shell" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.nps.gov" target="_blank" rel="noopener"><img src="https://www.nps.gov/theme/assets/dist/images/branding/logo.png" alt="National Park Service" data-n="National Park Service" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://rtbgeoscience.com/" target="_blank" rel="noopener"><img src="https://rtbgeoscience.com/wp-content/uploads/2024/07/RTBLogo-Long.png" alt="RTB Geoscience" data-n="RTB Geoscience" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.woodside.com" target="_blank" rel="noopener"><img src="https://www.woodside.com/assets/static/images/svg/logo-colour-vertical.svg" alt="Woodside" data-n="Woodside" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.exxonmobil.com" target="_blank" rel="noopener"><img src="https://corporate.exxonmobil.com/-/media/global/icons/logos/exxonmobillogocolor2x.png" alt="ExxonMobil" data-n="ExxonMobil" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://tpwd.texas.gov/state-parks/" target="_blank" rel="noopener"><img src="https://tpwd.texas.gov/calendar/davis-mountains/images/texas-state-parks-logo_800p.png/image_preview" alt="Texas State Parks" data-n="Texas State Parks" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://totalenergies.com" target="_blank" rel="noopener"><img src="https://totalenergies.com/themes/custom/totalenergies_com/dist/img/logo_totalenergies.png" alt="TotalEnergies" data-n="TotalEnergies" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.devonenergy.com" target="_blank" rel="noopener"><img src="https://www.devonenergy.com/assets/images/devon-logo.png" alt="Devon Energy" data-n="Devon Energy" height="36" loading="lazy" decoding="async"></a></li>
+      <li><a class="gfs-footer-vrgs" href="https://www.vrgeoscience.com/" target="_blank" rel="noopener"><img src="https://www.vrgeoscience.com/assets/logo_only.svg" alt="" height="36" loading="lazy" decoding="async"><span class="gfs-footer-vrgs-word">VRGS</span></a></li>
+      <li><a href="https://www.northseacore.co.uk/" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/8ac13e_c773a51c6b1246caa8bf78a40f788b63~mv2.png" alt="North Sea Core" data-n="North Sea Core" height="36" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<p class="gfs-footer-contact">Questions? Email <a href="mailto:chris.oswalt@geologyfieldschool.com">chris.oswalt@geologyfieldschool.com</a>. It comes straight to me. &middot; <a href="/cancellation">Payment and cancellation</a></p>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("gfs-sq-landing-footer");
+  if (!root || root.getAttribute("data-gfs-ft") === "1") return;
+  root.setAttribute("data-gfs-ft", "1");
+  var bar = root.querySelector(".gfs-footer-scroll"), track = root.querySelector(".gfs-footer-track"), list = root.querySelector(".gfs-footer-list");
+  if (!bar || !track || !list) return;
+
+  /* A logo that cannot load (blocked, moved, offline) becomes the organization's name. */
+  function fallback(im) {
+    var par = im.parentNode, name = im.getAttribute("data-n") || "";
+    if (!par) return;
+    if (name) {
+      var s = document.createElement("span"); s.className = "gfs-footer-txt"; s.textContent = name;
+      par.replaceChild(s, im);
+    } else par.removeChild(im);
+  }
+  function watch(scope) {
+    var imgs = scope.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) imgs[i].addEventListener("error", function () { fallback(this); });
+  }
+  watch(list);
+
+  /* The loop needs a second, identical list. It is hidden from screen readers and skipped by Tab. */
+  var copy = list.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true"); copy.removeAttribute("aria-labelledby");
+  var links = copy.querySelectorAll("a"), j;
+  for (j = 0; j < links.length; j++) links[j].setAttribute("tabindex", "-1");
+  var imgs2 = copy.querySelectorAll("img");
+  for (j = 0; j < imgs2.length; j++) imgs2[j].setAttribute("alt", "");
+  watch(copy);
+  track.appendChild(copy);
+  bar.className += " is-live";
+})();
+</script>
+</div>

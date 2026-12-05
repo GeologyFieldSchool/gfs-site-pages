@@ -1,0 +1,641 @@
+<!-- Geology Field School — Geo-Hikes · v12 · 2026-12-03 -->
+<!-- Page title: Geo-Hikes | Geology Field School -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+<div id="gfs-sq-landing-geohikes" data-gfs-pasty-version="12" class="gfs-public-landing">
+<style>
+/* Geology Field School — Geo-Hikes public landing | SQSP 7.1 Code Block · light refresh v2
+ Brand: white ground | #E10600 | Oswald + Inter | scoped under #gfs-sq-landing-geohikes */
+#gfs-sq-landing-geohikes{
+ --gfs-red:#D00000;
+ --gfs-white:#FFFFFF;
+ --gfs-grey:#6B655E;
+ --gfs-muted:#6B655E;
+ --gfs-ink:#0B0B0C;
+ --gfs-line:rgba(11,11,12,0.14);
+ --gfs-max:1120px;
+ --gfs-radius:4px;
+ --gfs-sticky:calc(var(--sticky-h) + 12px);
+ --sticky-h:56px;
+ --gfs-glass:rgba(255,255,255,0.72);
+ --font-display:"Oswald",system-ui,sans-serif;
+ --font-body:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+ background:rgba(255,255,255,0.78) !important;
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ color:#0B0B0C;
+ max-width:1120px;
+ width:100%;
+ margin:0 auto;
+ padding:0 1rem 3rem;
+ text-align:left;
+ font-family:var(--font-body);
+ font-size:17px;
+ line-height:1.5;
+ -webkit-font-smoothing:antialiased;
+ box-sizing:border-box;
+ isolation:isolate;
+ position:relative;
+}
+#gfs-sq-landing-geohikes,#gfs-sq-landing-geohikes *,#gfs-sq-landing-geohikes *::before,#gfs-sq-landing-geohikes *::after{box-sizing:border-box}
+#gfs-sq-landing-geohikes img{max-width:100%;height:auto;display:block}
+#gfs-sq-landing-geohikes a{color:var(--gfs-red);text-underline-offset:3px}
+#gfs-sq-landing-geohikes a:hover{text-decoration-thickness:2px}
+#gfs-sq-landing-geohikes .gfs-wrap{width:100%;max-width:100%;margin-inline:0}
+#gfs-sq-landing-geohikes .gfs-section-label{
+ font-family:var(--font-display);font-size:.72rem;letter-spacing:.14em;
+ text-transform:uppercase;font-weight:600;color:var(--gfs-grey);margin:0 0 .35rem;
+}
+#gfs-sq-landing-geohikes .gfs-badge{
+ display:inline-block;font-family:var(--font-display);font-size:.7rem;font-weight:500;
+ letter-spacing:.1em;text-transform:uppercase;color:var(--gfs-red);
+}
+#gfs-sq-landing-geohikes .gfs-badge.muted{color:var(--gfs-grey)}
+#gfs-sq-landing-geohikes .gfs-badge-row{
+ display:flex;flex-wrap:wrap;gap:.45rem .75rem;align-items:center;margin:0 0 .55rem;
+}
+#gfs-sq-landing-geohikes .gfs-pill{
+ display:inline-flex;align-items:center;gap:.35rem;
+ font-family:var(--font-display);font-size:.68rem;font-weight:500;letter-spacing:.08em;
+ text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;
+ background:rgba(208,0,0,0.08);border:1px solid rgba(208,0,0,0.28);color:var(--gfs-red);
+}
+#gfs-sq-landing-geohikes .gfs-pill.ghost{
+ background:rgba(255,255,255,0.82);border-color:var(--gfs-line);color:var(--gfs-ink);
+;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+#gfs-sq-landing-geohikes .gfs-badge-row .gfs-pill{max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.35;overflow-wrap:anywhere;color:#D00000} /* v8: AA text contrast (brand red #E10600 on the tint is 4.31:1) */
+#gfs-sq-landing-geohikes .gfs-pill .gfs-nw{white-space:nowrap}
+#gfs-sq-landing-geohikes .gfs-badge-row .gfs-pill{flex-wrap:wrap;row-gap:0} /* v8 D1: phrases wrap only at the dots */
+#gfs-sq-landing-geohikes .gfs-display{
+ font-family:var(--font-display);font-weight:500;letter-spacing:.01em;line-height:1.1;margin:0;text-transform:none;
+}
+#gfs-sq-landing-geohikes .gfs-h1{font-size:clamp(1.85rem,4.5vw,2.85rem);font-weight:600}
+#gfs-sq-landing-geohikes .gfs-h2{font-size:clamp(1.35rem,2.8vw,1.9rem);margin:0 0 .75rem;font-weight:500}
+#gfs-sq-landing-geohikes .gfs-card-title{
+ font-family:var(--font-display);font-size:1.35rem;font-weight:500;margin:.15rem 0 .35rem;letter-spacing:.02em;line-height:1.15;
+}
+#gfs-sq-landing-geohikes .gfs-lede{font-size:1.05rem;color:var(--gfs-ink);max-width:42rem;line-height:1.45;margin:.65rem 0 0}
+#gfs-sq-landing-geohikes .gfs-muted{font-size:.9rem;color:var(--gfs-grey)}
+#gfs-sq-landing-geohikes .gfs-btn{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:.5rem;
+ min-height:48px;padding:.85rem 1.25rem;border-radius:var(--gfs-radius);border:0;
+ font-family:var(--font-display);font-weight:500;font-size:.95rem;
+ letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+ transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+#gfs-sq-landing-geohikes .gfs-btn:focus-visible{outline:3px solid var(--gfs-ink);outline-offset:3px}
+#gfs-sq-landing-geohikes .gfs-btn-primary{background:var(--gfs-red,#D00000);color:#FFFFFF}
+#gfs-sq-landing-geohikes .gfs-btn-primary:hover{background:#A30000;color:#FFFFFF;text-decoration:none}
+#gfs-sq-landing-geohikes .gfs-btn-ghost{background:transparent;color:var(--gfs-ink);border:1.5px solid var(--gfs-ink)}
+#gfs-sq-landing-geohikes .gfs-btn-ghost:hover{background:var(--gfs-ink);color:#FFFFFF;text-decoration:none}
+#gfs-sq-landing-geohikes .gfs-btn-row{display:flex!important;flex-wrap:wrap;gap:.75rem;margin-top:.85rem;align-items:center}
+
+/* Participant-style grey-pill sticky nav (homepage v25 / IKF v10 pattern) */
+#gfs-sq-landing-geohikes .gfs-sticky-wrap{
+ margin:0;position:relative;overflow:visible;transform:none;contain:none;isolation:auto;z-index:100;
+}
+#gfs-sq-landing-geohikes .gfs-sticky{
+ position:sticky;top:0;z-index:1000;display:flex!important;align-items:center;gap:.35rem;
+ height:var(--sticky-h);max-height:var(--sticky-h);padding:0 .25rem;
+ background:var(--gfs-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--gfs-line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+#gfs-sq-landing-geohikes .gfs-sticky::-webkit-scrollbar{display:none}
+#gfs-sq-landing-geohikes .gfs-sticky a{
+ flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;margin:0 .1rem;padding:0 .75rem;
+ font-family:var(--font-body);font-size:.78rem;font-weight:600;color:var(--gfs-ink);
+ text-decoration:none;white-space:nowrap;border:1px solid rgba(11,11,12,0.16);border-radius:999px;background:color-mix(in srgb,#0B0B0C 4.1%,#FFFFFF);
+}
+#gfs-sq-landing-geohikes .gfs-sticky a:hover,
+#gfs-sq-landing-geohikes .gfs-sticky a:focus-visible{
+ color:var(--gfs-red);border-color:var(--gfs-red);background:color-mix(in srgb,#D00000 3.9%,#FFFFFF);outline:none;text-decoration:none;
+}
+#gfs-sq-landing-geohikes .gfs-sticky a.gfs-sticky-main{
+ color:var(--gfs-red)!important;font-weight:700;font-size:.88rem;letter-spacing:.02em;
+}
+#gfs-sq-landing-geohikes .gfs-sticky a.primary{
+ color:#FFFFFF!important;background:var(--gfs-red);border:0;margin-left:.25rem;padding:0 .95rem;min-height:34px;
+ font-family:var(--font-display);font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+ box-shadow:0 2px 8px rgba(208,0,0,0.25);opacity:1;
+}
+#gfs-sq-landing-geohikes .gfs-sticky a.primary:hover{background:#A30000;color:#FFFFFF!important}
+
+#gfs-sq-landing-geohikes .gfs-hero{
+ position:relative;padding:clamp(2.25rem,5vw,3.5rem) 0 clamp(1.75rem,4vw,2.5rem);
+ border-bottom:1px solid var(--gfs-line);
+}
+#gfs-sq-landing-geohikes .gfs-hero-grid{
+ display:grid;gap:1.35rem;align-items:center;
+}
+@media(min-width:860px){
+ #gfs-sq-landing-geohikes .gfs-hero-grid{grid-template-columns:1.15fr .85fr;gap:1.75rem}
+}
+#gfs-sq-landing-geohikes .gfs-hero-media{
+ border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.55);
+ box-shadow:0 8px 24px rgba(11,11,12,0.08);
+ aspect-ratio:4/3;background:color-mix(in srgb,#0B0B0C 7%,#FFFFFF);
+}
+#gfs-sq-landing-geohikes .gfs-hero-media img{
+ width:100%;height:100%;object-fit:cover;object-position:48% 23%;
+}
+#gfs-sq-landing-geohikes .gfs-host-note{
+ margin-top:1rem;font-size:.88rem;color:var(--gfs-grey);max-width:40rem;line-height:1.45;
+}
+#gfs-sq-landing-geohikes .gfs-host-note a{color:var(--gfs-red)}
+
+/* Sticky offset so in-page anchors clear the sticky nav */
+#gfs-sq-landing-geohikes #about,
+#gfs-sq-landing-geohikes #trips,
+#gfs-sq-landing-geohikes #videos,
+#gfs-sq-landing-geohikes #maps,
+#gfs-sq-landing-geohikes #thom,
+#gfs-sq-landing-geohikes #how,
+#gfs-sq-landing-geohikes #audience{
+ scroll-margin-top:var(--gfs-sticky);
+}
+
+#gfs-sq-landing-geohikes .gfs-section{padding:clamp(2rem,4.5vw,3rem) 0;border-bottom:1px solid var(--gfs-line)}
+#gfs-sq-landing-geohikes .gfs-section:last-of-type{border-bottom:0}
+#gfs-sq-landing-geohikes .gfs-stack{margin-top:1rem}
+#gfs-sq-landing-geohikes .gfs-stack-sm{margin-top:.75rem}
+#gfs-sq-landing-geohikes .gfs-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+#gfs-sq-landing-geohikes .gfs-note{
+ margin-top:.75rem;padding:.75rem 1rem;border-left:3px solid var(--gfs-red);
+ background:rgba(208,0,0,0.06);font-size:.9rem;line-height:1.45;
+}
+#gfs-sq-landing-geohikes .gfs-soft-line{
+ margin-top:0;padding:1rem 1.15rem;
+ background:rgba(255,255,255,0.72);border:1px solid var(--gfs-line);border-radius:var(--gfs-radius);
+ font-size:.95rem;line-height:1.45;
+;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+
+/* Participant-style cards — white / soft grey, red accents only */
+#gfs-sq-landing-geohikes .gfs-catalog{
+ display:grid!important;gap:1rem;margin-top:1.15rem;
+}
+@media(min-width:800px){
+ #gfs-sq-landing-geohikes .gfs-catalog{grid-template-columns:repeat(2,1fr)!important}
+ #gfs-sq-landing-geohikes .gfs-catalog.gfs-catalog-3{grid-template-columns:repeat(3,1fr)!important}
+}
+#gfs-sq-landing-geohikes .gfs-card{
+ border:0;border-radius:10px;padding:1.25rem 1.35rem;background:#FFFFFF;
+ box-shadow:0 4px 16px rgba(11,11,12,0.05);position:relative;overflow:hidden;
+}
+#gfs-sq-landing-geohikes .gfs-card > *{position:relative;z-index:1}
+#gfs-sq-landing-geohikes .gfs-card-blurb{
+ margin:0;font-size:.92rem;line-height:1.45;color:var(--gfs-ink);
+}
+
+/* How it works */
+#gfs-sq-landing-geohikes .gfs-ways{
+ display:grid;gap:1rem;margin-top:1.15rem;
+}
+@media(min-width:800px){
+ #gfs-sq-landing-geohikes .gfs-ways{grid-template-columns:repeat(2,1fr)}
+}
+#gfs-sq-landing-geohikes .gfs-way{
+ padding:1.15rem 1.2rem;
+ background:#FFFFFF;
+ border:0;
+ border-radius:10px;
+ box-shadow:0 4px 16px rgba(11,11,12,0.05);
+}
+#gfs-sq-landing-geohikes .gfs-way h3{
+ font-family:var(--font-display);font-size:1.05rem;font-weight:500;margin:0 0 .45rem;letter-spacing:.02em;
+}
+#gfs-sq-landing-geohikes .gfs-way p{margin:0;font-size:.92rem;line-height:1.45}
+
+/* Meet Thom */
+#gfs-sq-landing-geohikes .gfs-thom{
+ display:grid;gap:1.25rem;margin-top:1.15rem;align-items:start;
+}
+@media(min-width:720px){
+ #gfs-sq-landing-geohikes .gfs-thom{grid-template-columns:minmax(180px,280px) 1fr;gap:1.75rem}
+}
+#gfs-sq-landing-geohikes .gfs-thom-photo{
+ border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.55);
+ box-shadow:0 8px 24px rgba(11,11,12,0.08);aspect-ratio:16/9;background:color-mix(in srgb,#0B0B0C 7%,#FFFFFF);
+}
+#gfs-sq-landing-geohikes .gfs-thom-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+#gfs-sq-landing-geohikes .gfs-thom-bio p{margin:0 0 .85rem;font-size:.95rem;line-height:1.5;max-width:42rem}
+#gfs-sq-landing-geohikes .gfs-thom-bio p:last-child{margin-bottom:0}
+#gfs-sq-landing-geohikes .gfs-thom-meta{
+ font-family:var(--font-display);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--gfs-grey);font-weight:500;margin:0 0 .5rem;
+}
+
+/* Videos 2x2 */
+#gfs-sq-landing-geohikes .gfs-video-grid{
+ display:grid;gap:1rem;margin-top:1.15rem;
+}
+@media(min-width:720px){
+ #gfs-sq-landing-geohikes .gfs-video-grid{grid-template-columns:repeat(2,1fr)}
+}
+#gfs-sq-landing-geohikes .gfs-video{
+ border-radius:10px;overflow:hidden;border:1px solid var(--gfs-line);
+ background:#0B0B0C;box-shadow:0 8px 24px rgba(11,11,12,0.08);
+}
+#gfs-sq-landing-geohikes .gfs-video-frame{
+ position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;
+}
+#gfs-sq-landing-geohikes .gfs-video-frame iframe{
+ position:absolute;inset:0;width:100%;height:100%;border:0;
+}
+#gfs-sq-landing-geohikes .gfs-video-caption{
+ padding:.65rem .85rem;background:rgba(255,255,255,0.92);font-size:.85rem;color:var(--gfs-ink);
+ border-top:1px solid var(--gfs-line);
+;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+
+/* Maps thumbs */
+#gfs-sq-landing-geohikes .gfs-map-thumbs{
+ display:grid;gap:1rem;margin-top:1.15rem;
+}
+@media(min-width:640px){
+ #gfs-sq-landing-geohikes .gfs-map-thumbs{grid-template-columns:repeat(2,1fr)}
+}
+#gfs-sq-landing-geohikes .gfs-map-thumb{
+ display:block;text-decoration:none;color:inherit;
+ border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.55);
+ box-shadow:0 8px 24px rgba(11,11,12,0.08);
+ transition:transform .15s ease,box-shadow .15s ease;
+}
+#gfs-sq-landing-geohikes .gfs-map-thumb:hover{
+ text-decoration:none;transform:translateY(-2px);
+ box-shadow:0 12px 28px rgba(11,11,12,0.1);
+}
+#gfs-sq-landing-geohikes .gfs-map-thumb img{
+ width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;background:color-mix(in srgb,#0B0B0C 4.5%,#FFFFFF);
+}
+#gfs-sq-landing-geohikes .gfs-map-thumb span{
+ display:block;padding:.65rem .85rem;font-family:var(--font-display);font-size:.78rem;
+ letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--gfs-ink);
+ background:rgba(255,255,255,0.9);border-top:1px solid var(--gfs-line);
+}
+
+/* Landscape strip */
+#gfs-sq-landing-geohikes .gfs-landscapes{
+ display:grid;gap:.75rem;margin-top:1.15rem;
+}
+@media(min-width:640px){
+ #gfs-sq-landing-geohikes .gfs-landscapes{grid-template-columns:1fr 1fr}
+}
+#gfs-sq-landing-geohikes .gfs-landscapes figure{
+ margin:0;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.55);
+ box-shadow:0 6px 18px rgba(11,11,12,0.06);aspect-ratio:3/2;background:color-mix(in srgb,#0B0B0C 7%,#FFFFFF);
+}
+#gfs-sq-landing-geohikes .gfs-landscapes img{width:100%;height:100%;object-fit:cover}
+
+#gfs-sq-landing-geohikes .gfs-logo-row{
+ display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1rem;
+}
+#gfs-sq-landing-geohikes .gfs-logo-row a{text-decoration:none}
+#gfs-sq-landing-geohikes .gfs-logo-row img{height:48px;width:auto;max-width:180px;object-fit:contain}
+
+#gfs-sq-landing-geohikes .gfs-cta-band{
+ margin-top:1.15rem;padding:1.25rem 1.35rem;border-radius:10px;
+ background:#FFFFFF;
+ border:0;
+ box-shadow:0 4px 16px rgba(11,11,12,0.05);
+}
+#gfs-sq-landing-geohikes .gfs-cta-band h3{
+ font-family:var(--font-display);font-size:1.25rem;font-weight:500;margin:0 0 .35rem;letter-spacing:.02em;
+}
+#gfs-sq-landing-geohikes .gfs-cta-band p{margin:0 0 .85rem;font-size:.95rem;max-width:40rem}
+
+/* More courses / other schools — match the industry course marketing cards */
+#gfs-sq-landing-geohikes .gfs-other-schools{padding-top:clamp(1.75rem,4vw,2.75rem)}
+#gfs-sq-landing-geohikes .gfs-other-grid{display:grid!important;gap:1rem;margin-top:1.15rem;grid-template-columns:1fr}
+@media(min-width:640px){#gfs-sq-landing-geohikes .gfs-other-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(min-width:960px){#gfs-sq-landing-geohikes .gfs-other-grid{grid-template-columns:repeat(4,1fr)!important}}
+#gfs-sq-landing-geohikes .gfs-other-card{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;text-decoration:none;color:var(--gfs-ink);padding:1.15rem 1.1rem 1.2rem;border-radius:12px;background:rgba(255,255,255,0.88);border:1px solid rgba(11,11,12,0.12);box-shadow:0 5px 18px rgba(11,11,12,0.06);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;min-height:100%;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+#gfs-sq-landing-geohikes .gfs-other-card:hover{border-color:rgba(208,0,0,0.45);text-decoration:none;color:var(--gfs-ink);transform:translateY(-3px);box-shadow:0 10px 28px rgba(208,0,0,0.12)}
+#gfs-sq-landing-geohikes .gfs-other-card .gfs-other-icon{width:40px;height:40px;display:block;flex:0 0 auto}
+#gfs-sq-landing-geohikes .gfs-other-card .gfs-subj{display:inline-flex;align-items:center;min-height:22px;padding:0 .55rem;border-radius:999px;font-family:var(--font-display);font-size:.65rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#D00000;background:rgba(208,0,0,0.08);border:1px solid rgba(208,0,0,0.22)}
+#gfs-sq-landing-geohikes .gfs-other-card .loc{font-family:var(--font-display);font-size:1.05rem;font-weight:500;letter-spacing:.02em;line-height:1.15;margin:0}
+#gfs-sq-landing-geohikes .gfs-other-card .sub{font-size:.8rem;color:var(--gfs-grey);line-height:1.35;margin:0}
+#gfs-sq-landing-geohikes .gfs-other-card .all{color:var(--gfs-red)}
+
+@media (prefers-reduced-motion:reduce){
+ #gfs-sq-landing-geohikes,#gfs-sq-landing-geohikes *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Section titles: shelf style (STYLE-SPEC 1, rule 2026-10-21) */
+#gfs-sq-landing-geohikes h2.gfs-h2{display:flex;align-items:center;justify-content:center;gap:.85rem;text-align:center;margin-left:auto;margin-right:auto;color:#D00000;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:clamp(1.2rem,3vw,1.45rem);line-height:1.2;letter-spacing:.08em;text-transform:uppercase;text-wrap:balance}
+#gfs-sq-landing-geohikes h2.gfs-h2::before,#gfs-sq-landing-geohikes h2.gfs-h2::after{content:"";flex:0 0 auto;width:min(52px,12vw);height:1px;background:linear-gradient(90deg,transparent,#D00000,transparent)}
+#gfs-sq-landing-geohikes .gfs-section-label:has(+ h2.gfs-h2){text-align:center!important}
+</style>
+
+<a class="gfs-skip gfs-sr-only" href="#main">Skip to content</a>
+
+<header class="gfs-sticky-wrap" role="banner">
+ <nav class="gfs-sticky" aria-label="On this page">
+ <a class="gfs-sticky-main" href="#main" data-gfs-scroll>Geo-Hikes</a>
+ <a href="#about" data-gfs-scroll>About</a>
+ <a href="#trips" data-gfs-scroll>Trips</a>
+ <a href="#videos" data-gfs-scroll>Videos</a>
+ <a href="#maps" data-gfs-scroll>Maps</a>
+ <a class="primary" href="https://www.meetup.com/geo-hikes/" target="_blank" rel="noopener noreferrer">Meetup</a>
+ </nav>
+</header>
+
+<main id="main">
+
+ <section class="gfs-hero" id="hero" aria-labelledby="gh-title">
+ <div class="gfs-wrap gfs-hero-grid">
+ <div>
+ <div class="gfs-badge-row">
+ <span class="gfs-pill"><span class="gfs-nw">Open to the public ·</span> <span class="gfs-nw">Mostly free ·</span> <span class="gfs-nw">Not an industry course</span></span>
+ </div>
+ <p class="gfs-section-label">Geologic Maps Foundation</p>
+ <h1 class="gfs-display gfs-h1" id="gh-title">Geo-Hikes</h1>
+ <p class="gfs-lede">Learn a little geology while hiking and backpacking. Open social geology trips led by Thomas L. Davis through Geologic Maps Foundation — for hikers, geologists, geology students, and anyone eager to read the landscape and a geologic map in the field.</p>
+ <div class="gfs-btn-row">
+ <a class="gfs-btn gfs-btn-primary" href="https://www.meetup.com/geo-hikes/" target="_blank" rel="noopener noreferrer">View trips &amp; register on Meetup</a>
+ <a class="gfs-btn gfs-btn-ghost" href="https://tdavisgeo.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+ </div>
+ <p class="gfs-host-note">Geologic Maps Foundation / Geo-Hikes are <strong>not officially part of or affiliated with Geology Field School</strong> — we like them and what they do.</p>
+ </div>
+ <div class="gfs-hero-media">
+ <img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/d2aa841e-00cd-4c44-b853-5d8cfebbf2b9/untitled-08974.JPG" alt="Geo-Hikes participants in the field" width="1200" height="900" loading="eager" decoding="async"/>
+ </div>
+ </div>
+ </section>
+
+ <section class="gfs-section" id="audience" aria-labelledby="audience-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">Who it is for</p>
+ <h2 class="gfs-display gfs-h2" id="audience-h">Hikers, geologists, and students</h2>
+ <p class="gfs-muted" style="margin:0;max-width:42rem">You do not need to be a geologist. Eagerness to learn basic geology and map reading is required.</p>
+ <div class="gfs-catalog gfs-catalog-3 gfs-stack">
+ <article class="gfs-card gfs-gem-hikers">
+ <span class="gfs-badge">Hikers</span>
+ <h3 class="gfs-card-title">On the trail</h3>
+ <p class="gfs-card-blurb">Join day hikes and longer backpacking trips where the rocks, folds, and landforms become the classroom — scenic western United States country with room to ask questions.</p>
+ </article>
+ <article class="gfs-card gfs-gem-geologists">
+ <span class="gfs-badge">Geologists</span>
+ <h3 class="gfs-card-title">In the outcrop</h3>
+ <p class="gfs-card-blurb">Walk structure and stratigraphy with a California Professional Geologist who has mapped, published, and consulted worldwide — social pace, field focus, no industry tuition.</p>
+ </article>
+ <article class="gfs-card gfs-gem-students">
+ <span class="gfs-badge">Students</span>
+ <h3 class="gfs-card-title">Learning the map</h3>
+ <p class="gfs-card-blurb">Build map-reading skills and basic geologic intuition outdoors. Bring curiosity; leave with a clearer eye for how landscapes record geologic history.</p>
+ </article>
+ </div>
+ </div>
+ </section>
+
+ <section class="gfs-section" id="how" aria-labelledby="how-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">How it works</p>
+ <h2 class="gfs-display gfs-h2" id="how-h">Meetup, trail, and map</h2>
+ <div class="gfs-ways">
+ <div class="gfs-way">
+ <h3>Register on Meetup</h3>
+ <p>Upcoming trips, photos, and RSVPs live on the Geo-Hikes Meetup group. That is where you view dates and register.</p>
+ </div>
+ <div class="gfs-way">
+ <h3>Mostly free</h3>
+ <p>Most events are free. A few longer trips are fundraisers, and donations to Geologic Maps Foundation may be tax-deductible.</p>
+ </div>
+ <div class="gfs-way">
+ <h3>Western United States</h3>
+ <p>Trips favor scenic and remote western United States country — places where geology is written large in the landscape.</p>
+ </div>
+ <div class="gfs-way">
+ <h3>Map reading in the field</h3>
+ <p>Expect hands-on geologic map reading and basic geology on the trail — not a lecture hall, and not an industry field course.</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <section class="gfs-section" id="about" aria-labelledby="about-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">About</p>
+ <h2 class="gfs-display gfs-h2" id="about-h">Open geology on the trail</h2>
+ <p style="margin:0;max-width:42rem;font-size:.95rem;line-height:1.5">Geo-Hikes is a social geology offering from Geologic Maps Foundation. Thomas L. Davis founded and leads the program so anyone with a sense of knowledge and adventure can learn geology while hiking and backpacking. Geo-Hikes runs separately from Geology Field School industry field courses.</p>
+ <div class="gfs-logo-row">
+ <a href="https://www.geologyfieldschool.com/" aria-label="Geology Field School home">
+ <img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/dca6c960-d6f7-4050-867c-9f53c822270c/RedArch2026large.png" alt="Geology Field School" width="180" height="48" loading="lazy" decoding="async"/>
+ </a>
+ <p class="gfs-muted" style="margin:0;max-width:28rem">Optional: customized professional or company field trips can be arranged through Geologic Maps Foundation — <a href="mailto:geologicmapsfoundation@gmail.com">geologicmapsfoundation@gmail.com</a>. Separate from Geology Field School industry course pricing.</p>
+ </div>
+ <div class="gfs-landscapes" aria-label="Field landscapes">
+ <figure>
+ <img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/1770831057024-8X6UOYHKJECBS3NLBMFV/unsplash-image-7IOc694BXiU.jpg" alt="Mountain landscape along a Geo-Hikes style route" width="1200" height="800" loading="lazy" decoding="async"/>
+ </figure>
+ <figure>
+ <img src="https://images.squarespace-cdn.com/content/5cddf400119000000103ced7/d09d893f-6ac9-495e-9b08-a298541f53d3/20220923_114403.jpg?format=1500w" alt="Broad desert range under blue sky" width="2500" height="1168" loading="lazy" decoding="async"/>
+ </figure>
+ </div>
+ </div>
+ </section>
+
+ <section class="gfs-section" id="thom" aria-labelledby="thom-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">Leader</p>
+ <h2 class="gfs-display gfs-h2" id="thom-h">Meet Thom</h2>
+ <div class="gfs-thom">
+ <div class="gfs-thom-photo">
+ <img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/cccb51b1-36fa-42c9-bb03-d149a105514b/ThomsPhoto-1-768x409.jpg" alt="Thomas L. Davis, PhD" width="768" height="409" loading="lazy" decoding="async"/>
+ </div>
+ <div class="gfs-thom-bio">
+ <p class="gfs-thom-meta">President and Director · California Professional Geologist #4171</p>
+ <h3 class="gfs-card-title" style="margin-top:0">Thomas L. Davis, PhD</h3>
+ <p>Davis is a California State registered geologist and an author on geologic publications especially structural geology and petroleum potential of California. He has worked as a consultant and researcher worldwide for public and private energy companies, national oil companies, the United States Geological Survey, Southern California Gas Company, and the Playa Vista development in the Los Angeles basin.</p>
+ <p>Formerly a partner in Davis &amp; Namson Consulting Geologists; earlier with Atlantic-Richfield Corporation. He founded and leads Geo-Hikes through Geologic Maps Foundation.</p>
+ <div class="gfs-btn-row" style="margin-top:.65rem">
+ <a class="gfs-btn gfs-btn-ghost" href="https://tdavisgeo.substack.com/" target="_blank" rel="noopener noreferrer">Thom&rsquo;s newsletter</a>
+ <a class="gfs-btn gfs-btn-ghost" href="https://geologicmapsfoundation.org/" target="_blank" rel="noopener noreferrer">Geologic Maps Foundation</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <section class="gfs-section" id="trips" aria-labelledby="trips-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">Trips</p>
+ <h2 class="gfs-display gfs-h2" id="trips-h">View trips and register</h2>
+ <div class="gfs-cta-band">
+ <h3>Meetup is the calendar</h3>
+ <p>Upcoming Geo-Hikes events, photos from past trips, and registration all live on Meetup. Use the group link below.</p>
+ <div class="gfs-btn-row" style="margin-top:0">
+ <a class="gfs-btn gfs-btn-primary" href="https://www.meetup.com/geo-hikes/" target="_blank" rel="noopener noreferrer">Open Meetup · geo-hikes</a>
+ <a class="gfs-btn gfs-btn-ghost" href="https://tdavisgeo.substack.com/" target="_blank" rel="noopener noreferrer">Get the newsletter</a>
+ <a class="gfs-btn gfs-btn-ghost" href="mailto:geologicmapsfoundation@gmail.com?subject=Questions%20for%20Geo-Hikes">Questions for Geo-Hikes</a>
+ </div>
+ </div>
+ <p class="gfs-note" role="note" style="max-width:42rem">A few longer trips are fundraisers. Donations to Geologic Maps Foundation (501(c)(3)) may be tax-deductible — details appear with those Meetup listings.</p>
+ </div>
+ </section>
+
+ <section class="gfs-section" id="videos" aria-labelledby="videos-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">From the field</p>
+ <h2 class="gfs-display gfs-h2" id="videos-h">Videos</h2>
+ <p class="gfs-muted" style="margin:0;max-width:42rem">Short clips from Geo-Hikes and related field days with Thomas L. Davis.</p>
+ <div class="gfs-video-grid">
+ <div class="gfs-video">
+ <div class="gfs-video-frame">
+ <iframe src="https://www.youtube.com/embed/Bv2KJXzacxE" title="Geo-Hikes field video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+ <p class="gfs-video-caption">From the trail</p>
+ </div>
+ <div class="gfs-video">
+ <div class="gfs-video-frame">
+ <iframe src="https://www.youtube.com/embed/m4g_9r_LhIY" title="Top of Frazier Mountain, southern California" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+ <p class="gfs-video-caption">Top of Frazier Mountain, southern California</p>
+ </div>
+ <div class="gfs-video">
+ <div class="gfs-video-frame">
+ <iframe src="https://www.youtube.com/embed/nvOv0DG0gec" title="Geologic tour of Santa Cruz and Santa Rosa Islands, California" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+ <p class="gfs-video-caption">Santa Cruz and Santa Rosa Islands geologic tour</p>
+ </div>
+ <div class="gfs-video">
+ <div class="gfs-video-frame">
+ <iframe src="https://www.youtube.com/embed/U5peb7cF6BQ" title="Top of Telescope Peak" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+ <p class="gfs-video-caption">Top of Telescope Peak</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <section class="gfs-section" id="maps" aria-labelledby="maps-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">Resources</p>
+ <h2 class="gfs-display gfs-h2" id="maps-h">Free geologic maps</h2>
+ <p style="margin:0;max-width:42rem;font-size:.95rem;line-height:1.5">Geologic Maps Foundation publishes free geologic maps for education and public use. Browse the library, then bring a map on your next hike.</p>
+ <div class="gfs-btn-row">
+ <a class="gfs-btn gfs-btn-primary" href="https://geologicmapsfoundation.org/geologic-maps/" target="_blank" rel="noopener noreferrer">Browse free geologic maps</a>
+ <a class="gfs-btn gfs-btn-ghost" href="https://geologicmapsfoundation.org/" target="_blank" rel="noopener noreferrer">Foundation home</a>
+ </div>
+ <div class="gfs-map-thumbs" aria-label="Map library previews">
+ <a class="gfs-map-thumb" href="https://geologicmapsfoundation.org/geologic-maps/" target="_blank" rel="noopener noreferrer">
+ <img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/cd693ce8-6ac3-46c9-9eaa-bb8465426603/Screenshot%202026-02-11%20111115.png" alt="Preview of free geologic maps library" width="1247" height="531" loading="lazy" decoding="async"/>
+ <span>Maps library preview</span>
+ </a>
+ <a class="gfs-map-thumb" href="https://geologicmapsfoundation.org/geologic-maps/" target="_blank" rel="noopener noreferrer">
+ <img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/652a43fa-27d2-4690-ba8b-d64b4c417efd/Screenshot%202026-02-11%20112532.png" alt="Another preview of geologic maps from the foundation" width="2553" height="1267" loading="lazy" decoding="async"/>
+ <span>More maps from the foundation</span>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <section class="gfs-section gfs-other-schools" id="other-schools" aria-labelledby="other-schools-h">
+ <div class="gfs-wrap">
+ <p class="gfs-section-label">More courses</p>
+ <h2 class="gfs-display gfs-h2" id="other-schools-h">Other industry field schools</h2>
+ <p class="gfs-muted" style="margin:0;max-width:42rem">Looking for professional, open-enrollment, or company field courses? Browse the homepage catalog or open a course directly.</p>
+ <nav class="gfs-other-grid" aria-label="Other industry field schools">
+ <a class="gfs-other-card" href="/ikf"><svg class="gfs-other-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="rgba(208,0,0,0.1)"/><path fill="#D00000" d="M20 8c-4.4 0-8 3.6-8 8 0 6 8 14 8 14s8-8 8-14c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><span class="gfs-subj">CCS / SWD</span><span class="loc">Inyan Kara</span><span class="sub">Black Hills · Compound IVFs</span></a>
+ <a class="gfs-other-card" href="/scotland"><svg class="gfs-other-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="rgba(208,0,0,0.1)"/><path fill="#D00000" d="M8 28l10-18 4 7 4-5 6 16H8zm10-10l-5 9h6l-1-9zm6 2l1 7h5l-6-7z"/></svg><span class="gfs-subj">Play &amp; prospect</span><span class="loc">Scotland</span><span class="sub">Moray Firth · North Sea analog</span></a>
+ <a class="gfs-other-card" href="/sandiego"><svg class="gfs-other-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="rgba(208,0,0,0.1)"/><path fill="#D00000" d="M6 26c4-6 8-9 14-9s10 3 14 9H6zm14-11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill="#D00000" opacity=".55" d="M10 28h20v2H10z"/></svg><span class="gfs-subj">Deepwater</span><span class="loc">San Diego</span><span class="sub">California Borderland</span></a>
+ <a class="gfs-other-card" href="/westtexas"><svg class="gfs-other-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="rgba(208,0,0,0.1)"/><path fill="none" stroke="#D00000" stroke-width="2.2" d="M8 26c3-4 6-6 12-6s9 2 12 6"/><path fill="none" stroke="#D00000" stroke-width="2.2" d="M10 20c2.5-3 5-4.5 10-4.5S27.5 17 30 20"/><path fill="none" stroke="#D00000" stroke-width="2.2" d="M12 14c2-2.2 4-3.2 8-3.2s6 1 8 3.2"/></svg><span class="gfs-subj">Seq strat</span><span class="loc">West Texas</span><span class="sub">Permian · mixed systems</span></a>
+ <a class="gfs-other-card" href="/ainsa"><svg class="gfs-other-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="rgba(208,0,0,0.1)"/><path fill="#D00000" d="M7 28h26L20 9 7 28zm7-2 6-9 6 9h-4v-5h-4v5h-4z"/></svg><span class="gfs-subj">Deepwater</span><span class="loc">Ainsa, Spain</span><span class="sub">Pyrenean Foreland · S2S option</span></a>
+ <a class="gfs-other-card" href="/ireland"><svg class="gfs-other-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="rgba(208,0,0,0.1)"/><path fill="none" stroke="#D00000" stroke-width="2.2" d="M8 25c4-4 7-5 12-5s8 1 12 5"/><path fill="none" stroke="#D00000" stroke-width="2.2" d="M10 29h20"/><path fill="none" stroke="#D00000" stroke-width="2.2" d="M12 16c3-3 5-4 8-4s5 1 8 4"/></svg><span class="gfs-subj">Deepwater</span><span class="loc">Kilkee, Ireland</span><span class="sub">Ross Formation · Clare Basin</span></a>
+ <a class="gfs-other-card" href="/#courses"><svg class="gfs-other-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="rgba(208,0,0,0.1)"/><rect x="10" y="12" width="8" height="8" rx="1.5" fill="#D00000"/><rect x="22" y="12" width="8" height="8" rx="1.5" fill="#D00000" opacity=".7"/><rect x="10" y="22" width="8" height="8" rx="1.5" fill="#D00000" opacity=".7"/><rect x="22" y="22" width="8" height="8" rx="1.5" fill="#D00000" opacity=".45"/></svg><span class="gfs-subj">Hub</span><span class="loc all">All courses</span><span class="sub">Industry field schools</span></a>
+ </nav>
+ </div>
+ </section>
+
+</main>
+
+<script>
+(function(){
+ var root = document.getElementById("gfs-sq-landing-geohikes");
+ if(!root) return;
+ var STICKY_OFFSET = 64;
+
+ /* Sticky-nav scroll: Squarespace often breaks bare hash links */
+ function scrollToId(id){
+ if(!id) return;
+ var el = root.querySelector("#" + id) || document.getElementById(id);
+ if(!el) return;
+ var reduce = false;
+ try{ reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+ if(typeof el.scrollIntoView === "function"){
+ el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+ } else {
+ var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - STICKY_OFFSET;
+ if(typeof window.scrollTo === "function"){
+ window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+ }
+ }
+ try{
+ if(history && history.replaceState){
+ history.replaceState(null, "", location.pathname + location.search);
+ }
+ }catch(e2){}
+ }
+
+ var scrollLinks = root.querySelectorAll("a[data-gfs-scroll], .gfs-sticky a[href^='#']");
+ for(var s=0;s<scrollLinks.length;s++){
+ scrollLinks[s].addEventListener("click", function(e){
+ var href = this.getAttribute("href") || "";
+ if(href.charAt(0) !== "#") return;
+ var id = href.slice(1);
+ if(!id) return;
+ if(e && e.preventDefault) e.preventDefault();
+ scrollToId(id);
+ });
+ }
+})();
+</script>
+
+<script>
+/* GFS clean in-page jumps: scroll works, URL bar stays hash-free */
+(function(){
+  function cleanPath(){
+    try{
+      if(history && history.replaceState){
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }catch(e){}
+  }
+  function jumpTo(id){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    var reduce = false;
+    try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+    try{
+      if(typeof el.scrollIntoView === "function"){
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    }catch(e){}
+    cleanPath();
+  }
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    if(a.getAttribute("download") != null) return;
+    var href = a.getAttribute("href") || "";
+    if(href === "#" || href.length < 2) return;
+    if(href.indexOf("#") !== 0) return;
+    var id = href.slice(1);
+    if(!id || !document.getElementById(id)) return;
+    ev.preventDefault();
+    jumpTo(id);
+  }, true);
+  if(location.hash && location.hash.length > 1){
+    var hid = location.hash.slice(1);
+    if(document.getElementById(hid)){
+      setTimeout(function(){ jumpTo(hid); }, 0);
+    } else {
+      cleanPath();
+    }
+  }
+})();
+</script>
+
+</div>
