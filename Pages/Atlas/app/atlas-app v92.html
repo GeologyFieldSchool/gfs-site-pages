@@ -1,9 +1,9 @@
-<!-- Geology Field School — 3D Outcrop Atlas · v88 · 2026-12-06 -->
+<!-- Geology Field School — 3D Outcrop Atlas · v92 · 2026-12-06 -->
 <!-- Built by Workshop/atlas/tools/build_atlas.py from outcrop-catalog.xlsx (198 sites). Paste into the /atlas Code Block. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<div id="gfs-atlas" data-gfs-pasty-version="88" lang="en">
+<div id="gfs-atlas" data-gfs-pasty-version="92" lang="en">
 <style>
 /* style-guide pool (2026-12-03): Signal red for all UI red (the logo image stays Arch red), Navy family as second color, neutrals; opacity per the guide's steps */
 #gfs-atlas{--red:#D00000;--red-t:#D00000;--red-d:#A30000;--red-tint:rgba(208,0,0,.08);--ink:#0B0B0C;--text:#2E3134;--gray:#6B655E;--line:#E4E2DF;--soft:rgba(228,226,223,.4);--white:#FFFFFF;--card:var(--white);--slate:#14213D;--slate-tint:rgba(20,33,61,.08);--green:#0E7A3B;--amber:#500000;--steel:#3E6482;--dk-surface:#141414;--dk-line:#2A2A2D;--dk-text:#EDEBE3;--dk-muted:#A3A3A3;--dk-red-h:#FF4D4D;--dk-slate:#7A9CB8;--r:14px;--sh:0 1px 2px rgba(11,11,12,.06),0 8px 28px rgba(11,11,12,.10);
@@ -387,7 +387,8 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas .stats button[aria-pressed="true"]{background:var(--ink)}
 #gfs-atlas .stats button[aria-pressed="true"] b,#gfs-atlas .stats button[aria-pressed="true"] span{color:var(--white)}
 /* layer focus: the chosen kind of marker sits on top and a size up; the others fade back */
-#gfs-atlas[data-focus="m"] .mk.sph,#gfs-atlas[data-focus="m"] .mk.vpin,#gfs-atlas[data-focus="s"] .pin,#gfs-atlas[data-focus="s"] .clu,#gfs-atlas[data-focus="s"] .mk.sph.pano,#gfs-atlas[data-focus="s"] .mk.vpin,#gfs-atlas[data-focus="p"] .pin,#gfs-atlas[data-focus="p"] .clu,#gfs-atlas[data-focus="p"] .mk.sph:not(.pano),#gfs-atlas[data-focus="p"] .mk.vpin{opacity:.3;z-index:1}
+#gfs-atlas[data-focus="m"] .mk.sph,#gfs-atlas[data-focus="m"] .mk.vpin,#gfs-atlas[data-focus="s"] .pin,#gfs-atlas[data-focus="s"] .clu,#gfs-atlas[data-focus="s"] .mk.sph.pano,#gfs-atlas[data-focus="s"] .mk.vpin,#gfs-atlas[data-focus="p"] .pin,#gfs-atlas[data-focus="p"] .clu,#gfs-atlas[data-focus="p"] .mk.sph:not(.pano),#gfs-atlas[data-focus="p"] .mk.vpin,#gfs-atlas[data-focus="v"] .pin,#gfs-atlas[data-focus="v"] .clu,#gfs-atlas[data-focus="v"] .mk.sph{opacity:.3;z-index:1}
+#gfs-atlas[data-focus="v"] .mk.vpin{z-index:20;opacity:1}   /* v89: videos tile */
 #gfs-atlas[data-focus="c"] .pin,#gfs-atlas[data-focus="c"] .clu,#gfs-atlas[data-focus="c"] .mk.sph,#gfs-atlas[data-focus="c"] .mk.vpin{opacity:.3;z-index:1}
 #gfs-atlas[data-focus="c"] .cst{z-index:30;font-size:13.5px;padding:6px 11px 6px 8px;box-shadow:0 0 0 2px var(--white),0 3px 10px rgba(0,0,0,.45)}
 #gfs-atlas[data-focus="m"] .pin,#gfs-atlas[data-focus="m"] .clu,#gfs-atlas[data-focus="s"] .mk.sph:not(.pano),#gfs-atlas[data-focus="p"] .mk.sph.pano{z-index:20;opacity:1}
@@ -1072,7 +1073,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
     <details class="legal"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Flown legally, with care</summary><p>We fly with respect for the land, the people and the rules. Every flight uses a registered aircraft flown by an FAA-licensed pilot, with waivers, permits and military clearance where required. Where rules have since tightened, as in parts of California, our flights came first.</p></details>
     </div>
     <p class="ainote">© Geology Field School. Some notes and data are AI (or SI, if you're into that) contributions and could be wrong. Our team will get around to verifying all of them; <button type="button" class="linkbtn" data-gfs-form="interest" data-gfs-course="Atlas feedback">send us a note</button> if you have feedback.</p>
-    <!-- 3D Outcrop Atlas v88 · 2026-12-06 -->
+    <!-- 3D Outcrop Atlas v92 · 2026-12-06 -->
   </div>
   </div>
 
@@ -1313,7 +1314,12 @@ function buildAreas(){var A={};AORDER=[];
     var nm=String(p.r).split(" · ")[0].replace(/\s*\(.*\)$/,""),k2=byShort[nm.toLowerCase()];
     if(k2){A[k2].sph.push(p);p.ar=k2;return}
     p.ar="x:"+nm;add(p.ar,nm,grpOf(nm),PAL.red).sph.push(p)});
+  (D.videos||[]).forEach(function(v){if(v.la==null)return;var best=null,bd=0.0081;   /* v90: a video counts for the area of the nearest outcrop within about 10 km */
+    SITES.forEach(function(s){if(s.la==null||!A[s.r])return;var dy=s.la-v.la,dx=(s.lo-v.lo)*Math.cos(v.la*Math.PI/180),d=dy*dy+dx*dx;if(d<bd){bd=d;best=s.r}});
+    if(best)A[best].nv=(A[best].nv||0)+1});
   AREAS=A}
+function acount(a){var n=a.sph.filter(function(p){return !p.k}).length,q=a.sph.length-n,m=a.sites.length,v=a.nv||0;   /* v90: one short line per card */
+  return [m?m+(m===1?" model":" models"):"",n?n+(n===1?" 360":" 360s"):"",q?q+(q===1?" pano":" panos"):"",v?v+(v===1?" video":" videos"):""].filter(Boolean).join(" · ")}
 var GORDER=["United States","Europe","Mexico","Other"];
 function areaLabel(k){return AREAS&&AREAS[k]?AREAS[k].label:k}
 /* thumbnails: Sketchfab model thumbnails, fetched lazily, a few at a time, cached for the session */
@@ -1347,16 +1353,16 @@ function sphStrip(list,title,max){if(!SPHX||!list.length)return "";var more=list
 /* the 3D model, 360° photo and panorama counts double as buttons: one click brings that layer to the front and fades the rest */
 var FOCUS="";
 function setFocus(f){FOCUS=FOCUS===f?"":f;root.setAttribute("data-focus",FOCUS);
-  if(FOCUS){var k={m:"models",s:"spheres",p:"panos",c:"courses"}[FOCUS];if(LYR[k]===false||(k!=="models"&&$('[data-lyr="'+k+'"]')&&!$('[data-lyr="'+k+'"]').checked))applyLayer(k,true);track("gfs_atlas_focus",{layer:k})}
+  if(FOCUS){var k={m:"models",s:"spheres",p:"panos",v:"videos",c:"courses"}[FOCUS];if(LYR[k]===false||(k!=="models"&&$('[data-lyr="'+k+'"]')&&!$('[data-lyr="'+k+'"]').checked))applyLayer(k,true);track("gfs_atlas_focus",{layer:k})}
   Array.prototype.forEach.call(root.querySelectorAll("[data-stats] [data-focus]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-focus")===FOCUS))});
-  if(MAP.ready){MAP.redraw();if(window.__gfsCS)__gfsCS.draw()}if(LYR.setSph&&SPHX)SPHX.redraw&&SPHX.redraw()
-  if(FOCUS&&MAP.ready&&MAP.fit){var pts=FOCUS==="m"?SITES:FOCUS==="c"?(D.careas||[]).filter(function(c){return c.st}).map(function(c){return {la:c.st[0],lo:c.st[1]}}):SPHX?SPHX.list.filter(function(p){return FOCUS==="p"?p.k:!p.k}):[];if(pts.length)MAP.fit(pts,true)}   /* zoom out to show every item in that layer */
+  if(MAP.ready){MAP.redraw();if(window.__gfsCS)__gfsCS.draw()}if(LYR.setSph&&SPHX)SPHX.redraw&&SPHX.redraw();if(VIDX&&VIDX.redraw)VIDX.redraw()
+  if(FOCUS&&MAP.ready&&MAP.fit){var pts=FOCUS==="m"?SITES:FOCUS==="v"?(D.videos||[]).filter(function(v){return v.la!=null}):FOCUS==="c"?(D.careas||[]).filter(function(c){return c.st}).map(function(c){return {la:c.st[0],lo:c.st[1]}}):SPHX?SPHX.list.filter(function(p){return FOCUS==="p"?p.k:!p.k}):[];if(pts.length)MAP.fit(pts,true)}   /* zoom out to show every item in that layer */
 }
 root.addEventListener("click",function(e){var b=e.target.closest("[data-stats] [data-focus]");if(b)setFocus(b.getAttribute("data-focus"))});
-function stats(){var el=$("[data-stats]");if(!el)return;var ns=SPHX?SPHX.list.filter(function(p){return !p.k}).length:0,np=SPHX?SPHX.list.length-ns:0,na=0,nc=0;for(var k in AREAS)na++;
+function stats(){var el=$("[data-stats]");if(!el)return;var ns=SPHX?SPHX.list.filter(function(p){return !p.k}).length:0,np=SPHX?SPHX.list.length-ns:0,na=0,nc=0,nv=(D.videos||[]).filter(function(v){return v.la!=null}).length;for(var k in AREAS)na++;
   for(var c in D.courses)if((D.careas||[]).some(function(x){return x.k===c}))nc++;
   var fb=function(f,n,l){return '<button type="button" data-focus="'+f+'" aria-pressed="'+(FOCUS===f)+'" title="Show '+l+' on top of the other layers (click again to undo)"><b>'+n+'</b><span>'+l+'</span></button>'};
-  el.innerHTML=fb("m",SITES.filter(function(x){return !x.grp}).length,"3D models")+(ns?fb("s",ns,"360° photos"):'')+(np?fb("p",np,"panoramas"):'')+'<div><b>'+na+'</b><span>areas</span></div>'+(nc?fb("c",nc,"field courses"):'');
+  el.innerHTML=fb("m",SITES.filter(function(x){return !x.grp}).length,"3D models")+(ns?fb("s",ns,"360° photos"):'')+(np?fb("p",np,"panoramas"):'')+(nv?fb("v",nv,"videos"):'')+'<div><b>'+na+'</b><span>areas</span></div>'+(nc?fb("c",nc,"field courses"):'');
   el.style.gridTemplateColumns="repeat("+el.children.length+",1fr)"}
 function renderList(){
   if(!AREAS){buildAreas();stats()}
@@ -1368,10 +1374,10 @@ function renderList(){
     GORDER.concat(Object.keys(groups).filter(function(g){return GORDER.indexOf(g)<0})).forEach(function(g){if(!groups[g])return;
       var L=groups[g].sort(function(a,b){return (b.sites.length*3+b.sph.length)-(a.sites.length*3+a.sph.length)});
       html+='<p class="agrp">'+esc(g)+'</p><div class="areas">'+L.map(function(a){var bm=bestModel(a.sites),ps=SPHX&&a.sph.length?a.sph[Math.floor(a.sph.length/2)]:null;
-        var img=ps?SPHX.thumb(ps):bm?thumb(bm,400,300):"",sfu=!ps&&bm&&bm.su?bm.su:"";   /* a 360° view of the area when there is one, otherwise the best 3D model's thumbnail */
-        var c=a.course&&D.courses[a.course];
+        var c=a.course&&D.courses[a.course],ca=c&&(D.careas||[]).filter(function(x){return x.k===a.course})[0];
+        var img=ca&&ca.ph?ca.ph:bm?thumb(bm,400,300):ps?SPHX.thumb(ps):"",sfu=!(ca&&ca.ph)&&bm&&bm.su?bm.su:"";   /* v90: the course page's photo for a field course, otherwise the best 3D model's thumbnail, then a 360° view */
         return '<button type="button" class="acard" data-area="'+esc(a.k)+'" style="--c:'+a.color+'"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lz="'+img+'"'+(sfu?' data-sfu="'+sfu+'"':'')+'/><span class="ac"></span>'+(c?'<span class="cf">Field course</span>':'')+
-          '<span class="at"><b>'+esc(a.label)+'</b><small>'+[a.sites.length?a.sites.length+(a.sites.length===1?" 3D model":" 3D models"):"",(function(){var n=a.sph.filter(function(p){return !p.k}).length,q=a.sph.length-n;return [n?n+" × 360°":"",q?q+(q===1?" panorama":" panoramas"):""].filter(Boolean).join(" · ")})()].filter(Boolean).join(" · ")+'</small></span></button>'}).join("")+'</div>'})}
+          '<span class="at"><b>'+esc(c&&c.name?c.name:a.label)+'</b><small>'+acount(a)+'</small></span></button>'}).join("")+'</div>'})}
   else{
     var sp=[];
     if(m==="area"){var A=AREAS[state.area];list=current.filter(function(s){return s.r===state.area});sp=A.sph;
@@ -1983,6 +1989,7 @@ var hs=/#(?:sphere|pano)=([a-z0-9\-]+)/.exec(location.hash);if(hs&&SB[hs[1]])set
 /* ---------- field videos (Geology Field School and ACT-GEO YouTube channels): badges on the map, edit mode to place them ---------- */
 (function(){
 var VALL=(D.videos||[]).slice(),CH=D.vch||{};
+function vfocus(){var r=document.getElementById("gfs-atlas");return !!r&&r.getAttribute("data-focus")==="v"}   /* v90: the videos tile shows every video pin, at any zoom */
 if(!VALL.length)return;
 var EDIT=/[#&]edit(-videos)?\b/.test(location.hash)||/[?&]atlasedit\b/.test(location.search);
 var EBOX=/[#&]edit-videos\b/.test(location.hash);   /* the old local-only video panel; ?atlasedit now moves and hides videos in the Move pins panel */
@@ -2031,7 +2038,7 @@ function initPins(){var g=google.maps,map=MAP.map;
     if(EBOX)dragOn(this);
     g.OverlayView.preventMapHitsAndGesturesFrom(this.div)};
   L.prototype.onRemove=function(){if(this.div)this.div.remove()};
-  L.prototype.draw=function(){var pr=this.getProjection();if(!pr||!this.div)return;if((!on||map.getZoom()<6)&&!EDIT){this.div.innerHTML="";return}   /* zoomed far out the model clusters carry the map; videos appear from zoom 6 */
+  L.prototype.draw=function(){var pr=this.getProjection();if(!pr||!this.div)return;if((!on||(map.getZoom()<6&&!vfocus()))&&!EDIT){this.div.innerHTML="";return}   /* zoomed far out the model clusters carry the map; videos appear from zoom 6 */
     var R=EDIT||map.getZoom()>=14?0:30,groups=[];
     placed().forEach(function(v){var p=pr.fromLatLngToDivPixel(new g.LatLng(v.la,v.lo)),gp=null;
       if(R)for(var i=0;i<groups.length;i++){if(Math.abs(groups[i].x-p.x)<R&&Math.abs(groups[i].y-p.y)<R*.7){gp=groups[i];break}}
@@ -2346,22 +2353,22 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en
 #gfs-form-pop.gfs-fx #gfs-form-pop-title{font-family:Oswald,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.06em!important;font-size:1.2rem!important;margin-bottom:.8rem!important}
 #gfs-form-pop.gfs-fx #gfs-form-pop-title:before{content:"";display:block;width:2.1rem;height:3px;background:#D00000;margin:0 0 .5rem}
 #gfs-form-pop.gfs-fx input[type=text], #gfs-form-pop.gfs-fx input[type=email], #gfs-form-pop.gfs-fx textarea{border-radius:8px!important;padding:.55rem .65rem!important;transition:border-color .15s,box-shadow .15s}
-#gfs-form-pop.gfs-fx input[readonly]{background:#F7F7F7!important;border-color:transparent!important;font-weight:600}
+#gfs-form-pop.gfs-fx input[readonly]{background:rgba(11,11,12,.04)!important;border-color:transparent!important;font-weight:600}
 #gfs-form-pop.gfs-fx input:focus, #gfs-form-pop.gfs-fx textarea:focus{outline:0;border-color:#D00000!important;box-shadow:0 0 0 3px #FF0000}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]{min-height:42px!important;padding:.5rem 1.15rem!important;border-radius:6px!important;font-size:.8rem!important;gap:.5rem;transition:background .15s,transform .1s}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]:hover:not(:disabled){background:#A30000!important}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]:active:not(:disabled){transform:translateY(1px)}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]:disabled{opacity:.92;cursor:progress}
 #gfs-form-pop.gfs-fx button:focus-visible{outline:2px solid #0B0B0C;outline-offset:2px}
-.gfs-fx-spin{width:14px;height:14px;border:2px solid #6B6B6B;border-top-color:#fff;border-radius:50%;animation:gfsfxspin .8s linear infinite;flex:none}
+.gfs-fx-spin{width:14px;height:14px;border:2px solid #6B655E;border-top-color:#fff;border-radius:50%;animation:gfsfxspin .8s linear infinite;flex:none}
 .gfs-fx-bar{position:absolute;left:0;right:0;top:-4px;height:4px;overflow:hidden;border-radius:14px 14px 0 0;display:none}
 .gfs-fx-bar:after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,#fff 50%,transparent);opacity:.75;animation:gfsfxbar 1.3s ease-in-out infinite}
 #gfs-form-pop.is-sending .gfs-fx-bar{display:block}
-#gfs-form-pop.gfs-fx #gfs-form-status{padding:.6rem .7rem;border-radius:8px;background:#F7F7F7;font-size:.86rem!important}
+#gfs-form-pop.gfs-fx #gfs-form-status{padding:.6rem .7rem;border-radius:8px;background:rgba(11,11,12,.04);font-size:.86rem!important}
 #gfs-form-pop.gfs-fx #gfs-form-status[hidden]{display:none}
 #gfs-form-pop.gfs-fx #gfs-form-status a{color:#D00000;font-weight:600}
-#gfs-form-pop.is-warn #gfs-form-status{background:#F7F7F7;color:#2A2A2D!important}
-#gfs-form-pop.is-err #gfs-form-status{background:#F7F7F7}
+#gfs-form-pop.is-warn #gfs-form-status{background:rgba(11,11,12,.04);color:#2E3134!important}
+#gfs-form-pop.is-err #gfs-form-status{background:rgba(11,11,12,.04)}
 #gfs-form-pop .gfs-fx-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .gfs-fx-done{display:none;text-align:center;padding:.6rem .2rem .2rem}
 #gfs-form-pop.is-done .gfs-fx-done{display:block}
@@ -2369,7 +2376,7 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en
 .gfs-fx-done svg{width:58px;height:58px;display:block;margin:.2rem auto .7rem}
 .gfs-fx-done svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:gfsfxdraw .6s .1s ease-out forwards}
 .gfs-fx-done h3{font:500 1.25rem/1.2 Oswald,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .45rem;color:#0B0B0C}
-.gfs-fx-done p{margin:0 auto .5rem;max-width:30ch;font-size:.92rem;line-height:1.45;color:#26231F}
+.gfs-fx-done p{margin:0 auto .5rem;max-width:30ch;font-size:.92rem;line-height:1.45;color:#2E3134}
 .gfs-fx-done .gfs-fx-course{font:600 .74rem/1 Oswald,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D00000;margin-bottom:.9rem}
 .gfs-fx-done button{margin-top:.5rem;min-height:40px;padding:.45rem 1.2rem;border:1.5px solid #0B0B0C;border-radius:6px;background:transparent;font:500 .74rem Oswald,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .gfs-fx-toast{position:fixed;z-index:2147483647;left:50%;bottom:1rem;transform:translateX(-50%);width:min(420px,calc(100vw - 1.5rem));box-sizing:border-box;background:#0B0B0C;color:#fff;border-left:4px solid #D00000;border-radius:10px;padding:.75rem 2.4rem .75rem .9rem;font:400 .88rem/1.4 Inter,Helvetica,Arial,sans-serif;box-shadow:0 12px 30px rgba(11,11,12,.3)}
@@ -2383,7 +2390,7 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en
  .gfs-fx-done svg path{animation:none;stroke-dashoffset:0}
  #gfs-form-pop.gfs-fx *{transition:none!important}
 }
-.gfs-form-pop.gfs-fx .gfs-fx-kept{margin:0 0 .55rem;padding:.45rem .6rem;border-radius:8px;background:#F7F7F7;color:#2A2A2D;font-size:.85rem;line-height:1.35}
+.gfs-form-pop.gfs-fx .gfs-fx-kept{margin:0 0 .55rem;padding:.45rem .6rem;border-radius:8px;background:rgba(11,11,12,.04);color:#2E3134;font-size:.85rem;line-height:1.35}
 .gfs-fx-toast a.gfs-fx-resume{display:inline-block;margin-left:.25rem;text-decoration:underline}
 .gfs-fx-ghost{position:fixed!important;right:12px;bottom:12px;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
 </style>
