@@ -1,9 +1,9 @@
-<!-- Geology Field School — 3D Outcrop Atlas · v74 · 2026-12-05 -->
+<!-- Geology Field School — 3D Outcrop Atlas · v77 · 2026-12-05 -->
 <!-- Built by Workshop/atlas/tools/build_atlas.py from outcrop-catalog.xlsx (214 sites). Paste into the /atlas Code Block. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<div id="gfs-atlas" data-gfs-pasty-version="74" lang="en">
+<div id="gfs-atlas" data-gfs-pasty-version="77" lang="en">
 <style>
 /* style-guide pool (2026-12-03): Signal red for all UI red (the logo image stays Arch red), Navy family as second color, neutrals; opacity per the guide's steps */
 #gfs-atlas{--red:#D00000;--red-t:#D00000;--red-d:#A30000;--red-tint:rgba(208,0,0,.08);--ink:#0B0B0C;--text:#2E3134;--gray:#6B655E;--line:#E4E2DF;--soft:rgba(228,226,223,.4);--white:#FFFFFF;--card:var(--white);--slate:#14213D;--slate-tint:rgba(20,33,61,.08);--green:#0E7A3B;--amber:#500000;--steel:#3E6482;--dk-surface:#141414;--dk-line:#2A2A2D;--dk-text:#EDEBE3;--dk-muted:#A3A3A3;--dk-red-h:#FF4D4D;--dk-slate:#7A9CB8;--r:14px;--sh:0 1px 2px rgba(11,11,12,.06),0 8px 28px rgba(11,11,12,.10);
@@ -28,7 +28,7 @@
 #gfs-atlas .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin:0 0 4px}
 #gfs-atlas .brand img{width:42px;height:auto;flex:0 0 42px}
 #gfs-atlas .brand .eyebrow{display:block;margin:0 0 2px}
-#gfs-atlas .brand .h1{display:block;font:500 28px/1.05 var(--fd);letter-spacing:.01em;text-transform:uppercase}
+#gfs-atlas .brand .h1{display:block;margin:0;padding:0;font:500 28px/1.05 var(--fd);letter-spacing:.01em;text-transform:uppercase}
 #gfs-atlas .topbar{position:absolute;left:12px;right:12px;top:12px;z-index:5;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
 #gfs-atlas .topbar>*{pointer-events:auto}
 #gfs-atlas .filters{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--white);border-radius:14px;box-shadow:var(--sh);padding:8px 10px}
@@ -191,7 +191,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas .mk.pin.grp .n{position:absolute;right:-11px;top:-11px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--red);color:var(--white);font:600 10.5px/17px var(--fb);text-align:center;box-shadow:0 0 0 1.5px var(--white)}
 #gfs-atlas .clu .c360{position:absolute;left:calc(100% - 12px);top:-12px;padding:3px 5px;border-radius:999px;background:var(--white);color:var(--ink);font:500 10px/1 var(--fd);letter-spacing:.03em;box-shadow:0 0 0 1.5px var(--ink),0 1px 4px rgba(0,0,0,.4);white-space:nowrap}
 #gfs-atlas .mapbtns{position:absolute;left:12px;top:12px;display:flex;gap:8px;z-index:4}
-#gfs-atlas .mbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border:0;border-radius:10px;background:var(--white);box-shadow:0 1px 4px rgba(0,0,0,.3);font-weight:600;font-size:14px}
+#gfs-atlas .mbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border:0;border-radius:10px;background:var(--white);color:#1A1A1A;box-shadow:0 1px 4px rgba(0,0,0,.3);font-weight:600;font-size:14px}
 #gfs-atlas .mbtn:hover{background:var(--soft)}
 #gfs-atlas .mbtn svg{width:16px;height:16px}
 #gfs-atlas .tips{position:absolute;left:12px;bottom:28px;max-width:330px;background:var(--white);border-radius:14px;box-shadow:var(--sh);padding:14px 16px;z-index:4;font-size:14px}
@@ -1005,6 +1005,8 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas .pedit .pepubb{background:var(--red);color:var(--white);border-color:var(--red)}
 #gfs-atlas .pedit .pepubb:disabled{background:transparent;color:var(--muted,#777);border-color:var(--line)}
 #gfs-atlas .pedit .pepubst{font-size:12.5px;color:var(--muted,#666)}
+#gfs-atlas .pedit .pehealth{margin:6px 0 0;font-size:12px;color:var(--muted,#666)}
+#gfs-atlas .pedit .pehealth.bad{color:#fff;background:#D00000;padding:6px 8px;border-radius:4px;font-weight:600}
 
 </style>
 
@@ -1016,7 +1018,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 <aside class="side" aria-label="Sites">
   <div class="scroll" data-scroll>
   <div class="head">
-    <a class="brand" href="/" aria-label="Geology Field School home"><img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/dca6c960-d6f7-4050-867c-9f53c822270c/RedArch2026large.png?format=300w" alt="" width="40" height="36"/><span><span class="eyebrow">Geology Field School</span><span class="h1">3D Outcrop Atlas</span></span></a>
+    <a class="brand" href="/" aria-label="Geology Field School home"><img src="https://images.squarespace-cdn.com/content/v1/5cddf400119000000103ced7/dca6c960-d6f7-4050-867c-9f53c822270c/RedArch2026large.png?format=300w" alt="" width="40" height="36"/><span><span class="eyebrow">Geology Field School</span><h1 class="h1">3D Outcrop Atlas</h1></span></a>
     <p class="side-intro">A selection of medium-resolution 3D models, photo panoramas, 360° spheres, videos and more from the outcrops we work on our field courses.</p>
     <div class="stats" data-stats></div>
     <div data-edhead></div>
@@ -1035,7 +1037,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
     <details class="legal"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Flown legally, with care</summary><p>We fly with respect for the land, the people and the rules. Every flight uses a registered aircraft flown by an FAA-licensed pilot, with waivers, permits and military clearance where required. Where rules have since tightened, as in parts of California, our flights came first.</p></details>
     </div>
     <p class="ainote">© Geology Field School. Some notes and data are AI (or SI, if you're into that) contributions and could be wrong. Our team will get around to verifying all of them; <button type="button" class="linkbtn" data-gfs-form="interest" data-gfs-course="Atlas feedback">send us a note</button> if you have feedback.</p>
-    <!-- 3D Outcrop Atlas v74 · 2026-12-05 -->
+    <!-- 3D Outcrop Atlas v77 · 2026-12-05 -->
   </div>
   </div>
 
@@ -1164,6 +1166,7 @@ var SITES=D.sites.map(function(s){TX.forEach(function(k){s[k]=D.texts[s[k]]||""}
 function track(name,params){try{var g=window.gtag;if(typeof g!=="function"){window.dataLayer=window.dataLayer||[];g=function(){window.dataLayer.push(arguments)}}g("event",name,params||{})}catch(e){}}
 var MAP={ready:false,redraw:function(){},fit:function(){},select:function(){},hot:function(){},resize:function(){},basins:function(){},hiPlay:function(){}};
 var BY={};SITES.forEach(function(s){BY[s.id]=s});
+if(D.more&&window.fetch)fetch(D.more,{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(m){if(!m)return;D.why=m.why||{};Object.keys(m.rf||{}).forEach(function(id){if(BY[id])BY[id].rf=m.rf[id]});if(state.sel&&BY[state.sel]&&$("[data-detail]").classList.contains("open"))select(state.sel,"more")}).catch(function(){});   /* references and "why it matters" load after startup (v76) */
 /* re-flights of one outcrop (same name, within 1.2 km): one pin per outcrop. The newest is the main entry unless the master sheet marks another
    as "Main" (atlas-config main_captures); the rest fold under it as other captures */
 (function(){function base(s){return s.n.toLowerCase().replace(/\s*\([^)]*\)/g,"").replace(/,\s*[^,]*\b(formations?|group|member|limestone|sandstone|shale|reef margin)\b[^,]*$/,"").replace(/\b(19|20)\d\d\b/g,"").replace(/\s+/g," ").trim()}
@@ -1289,9 +1292,10 @@ function sfPump(){while(sfn<4&&sfq.length){(function(job){var uid=job[0];if(SFT[
     if(j&&j.thumbnails)j.thumbnails.images.forEach(function(i){if(i.width>=320&&i.width<=720&&(!best||i.width<best.w))best={u:i.url,w:i.width}});
     if(!best&&j&&j.thumbnails)j.thumbnails.images.forEach(function(i){if(i.width>=640&&i.width<=1280&&(!best||i.width<best.w))best={u:i.url,w:i.width}});
     SFT[uid]=best?best.u:"";try{sessionStorage.setItem("gfsAtlasSFT",JSON.stringify(SFT))}catch(e){}}).catch(function(){SFT[uid]=""}).then(function(){sfn--;job[1](SFT[uid]||"");sfPump()})})(sfq.shift())}}
-var lazyIO=("IntersectionObserver" in window)?new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;lazyIO.unobserve(e.target);fillSf(e.target)})},{rootMargin:"200px"}):null;
-function fillSf(img){var uid=img.getAttribute("data-sfu");if(!uid)return;sfGet(uid,function(u){if(u&&img.isConnected){var n=new Image();n.onload=function(){img.src=u};n.src=u}})}
-function watchThumbs(el){Array.prototype.forEach.call(el.querySelectorAll("img[data-sfu]"),function(img){if(lazyIO)lazyIO.observe(img);else fillSf(img)})}
+var lazyIO=("IntersectionObserver" in window)?new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;lazyIO.unobserve(e.target);showLz(e.target)})},{rootMargin:"150px 80px"}):null;
+function showLz(img){var u=img.getAttribute("data-lz");if(u){img.removeAttribute("data-lz");if(img.getAttribute("data-sfu")&&D.mth&&D.sphBase){img.setAttribute("data-fb",u);fillSf(img);return}img.src=u}fillSf(img)}   /* thumbnails load only when they scroll into view (v76) */
+function fillSf(img){var uid=img.getAttribute("data-sfu"),fb=img.getAttribute("data-fb");if(!uid)return;sfGet(uid,function(u){if(u&&img.isConnected){var n=new Image();n.onload=function(){img.src=u};if(fb)n.onerror=function(){img.src=fb};n.src=u}else if(fb)img.src=fb})}
+function watchThumbs(el){Array.prototype.forEach.call(el.querySelectorAll("img[data-sfu],img[data-lz]"),function(img){if(lazyIO)lazyIO.observe(img);else showLz(img)})}
 function bestModel(list){var b=null;list.forEach(function(s){if((s.gv||s.su)&&(!b||(s.ph||0)>(b.ph||0)))b=s});return b||list[0]}
 /* map bounds, from the map's idle event */
 function inB(la,lo){var b=state.bnds;if(!b)return true;if(la<b[0]||la>b[2])return false;return b[1]<=b[3]?(lo>=b[1]&&lo<=b[3]):(lo>=b[1]||lo<=b[3])}
@@ -1301,10 +1305,10 @@ var GCUBES='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 var GLY={"cube": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.2 4.5 7.4v9.2L12 20.8l7.5-4.2V7.4z\"/><path d=\"M4.5 7.4 12 11.6l7.5-4.2M12 11.6v9.2\"/></svg>", "globe": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M3.4 12h17.2M12 3.4c-2.6 2.4-3.9 5.3-3.9 8.6s1.3 6.2 3.9 8.6c2.6-2.4 3.9-5.3 3.9-8.6S14.6 5.8 12 3.4z\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6.8v10.4l8.2-5.2z\" fill=\"currentColor\"/></svg>", "pano": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.6\" y=\"6.4\" width=\"18.8\" height=\"11.2\" rx=\"2\"/><path d=\"m5.6 15 4-4.4 3.2 3.2 2-2 3.6 3.2\"/></svg>"};   /* one icon set for every marker: cube = 3D model, globe = 360° photo, frame = photo panorama, play = video */
 var I3D='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>';
 function srow(s){var nearS=SPHX?SPHX.near(s.la,s.lo,2).length:0;
-  return '<li><button type="button" class="srow" data-id="'+s.id+'" style="--c:'+colorOf(s)+'"><span class="im"><img alt="" loading="lazy" decoding="async" src="'+thumb(s,192,144)+'"'+(s.su?' data-sfu="'+s.su+'"':'')+'/><i></i>'+(s.su?'<span class="k3" title="3D model">'+I3D+'</span>':'')+'</span>'+
+  return '<li><button type="button" class="srow" data-id="'+s.id+'" style="--c:'+colorOf(s)+'"><span class="im"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lz="'+thumb(s,192,144)+'"'+(s.su?' data-sfu="'+s.su+'"':'')+'/><i></i>'+(s.su?'<span class="k3" title="3D model">'+I3D+'</span>':'')+'</span>'+
     '<span><span class="nm">'+esc(s.n)+'</span>'+(s.s?'<span class="sb">'+esc(s.s)+'</span>':'')+'<span class="mt">'+(state.mode!=="area"?'<span class="b">'+esc(s.R.short||s.R.label)+'</span>':'')+(s.ag?'<span class="b">'+esc(String(s.ag).split(/[,;(]/)[0])+'</span>':'')+(s.vers?'<span class="b">+'+s.vers.length+' earlier</span>':'')+(nearS?'<span class="b s360">360° photo here</span>':'')+(s.yt?'<span class="b red">Video</span>':'')+'</span></span></button></li>'}
 function sphStrip(list,title,max){if(!SPHX||!list.length)return "";var more=list.length>(max||24);list=list.slice(0,max||24);
-  return '<div class="sstrip"><h4>'+esc(title)+'</h4><div class="srail">'+list.map(function(p){return '<button type="button" class="sthumb'+(p.k?' pano':'')+'" data-sph="'+p.id+'"><span class="im"><img alt="" loading="lazy" decoding="async" src="'+SPHX.thumb(p)+'"/></span><span class="t">'+esc(p.t)+'</span></button>'}).join("")+'</div></div>'}
+  return '<div class="sstrip"><h4>'+esc(title)+'</h4><div class="srail">'+list.map(function(p){return '<button type="button" class="sthumb'+(p.k?' pano':'')+'" data-sph="'+p.id+'"><span class="im"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lz="'+SPHX.thumb(p)+'"/></span><span class="t">'+esc(p.t)+'</span></button>'}).join("")+'</div></div>'}
 /* the 3D model, 360° photo and panorama counts double as buttons: one click brings that layer to the front and fades the rest */
 var FOCUS="";
 function setFocus(f){FOCUS=FOCUS===f?"":f;root.setAttribute("data-focus",FOCUS);
@@ -1331,7 +1335,7 @@ function renderList(){
       html+='<p class="agrp">'+esc(g)+'</p><div class="areas">'+L.map(function(a){var bm=bestModel(a.sites),ps=SPHX&&a.sph.length?a.sph[Math.floor(a.sph.length/2)]:null;
         var img=ps?SPHX.thumb(ps):bm?thumb(bm,400,300):"",sfu=!ps&&bm&&bm.su?bm.su:"";   /* a 360° view of the area when there is one, otherwise the best 3D model's thumbnail */
         var c=a.course&&D.courses[a.course];
-        return '<button type="button" class="acard" data-area="'+esc(a.k)+'" style="--c:'+a.color+'"><img alt="" loading="lazy" decoding="async" src="'+img+'"'+(sfu?' data-sfu="'+sfu+'"':'')+'/><span class="ac"></span>'+(c?'<span class="cf">Field course</span>':'')+
+        return '<button type="button" class="acard" data-area="'+esc(a.k)+'" style="--c:'+a.color+'"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lz="'+img+'"'+(sfu?' data-sfu="'+sfu+'"':'')+'/><span class="ac"></span>'+(c?'<span class="cf">Field course</span>':'')+
           '<span class="at"><b>'+esc(a.label)+'</b><small>'+[a.sites.length?a.sites.length+(a.sites.length===1?" 3D model":" 3D models"):"",(function(){var n=a.sph.filter(function(p){return !p.k}).length,q=a.sph.length-n;return [n?n+" × 360°":"",q?q+(q===1?" panorama":" panoramas"):""].filter(Boolean).join(" · ")})()].filter(Boolean).join(" · ")+'</small></span></button>'}).join("")+'</div>'})}
   else{
     var sp=[];
@@ -2088,10 +2092,12 @@ function paintUndo(){var u=$("[data-peundo]",box);if(u){u.disabled=!HIST.length;
 document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==="z"||e.key==="Z")&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||"")){e.preventDefault();undo()}});
 function setPos(x,la,lo,force){if(!force&&x.conf&&Math.abs(x.conf[0]-la)<1e-7&&Math.abs(x.conf[1]-lo)<1e-7)return;snap(x,"move");x.o.la=+la.toFixed(6);x.o.lo=+lo.toFixed(6);mine[x.key]=[x.o.la,x.o.lo];store.set(KEY,JSON.stringify(mine));redraw();paint()}
 function byKey(k){return items().filter(function(x){return x.key===k})[0]}
-/* v73: Publish. Confirmed changes live in the sheet; the public atlas shows them only after Publish (the gfs-atlas-spheres Worker reads the sheet with the key and keeps the public parts) */
-var PUBW="https://gfs-atlas-spheres.chris-oswalt.workers.dev/atlas",PUBLISHERS=["Chris"],WHO="",pubBusy=false,pubAt=null;   /* helpers (their own keys) edit and confirm; only Chris publishes */
+/* v73: Publish. Confirmed changes live in the sheet; the public atlas shows them only after Publish (the gfs-atlas-site Worker reads the sheet with the key and keeps the public parts) */
+var PUBW="https://gfs-atlas-site.chris-oswalt.workers.dev/atlas",PUBLISHERS=["Chris"],WHO="",pubBusy=false,pubAt=null;   /* helpers (their own keys) edit and confirm; only Chris publishes */
 function pubWhen(t){try{var d=new Date(t);return d.toLocaleString("en-US",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}catch(e){return t}}
-function pubStatus(){fetch(PUBW+"/status",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){pubAt=j.published||"";paintPub()}).catch(function(){pubAt=null;var e=$("[data-pepubst]",box);if(e)e.textContent="Can't reach the publishing service."})}
+function pubStatus(){fetch(PUBW+"/status",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){pubAt=j.published||"";paintPub();paintHealth(j.health)}).catch(function(){pubAt=null;var e=$("[data-pepubst]",box);if(e)e.textContent="Can't reach the publishing service."})}
+function paintHealth(h){var e=$("[data-pehealth]",box);if(!e)return;if(!h){e.hidden=true;return}e.hidden=false;e.className="pehealth"+(h.ok?"":" bad");   /* hourly check by the gfs-atlas-site Worker (v76) */
+  e.textContent=h.ok?"Hourly check OK, "+pubWhen(h.at)+": "+h.counts.models+" models, "+h.counts.spheres+" 360° photos, "+h.counts.panos+" panoramas, "+h.counts.videos+" videos.":"Hourly check found a problem ("+pubWhen(h.at)+"): "+h.fails.join("; ")+". Tell the Atlas chat."}
 function paintPub(){var b=$("[data-pepublish]",box),e=$("[data-pepubst]",box);if(!b||!e)return;var n=pend();
   var helper=WHO&&PUBLISHERS.indexOf(WHO)<0;b.hidden=!!helper;if(helper){e.textContent="Signed in as "+WHO+". Confirm saves your changes to the sheet; Chris reviews and publishes them."+(pubAt?" Last published "+pubWhen(pubAt)+".":"");return}
   b.disabled=pubBusy||!linked()||n>0;b.textContent=pubBusy?"Publishing…":"Publish to the live atlas";
@@ -2161,7 +2167,7 @@ box.innerHTML='<div class="veh"><b>Move pins</b><span data-pecount></span><butto
   '<p class="pesheet" data-pesheet>Not connected to the sheet. <button type="button" class="linkbtn" data-peconnect>Connect sheet</button></p>'+
   '<form class="pecon" data-pecon hidden><label>Web app URL<input type="url" data-peurl placeholder="https://script.google.com/macros/s/…/exec" required/></label><label>Key<input type="password" data-pekey autocomplete="off" required/></label><div class="vebtn"><button type="submit" class="mbtn">Connect</button><button type="button" class="linkbtn" data-pecancel>Cancel</button></div></form>'+
   '<div class="vebtn"><button type="button" class="mbtn pecf" data-peconfirm disabled>Confirm moves</button><button type="button" class="mbtn" data-peundo disabled title="Undo the last change (Ctrl+Z)">Undo</button><button type="button" class="mbtn" data-pedl>Download</button><button type="button" class="linkbtn" data-peclear>Discard all</button></div>'+
-  '<div class="pepub"><button type="button" class="mbtn pepubb" data-pepublish disabled>Publish to the live atlas</button><span class="pepubst" data-pepubst>Checking what is live…</span></div>'+
+  '<div class="pepub"><button type="button" class="mbtn pepubb" data-pepublish disabled>Publish to the live atlas</button><span class="pepubst" data-pepubst>Checking what is live…</span></div><p class="pehealth" data-pehealth hidden></p>'+
   '<ul class="velist" data-pelist></ul></div>';
 function paint(scroll){paintUndo();paintPub();var cnt={td:0,wt:0,dn:0,hd:0};items().forEach(function(x){if(show[x.c])cnt[st(x)]++});var sm=$("[data-pesum]",box);if(sm)sm.innerHTML='<span class="ok">Done <b>'+(cnt.dn+cnt.hd)+'</b></span><span class="no">Not done <b>'+(cnt.td+cnt.wt)+'</b></span>'+(cnt.wt?'<span class="ns">'+cnt.wt+' not saved yet</span>':'');var n=pend();$("[data-pecount]",box).textContent=n?n+" waiting to confirm":"Nothing waiting";
   var cf=$("[data-peconfirm]",box);cf.disabled=!n||busy;cf.textContent=busy?"Saving…":n?"Confirm "+n+" change"+(n>1?"s":""):"Confirm changes";
