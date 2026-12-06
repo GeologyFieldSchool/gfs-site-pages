@@ -1,0 +1,1237 @@
+<!-- ==== GFS DARK MODE v1.4 · 2026-12-06 · START ==== -->
+<!-- ============================================================================
+  Geology Field School: dark mode                                          v1.4
+  Install: Settings > Advanced > Code Injection > HEADER (not Footer). Paste this whole block once.
+  Nothing else changes: no page needs re-pasting.  Works with header CSS v5.7 and header script v5.5.
+  Rollback: delete everything from the START line to the END line.
+
+  What it does, in plain English:
+   1. A visitor whose phone or computer is set to dark gets the dark site. Everyone else gets the light site
+      exactly as before.
+   2. A moon button (in light mode) or sun button (in dark mode) in the menu bar lets anyone switch. The choice is remembered on that device.
+      (If the menu bar is missing it shows as a small round button at the bottom left.)
+   3. The page picks its theme before it paints, so there is no white flash.
+   4. E-Rocks keeps its own reading themes. When the site goes dark it starts E-Rocks in its own dark theme,
+      unless the visitor already picked a different E-Rocks theme.
+  Generated file: edit tools/dark/ and run python3 tools/dark/build_live.py (builds from the live pages in PUBLISH), never this block.
+============================================================================= -->
+<script>
+(function () {
+  "use strict";
+  var KEY = "gfs-theme", root = document.documentElement, mq = null, btn = null, erSet = null, metaOrig = null;
+
+  function read() { try { var v = localStorage.getItem(KEY); return v === "dark" || v === "light" ? v : null; } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function device() { try { if (!mq) mq = window.matchMedia("(prefers-color-scheme: dark)"); return mq.matches ? "dark" : "light"; } catch (e) { return "light"; } }
+  function wanted() { return read() || device(); }
+  function current() { return root.getAttribute("data-gfs-theme") === "dark" ? "dark" : "light"; }
+
+  function meta(t) {                    /* colours the browser's own bar on phones */
+    try {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (t === "dark") {
+        if (!m) { m = document.createElement("meta"); m.setAttribute("name", "theme-color"); m.setAttribute("data-gfs", "1"); document.head.appendChild(m); }
+        else if (metaOrig === null) metaOrig = m.getAttribute("content") || "";
+        m.setAttribute("content", "#0e1115");
+      } else if (m) {
+        if (m.getAttribute("data-gfs")) m.parentNode.removeChild(m);
+        else if (metaOrig !== null) m.setAttribute("content", metaOrig);
+      }
+    } catch (e) {}
+  }
+
+  function erocks(t) {                  /* E-Rocks has its own themes: follow the site only while the visitor has not chosen one */
+    var r = document.getElementById("gfs-sq-landing-erocks");
+    if (!r) return;
+    var cur = r.getAttribute("data-er-theme");
+    if (t === "dark" && cur === "default") { erSet = "dark"; r.setAttribute("data-er-theme", "dark"); r.setAttribute("data-gfs-er-auto", "1"); }
+    else if (t === "light" && r.getAttribute("data-gfs-er-auto") === "1" && cur === "dark") { erSet = "default"; r.setAttribute("data-er-theme", "default"); r.removeAttribute("data-gfs-er-auto"); }
+  }
+  function watchErocks() {
+    var r = document.getElementById("gfs-sq-landing-erocks");
+    if (!r || !window.MutationObserver) return;
+    new MutationObserver(function () {   /* a theme the visitor picks in the E-Rocks panel is theirs: stop following the site */
+      if (r.getAttribute("data-er-theme") !== erSet) { r.removeAttribute("data-gfs-er-auto"); erSet = null; }
+    }).observe(r, { attributes: true, attributeFilter: ["data-er-theme"] });
+  }
+
+  function label() {
+    if (!btn) return;
+    var d = current() === "dark";
+    btn.setAttribute("aria-pressed", d ? "true" : "false");
+    btn.setAttribute("title", d ? "Switch to light mode" : "Switch to dark mode");
+  }
+  function apply(t) {
+    root.setAttribute("data-gfs-theme", t);
+    meta(t); label(); erocks(t);
+  }
+
+  /* before first paint */
+  apply(wanted());
+
+  function icon() {      /* the usual convention: a moon in light mode (tap for dark), a sun in dark mode (tap for light); CSS shows one */
+    return '<svg class="gt-ico gt-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>' +
+           '<svg class="gt-ico gt-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.6" fill="currentColor"/>' +
+           '<path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.85 1.85M17.35 17.35l1.85 1.85M4.8 19.2l1.85-1.85M17.35 6.65l1.85-1.85" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+  }
+  function place() {                    /* in the menu bar, last before the Menu button; otherwise floating */
+    if (!btn) return;
+    var actions = document.querySelector("#header .header-actions");
+    if (actions) {
+      btn.classList.remove("is-float");
+      var burger = actions.querySelector(".gfs-hdr-burger");
+      if (burger) { if (btn.nextElementSibling !== burger || btn.parentNode !== actions) actions.insertBefore(btn, burger); }
+      else if (btn.parentNode !== actions || actions.lastElementChild !== btn) actions.appendChild(btn);
+    } else if (!btn.parentNode || btn.parentNode === document.body) {
+      btn.classList.add("is-float");
+      if (!btn.parentNode) document.body.appendChild(btn);
+    }
+  }
+  function mount() {
+    if (btn && btn.parentNode) return place();
+    btn = document.createElement("button");
+    btn.type = "button"; btn.className = "gfs-theme-toggle"; btn.setAttribute("aria-label", "Dark mode");
+    btn.innerHTML = icon();
+    btn.addEventListener("click", function () {
+      var t = current() === "dark" ? "light" : "dark";
+      write(t); apply(t);
+    });
+    label(); place();
+  }
+  function checkVisible() {            /* the bar can hide it (script-off fallback menu on a phone): float it instead */
+    if (btn && btn.parentNode && btn.parentNode !== document.body && btn.offsetParent === null && !btn.classList.contains("is-float")) {
+      btn.classList.add("is-float"); document.body.appendChild(btn);
+    }
+  }
+
+  function start() { mount(); erocks(current()); watchErocks(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  window.addEventListener("load", function () { place(); checkVisible(); erocks(current()); });
+
+  try {
+    var m = window.matchMedia("(prefers-color-scheme: dark)");
+    var onDev = function () { if (!read()) apply(device()); };
+    if (m.addEventListener) m.addEventListener("change", onDev); else if (m.addListener) m.addListener(onDev);
+  } catch (e) {}
+  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) apply(wanted()); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) apply(wanted()); });
+})();
+</script>
+<style id="gfs-dark-css">
+/* ---- Theme button: moon in light mode, sun in dark mode (the icon shows what a tap switches to) ---- */
+.gfs-theme-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 auto;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:12px;background:var(--gfs-hdr-chip-hi,#141414);color:var(--gfs-hdr-ink,#0B0B0C);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .18s ease}
+.gfs-theme-toggle:hover{box-shadow:inset 0 0 0 2px var(--gfs-hdr-red,#FF4D4D)}
+.gfs-theme-toggle:focus-visible{outline:2px solid var(--gfs-hdr-ink,#0B0B0C);outline-offset:2px}
+.gfs-theme-toggle svg{display:block;width:22px;height:22px;pointer-events:none}
+.gfs-theme-toggle.is-float{position:fixed;left:16px;bottom:16px;margin-bottom:env(safe-area-inset-bottom,0px);z-index:9999;box-shadow:0 8px 20px rgba(11,11,12,0.18)}
+.gfs-theme-toggle .gt-sun{display:none}
+html[data-gfs-theme=dark] .gfs-theme-toggle .gt-moon{display:none}
+html[data-gfs-theme=dark] .gfs-theme-toggle .gt-sun{display:block}
+.gfs-theme-toggle .gt-moon{transform:rotate(-12deg)}
+@media (forced-colors:active){.gfs-theme-toggle{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}}
+@media print{.gfs-theme-toggle{display:none!important}}
+/* ---- Squarespace page shell: white sections go dark, text inside them goes light ---- */
+html[data-gfs-theme=dark]{color-scheme:dark}
+html[data-gfs-theme=light]{color-scheme:light}
+html[data-gfs-theme=dark] [data-section-theme=white]{--white-hsl:216,19%,8%;--black-hsl:42,8%,89%}
+html[data-gfs-theme=dark] [data-section-theme=white] .section-background,html[data-gfs-theme=dark] [data-section-theme=white] .section-border{background-color:#0B0B0C!important}
+
+/* ---- Header bar: the menu is built from tokens, so the tokens change ---- */
+html[data-gfs-theme=dark]{--gfs-hdr-ink:#EDEBE3;--gfs-hdr-text:#EDEBE3;--gfs-hdr-muted:#A3A3A3;--gfs-hdr-red-dk:#FF4D4D;--gfs-hdr-purple:#EDEBE3;--gfs-hdr-purple-lt:#EDEBE3;--gfs-hdr-line:#2A2A2D;--gfs-hdr-chip:rgba(20,20,20,0.68);--gfs-hdr-chip-hi:rgba(42,42,45,0.92)}
+html[data-gfs-theme=dark] #header::before{background:rgba(11,11,12,0.68);box-shadow:0 18px 40px -18px rgba(11,11,12,0.7),0 2px 6px rgba(11,11,12,0.3),inset 0 1px 0 #2A2A2D,inset 0 0 0 1px rgba(11,11,12,0.07)}
+html[data-gfs-theme=dark].gfs-hdr-scrolled #header::before{box-shadow:0 22px 48px -18px rgba(11,11,12,0.8),0 2px 6px rgba(11,11,12,0.35),inset 0 1px 0 #2A2A2D,inset 0 0 0 1px rgba(11,11,12,0.08)}
+html[data-gfs-theme=dark] #header .header-skip-link:focus,html[data-gfs-theme=dark] #header .header-skip-link:focus-visible{background:#FFFFFF!important;color:#0B0B0C!important}
+html[data-gfs-theme=dark] #header .header-title-logo img{filter:drop-shadow(0 0 1px rgba(11,11,12,0.7)) drop-shadow(0 0 3px rgba(11,11,12,0.5))}
+html[data-gfs-theme=dark] #header .header-title-logo a::after{background:transparent}
+html[data-gfs-theme=dark] #header .header-display-desktop .header-nav-item:hover,html[data-gfs-theme=dark] #header .header-display-desktop .header-nav-item.gfs-open{box-shadow:inset 0 0 0 1px rgba(11,11,12,0.22)}
+html[data-gfs-theme=dark] #header .header-display-desktop .header-nav-item--active{box-shadow:0 10px 20px -12px rgba(11,11,12,0.7),inset 0 0 0 1px rgba(11,11,12,0.12)}
+html[data-gfs-theme=dark] #header .header-display-desktop .gfs-erocks:hover{box-shadow:inset 0 0 0 1px rgba(11,11,12,0.22)}
+html[data-gfs-theme=dark] #header .header-nav-folder-content,html[data-gfs-theme=dark] .gfs-hdr-panel{background:#141414!important;box-shadow:0 34px 70px -24px rgba(11,11,12,0.8),0 4px 14px rgba(11,11,12,0.35),inset 0 0 0 1px rgba(11,11,12,0.09)}
+html[data-gfs-theme=dark] .gfs-hdr-foot,html[data-gfs-theme=dark] .gfs-hdr-soon{border-top-color:#2A2A2D}
+html[data-gfs-theme=dark] .gfs-hdr-panel a:hover,html[data-gfs-theme=dark] #header .header-nav-folder-item a:hover{text-decoration-color:#FF4D4D}
+html[data-gfs-theme=dark] #header .header-actions-action--social .header-icon{color:#FF4D4D!important}
+html[data-gfs-theme=dark] #header .header-actions-action--social .header-icon:hover{color:#FF4D4D!important;box-shadow:inset 0 0 0 1.5px rgba(11,11,12,0.22)!important}
+html[data-gfs-theme=dark] #header a:focus-visible,html[data-gfs-theme=dark] #header button:focus-visible,html[data-gfs-theme=dark] #gfs-back-to-top:focus-visible{box-shadow:0 0 0 5px #0B0B0C}
+html[data-gfs-theme=dark] .gfs-hdr-drawer a:focus-visible,html[data-gfs-theme=dark] .gfs-hdr-drawer button:focus-visible{box-shadow:none}
+
+/* ---- Phone / tablet menu ---- */
+html[data-gfs-theme=dark] .gfs-hdr-drawer,html[data-gfs-theme=dark] .gfs-hdr-drawer-top{background:#141414}
+html[data-gfs-theme=dark] .gfs-hdr-drawer > nav > ul > li{border-bottom-color:#2A2A2D}
+html[data-gfs-theme=dark] .gfs-hdr-soonsep{border-top-color:#2A2A2D}
+html[data-gfs-theme=dark] .gfs-hdr-drawer-social a{background:#141414;color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-hdr-drawer-social a:hover{color:#FF4D4D;box-shadow:inset 0 0 0 1.5px rgba(11,11,12,0.22)}
+html[data-gfs-theme=dark] .gfs-hdr-drawer-cta .gfs-hdr-cta:hover,html[data-gfs-theme=dark] #gfs-back-to-top:hover{background:#A30000}
+@media (min-width:600px){html[data-gfs-theme=dark] .gfs-hdr-drawer{box-shadow:-20px 0 50px rgba(11,11,12,0.6)}}
+html[data-gfs-theme=dark].gfs-hdr-lock::after{background:rgba(11,11,12,0.62)}
+
+/* ---- Scripts-off fallback menu ---- */
+html[data-gfs-theme=dark] #header .header-menu .header-menu-bg{background:#141414!important}
+html[data-gfs-theme=dark] #header .header-menu .header-menu-nav-item > a{border-bottom-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-back-to-top{box-shadow:0 8px 20px rgba(11,11,12,0.5)}
+
+/* ---- inline colours written straight into page markup ---- */
+html[data-gfs-theme=dark] [style*="color:#2A2A2D"]{color:#A3A3A3!important}
+
+/* ---- form pop-up: the script writes inline colours onto its fields, so these need !important ---- */
+html[data-gfs-theme=dark] #gfs-form-pop h3,html[data-gfs-theme=dark] #gfs-form-pop button[aria-label=Close]{color:#EDEBE3!important}
+html[data-gfs-theme=dark] #gfs-form-pop label{color:#A3A3A3!important}
+html[data-gfs-theme=dark] #gfs-form-pop input,html[data-gfs-theme=dark] #gfs-form-pop textarea{background:#141414!important;color:#EDEBE3!important;border-color:#2A2A2D!important}
+html[data-gfs-theme=dark] #gfs-form-pop input[readonly]{background:#141414!important;border-color:transparent!important}
+html[data-gfs-theme=dark] #gfs-form-pop button[data-gfs-form-close]:not([aria-label]){color:#EDEBE3!important;border-color:#EDEBE3!important}
+
+/* ---- Home title block (the glass panel over the hero photo; it lives in its own Code Block on Home) ---- */
+html[data-gfs-theme=dark] #gfs-home-title .gfs-ht-glass{background:rgba(11,11,12,0.68)}
+html[data-gfs-theme=dark] #gfs-home-title .gfs-ht-line,html[data-gfs-theme=dark] #gfs-home-title .gfs-ht-tag em{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-home-title .gfs-ht-points{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-home-title .gfs-ht-sep{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-home-title .gfs-ht-tag,html[data-gfs-theme=dark] #gfs-home-title .gfs-ht-tm{color:#EDEBE3;border-top-color:#2A2A2D}
+
+/* ---- brand logos are dark ink on a transparent background: give them a light plate ---- */
+html[data-gfs-theme=dark] img[src*="RedArch2026"],html[data-gfs-theme=dark] img[src*="Header-Logo-Retina"],html[data-gfs-theme=dark] img[src*="RTBLogo"],html[data-gfs-theme=dark] img[src*="c7b4db82962c471393293ef2081a948e"]{background:#FFFFFF;border-radius:6px;padding:3px 7px;box-sizing:content-box}
+html[data-gfs-theme=dark] .gfs-clients .gfs-cl-pop{color:#0B0B0C}
+
+/* 3D-model notes on course and Why us pages carry an inline light background */
+html[data-gfs-theme=dark] .gfs-mnote{background:#141414!important}
+/* ---- pages (generated from src/pages) ---- */
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas){background-color:#141414!important;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-registered{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-kicker{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-lede{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-card{border-color:rgba(255,255,255,0.204);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-card h2{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-steps li::before{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-list li::before,html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-check li::before{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-access{border-left-color:#FF4D4D;background:color-mix(in srgb,#D00000 2.9%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-contact a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-cancellation{color:#EDEBE3;background-color:rgba(20,20,20,0.8)}
+html[data-gfs-theme=dark] #gfs-sq-cancellation h1,html[data-gfs-theme=dark] #gfs-sq-cancellation h2,html[data-gfs-theme=dark] #gfs-sq-cancellation h3,html[data-gfs-theme=dark] #gfs-sq-cancellation h4{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-cancellation h2{border-bottom-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-cancellation .label{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-cancellation .entity{border-left-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-cancellation .ex{background:color-mix(in srgb,#141414 3.3%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes{background-color:rgba(20,20,20,0.78)!important;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-whyus,#gfs-sq-partinfo){color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-sheet{background-color:#141414;border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo h1,html[data-gfs-theme=dark] #gfs-sq-partinfo h2,html[data-gfs-theme=dark] #gfs-sq-partinfo h3{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-kicker{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-lede{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail{border-top-color:rgba(255,255,255,0.204);border-bottom-color:rgba(255,255,255,0.204)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail li{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail li+li{border-left-color:rgba(255,255,255,0.204)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail .pi-dot{border-color:rgba(255,255,255,0.457);color:#A3A3A3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail em{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail li.is-done{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail li.is-done .pi-dot{background-color:#141414;border-color:#EDEBE3;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail li.is-now{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-rail li.is-now .pi-dot{background-color:#D00000;border-color:#FF4D4D;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-card{border-color:rgba(255,255,255,0.204);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-n{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-card.is-done .pi-n{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-tag{color:#A3A3A3;border-color:rgba(255,255,255,0.204)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-card-sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-req{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-opt{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-hint{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-in,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-ta,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-sel{color:#EDEBE3;background-color:#141414;border-color:rgba(255,255,255,0.457)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-sel{background-image:linear-gradient(45deg,transparent 50%,#141414 50%),linear-gradient(135deg,#141414 50%,transparent 50%)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-in:hover,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-ta:hover,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-sel:hover{border-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-in:focus,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-ta:focus,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-sel:focus{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo [aria-invalid="true"]{border-color:#FF4D4D;background:color-mix(in srgb,#D00000 4%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-err{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-note{border-left-color:#FF4D4D;background:color-mix(in srgb,#D00000 2.9%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-check,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-radio{border-color:rgba(255,255,255,0.204);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-check:hover,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-radio:hover{border-color:rgba(255,255,255,0.457)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-check.is-on,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-radio.is-on{border-color:#FF4D4D;background:color-mix(in srgb,#D00000 2.9%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-check.is-bad{border-color:#FF4D4D;background:color-mix(in srgb,#D00000 4%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-box{border-color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-check input:checked+.pi-box{background-color:#D00000;border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-check input:checked+.pi-box::after{border-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-radio input:checked+.pi-box{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-radio input:checked+.pi-box::after{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-check input:focus-visible+.pi-box,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-radio input:focus-visible+.pi-box{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-clear{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-locked{background-color:#141414;border-color:rgba(255,255,255,0.457)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-locked-name{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-linkbtn{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-linkbtn:hover{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-linkbtn:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-clear:hover{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-btn:focus-visible,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-in:focus-visible,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-clear:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-btn-primary{background-color:#D00000;border-color:#FF4D4D;color:#FFFFFF!important}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-btn-primary:hover{background-color:#D00000;border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-btn-primary:disabled{background-color:#141414;border-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-btn-ghost{background-color:#141414;border-color:#EDEBE3;color:#EDEBE3!important}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-btn-ghost:hover{background-color:#141414;color:#FFFFFF!important}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-docs>*+*{border-top-color:rgba(255,255,255,0.204)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-doc-n{border-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-doc-d{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-video{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-submit{border-top-color:rgba(255,255,255,0.204)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-bar{background:color-mix(in srgb,#141414 10.2%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-bar i{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-msg{border-color:#FF4D4D;background:color-mix(in srgb,#D00000 4%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-fine{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-next{border-color:rgba(255,255,255,0.204);border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-pw{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal-bar{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal-a a,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal-a button{color:#FFFFFF;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal-a button{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal-a a:focus-visible,html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal-a button:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-partinfo .pi-modal iframe{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-skip{background-color:#141414;color:#EDEBE3;border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus :focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-hero{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-kick{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-kick::before,html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-kick::after{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus h1 em{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-lede{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-stats{border-top:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-stat + .wu-stat{border-left:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-stat:nth-child(3){border-top:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-stat:nth-child(4){border-top:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-stat dt{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-stat dd{color:#EDEBE3}
+@media (min-width:760px){html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-stat:nth-child(3){border-left:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-btn{border-color:#FF4D4D;background-color:#141414;color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-btn.is-solid{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-btn:hover{background-color:#A30000;border-color:#FF4D4D;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-sec{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus h2.wu-h2{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus h2.wu-h2::before,html[data-gfs-theme=dark] #gfs-sq-landing-whyus h2.wu-h2::after{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-num{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-intro{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus h3.wu-h3{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus h3.wu-h3::after{background:color-mix(in srgb,#141414 11.1%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-card{background-color:#141414;border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-k{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-src{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-src a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs{border-top-color:#2A2A2D;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs strong{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-idcard img{border-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-idcard .wu-yrs{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-emt{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-emt span{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tl li{border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tl .wu-yr{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tl p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-own span{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-note{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-note a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-aff{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-teach a{border-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-teach a:hover{border-color:#FF4D4D;color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-fact{border-left-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-fact b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-fact span{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-cmp li{border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-more a{color:#FF4D4D;border-bottom-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-more a:hover{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tier.is-c{border-top-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ul li::before{border-left-color:#FF4D4D;border-bottom-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ul.is-out li{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ul.is-out li::before{border-bottom-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tier .wu-sub{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-card .wu-go{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-roi li{border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-big{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-media{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-media .wu-play{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-media .wu-play::before{border-left-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-media:hover .wu-play,html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-media:focus-visible .wu-play{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-media:hover .wu-play::before,html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-media:focus-visible .wu-play::before{border-left-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tv{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tvbrand b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tvbrand span{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-links a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus #erocks h3.wu-h3{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus #erocks h3.wu-h3::after{background-color:#8146B9}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus #erocks .wu-erclaim{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus #erocks .wu-card{border-top-color:#8146B9}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus #erocks .wu-k{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-erbox{border-color:#8146B9;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-erstat{border-left-color:#8146B9}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-btn.is-er{border-color:#8146B9;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-btn.is-er:hover{background-color:#551A8B;border-color:#8146B9;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-cta{border-top:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-pathnote{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-pathnote a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-site .wu-card.is-rps{border-top-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-site .wu-card.is-rps .wu-k{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-cmp li a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-proof .wu-card a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-dream span{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-dream a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table caption{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table th,html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table td{border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table thead th{color:#EDEBE3;border-bottom-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table small{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table td a{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table .is-us b{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table .is-save b{color:#FF4D4D}
+@media (max-width:700px){html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table tr{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-top-color:#FF4D4D}}
+@media (max-width:700px){html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table td{border-top-color:#2A2A2D}}
+@media (max-width:700px){html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vs-table td::before{color:#EDEBE3}}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-price{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-feat{border-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-det summary{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-lead{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-card a.wu-inl{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-subhead{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-day th,html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-day td{border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-day thead th{color:#EDEBE3;border-bottom-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-day tbody th{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-seen{border-left-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-seen a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-terms{border-top-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-terms > div{border-bottom:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-calc{border-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-fld input{color:#EDEBE3;background-color:#141414;border-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-fld input[aria-invalid="true"]{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-help{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-pk{color:#EDEBE3;background-color:#141414;border-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-pk[aria-pressed="true"]{border-color:#FF4D4D;color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-pk:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-calc-rps{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-lnk{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-msg{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-msg.is-err{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-res{border-top-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-pcs .wu-pcf{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-pcs .wu-pcd{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-incl{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-incl a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-res .wu-src a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus h1.wu-title{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus h1.wu-title::before,html[data-gfs-theme=dark] #gfs-sq-landing-whyus h1.wu-title::after{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tags li{color:#FF4D4D;border-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-proofline{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-claim em{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-qh .wu-qbig{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-qh p.wu-qt{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-qh a.wu-qgo{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-soc{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-left-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-roles{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-card .wu-roles a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-zero{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-left-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-zero .wu-z0{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-zero p.wu-zd{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-hl{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-left-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ev .wu-evbig{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ev p.wu-by{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ev .wu-det p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ev.is-grey{border-top-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ev.is-grey .wu-k{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-ev.is-grey .wu-evbig{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tier p.wu-price{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-tier p.wu-ln strong{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-mx thead th.is-c{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses){background-color:#141414!important;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-geohikes,#gfs-sq-cancellation,#gfs-sq-landing-courses,#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) a{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-h2{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-cancellation .muted{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-geohikes,#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-section-label{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-intro{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-badge{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-badge.muted{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-pill{background-color:rgba(208,0,0,0.08);border-color:rgba(255,77,77,0.28);color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-pill.ghost{background-color:rgba(20,20,20,0.82);border-color:rgba(255,255,255,0.181);color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-badge-row .gfs-pill{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-lede{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-skip:focus{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-label{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-lede{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-geohikes,#gfs-sq-landing-courses,#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-muted{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-h3{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-kick{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-why-evidence{border-left-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-why-evidence .gfs-why-ev-lim{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-why-evidence .gfs-why-ev-src{border-top-color:rgba(255,255,255,0.181);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-why-evidence .gfs-why-ev-src a{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-why-evidence .gfs-why-ev-src a:hover,html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-why-evidence .gfs-why-ev-src a:focus-visible{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-geohikes,#gfs-sq-registered) .gfs-btn-primary{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-btn:focus-visible,html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) button:focus-visible,html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) a:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-btn-primary{background-color:#D00000;color:#FFFFFF!important}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-geohikes,#gfs-sq-registered,#gfs-sq-landing-courses) .gfs-btn-primary:hover{background-color:#A30000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-geohikes,#gfs-sq-registered) .gfs-btn-ghost{color:#EDEBE3;border-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-btn-ghost:hover{background-color:#A30000;border-color:#FF4D4D;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-note{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-registered .gfs-reg-version{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-registered #gfs-reg-paid-banner{background-color:rgba(14,122,59,0.08);border-color:rgba(14,122,59,0.28);color:#0E7A3B}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-btn-ghost:hover{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-sticky{background-color:rgba(20,20,20,0.72);border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-sticky a{color:#EDEBE3;border-color:rgba(255,255,255,0.204);background:color-mix(in srgb,#141414 4.1%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-sticky a:hover,html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-sticky a:focus-visible{color:#FF4D4D;border-color:#FF4D4D;background:color-mix(in srgb,#D00000 3.9%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-sticky a.gfs-sticky-main{color:#FF4D4D!important}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-sticky a.primary{color:#FFFFFF!important;background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-sticky a.primary:hover{background-color:#A30000;color:#FFFFFF!important}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-hero{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-hero-media{border-color:rgba(42,42,45,0.55);background:color-mix(in srgb,#141414 7%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-host-note{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-host-note a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-section{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-geohikes,#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-note{border-left-color:#FF4D4D;background-color:rgba(208,0,0,0.06)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-access-note{border-left-color:#FF4D4D;background-color:rgba(208,0,0,0.07)}
+html[data-gfs-theme=dark] #gfs-sq-landing-westtexas .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-scotland .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-rsu .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-kilkee .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-ikf .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-ainsa .gfs-btn:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-btn-primary{background-color:#D00000;border-color:#FF4D4D;color:#FFFFFF!important}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-btn-primary:hover{background-color:#A30000;border-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-btn-ghost{color:#EDEBE3!important;border-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-soft-line{background-color:rgba(20,20,20,0.72);border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-card{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-card-blurb{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-way{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-thom-photo{border-color:rgba(42,42,45,0.55);background:color-mix(in srgb,#141414 7%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-thom-meta{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-video{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-video-caption{background-color:rgba(20,20,20,0.92);color:#EDEBE3;border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-map-thumb{border-color:rgba(42,42,45,0.55)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-map-thumb img{background:color-mix(in srgb,#141414 4.5%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-map-thumb span{color:#EDEBE3;background-color:rgba(20,20,20,0.9);border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-landscapes figure{border-color:rgba(42,42,45,0.55);background:color-mix(in srgb,#141414 7%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-cta-band{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-other-card{color:#EDEBE3;background-color:rgba(20,20,20,0.88);border-color:rgba(255,255,255,0.158)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-other-card:hover{border-color:rgba(255,77,77,0.45);color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-other-card .gfs-subj{color:#FF4D4D;background-color:rgba(208,0,0,0.08);border-color:rgba(255,77,77,0.22)}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-geohikes h2.gfs-h2{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-btn-ghost{color:#EDEBE3!important}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses,#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-btn-ghost:hover{background-color:#141414;color:#FFFFFF!important}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) main > .gfs-section{border-top-color:rgba(255,255,255,0.158)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-panel{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-subhead{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-subhead .n{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-money [data-gfs-money-main]{color:#FF4D4D!important}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-money-alts,html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-money [data-gfs-money-alts]{color:#A3A3A3!important}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-flight-avg,html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-fx-disclaimer{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-bg{background:#141414 center/cover no-repeat}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-hero-bg::after{background-color:rgba(20,20,20,0.84)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-bg::after{background:linear-gradient(105deg,rgba(20,20,20,0.9) 0%,rgba(20,20,20,0.8) 42%,rgba(20,20,20,0.58) 70%,rgba(20,20,20,0.45) 100%)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-partner-x{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-badge{color:#FF4D4D;background-color:rgba(208,0,0,0.1);border-color:rgba(255,77,77,0.22)}
+html[data-gfs-theme=dark] #gfs-sq-landing-ainsa .gfs-hero .gfs-badge{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-meta{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-face{border-color:rgba(255,255,255,0.181);background-color:rgba(20,20,20,0.92)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-face .name{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-face .role{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-proof{background-color:rgba(20,20,20,0.92);border-color:rgba(255,77,77,0.22);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-proof .stars{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-hero-proof .sep{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price){color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-face{border-color:#FF4D4D;background:color-mix(in srgb,#D00000 2.9%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-face::before{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-kicker{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-submeta{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-per{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-sandiego-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-btn-flip{color:#FFFFFF!important;border-color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-sandiego-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-btn-flip:hover{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-back-sub{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-instructor-pill{background-color:rgba(208,0,0,0.14);color:#FF4D4D;border-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-log-item{background-color:rgba(20,20,20,0.75);border-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-price,#gfs-ikf-price,#gfs-kilkee-price,#gfs-utah-price,#gfs-rsu-price,#gfs-scotland-price,#gfs-westtexas-price) .gfs-log-label{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky){background-color:rgba(20,20,20,0.94);border-bottom-color:rgba(255,255,255,0.158)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky).is-fixed{background-color:rgba(20,20,20,0.96)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) a,html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) button{color:#EDEBE3;border-color:rgba(255,255,255,0.273);background:color-mix(in srgb,#141414 4.1%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) a:hover,html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) a:focus-visible{color:#FF4D4D;border-color:#FF4D4D;background:color-mix(in srgb,#D00000 3.9%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) a.gfs-sticky-sub.is-active{color:#FF4D4D;border-color:#FF4D4D;background:color-mix(in srgb,#D00000 3.9%,#141414)}
+html[data-gfs-theme=dark] #gfs-ikf-sticky a.primary{color:#FFFFFF!important;background-color:#D00000;border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-ikf-sticky a.primary:hover{background-color:#A30000;color:#FFFFFF!important}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) a.primary,html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) button.primary{color:#FFFFFF!important;background-color:#D00000;border-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) a.primary:hover,html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) button.primary:hover{background-color:#A30000;color:#FFFFFF!important}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) button.gfs-sticky-ghost{border-color:rgba(255,255,255,0.342)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-sticky,#gfs-ikf-sticky,#gfs-kilkee-sticky,#gfs-utah-sticky,#gfs-rsu-sticky,#gfs-sandiego-sticky,#gfs-scotland-sticky,#gfs-westtexas-sticky) button.gfs-sticky-ghost:hover{border-color:#FF4D4D;color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-tablist button{border-color:rgba(255,255,255,0.342);background:color-mix(in srgb,#141414 4.9%,#141414);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-tablist button:hover{border-color:#FF4D4D;color:#FF4D4D;background:color-mix(in srgb,#D00000 3.9%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-tablist button:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-tablist button[aria-selected="true"]{background-color:#D00000;border-color:#FF4D4D;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-tabpanel{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-tabpanel .gfs-panel{background-color:rgba(20,20,20,0.7)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-acc{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-acc details + details{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-acc summary,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego details.gfs-fold>summary{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-acc summary::after,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego details.gfs-fold>summary::after{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-acc summary,html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) details.gfs-fold > summary{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-acc summary::after,html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) details.gfs-fold > summary::after{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-acc summary:hover{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) details.gfs-fold{border-color:rgba(255,255,255,0.181);background-color:rgba(20,20,20,0.7)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) #faq.gfs-reviews-faq,html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-reviews-faq{border-top-color:rgba(255,255,255,0.158)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-outcome-list li{border-color:rgba(255,255,255,0.181);background-color:rgba(20,20,20,0.75)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-outcome-list li::before{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-outcome-list .prob{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-week-card{border-color:rgba(255,255,255,0.181);border-top-color:#FF4D4D;background-color:rgba(20,20,20,0.8)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-week-card .day{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-audience-list li{border-color:rgba(255,255,255,0.181);border-left-color:#FF4D4D;background-color:rgba(20,20,20,0.8)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-audience-list li strong{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-frac-bar-track{background:color-mix(in srgb,#141414 8.6%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-frac-bar-fill{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-frac-bar-pct{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-bio{border-color:rgba(255,255,255,0.181);background-color:rgba(20,20,20,0.8)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-bio .shot{border-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-bio .field{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-bio .role{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-safety-box{border-color:rgba(255,77,77,0.25);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-card-required{border-color:rgba(255,77,77,0.32)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-incl-col.yes h3{color:#0E7A3B}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-incl-col.no h3{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-tv{background:linear-gradient(rgba(20,20,20,0.2),#0000 18% 82%,#0004),repeating-linear-gradient(91deg,#2A2A2D60 0 2px,#0000 0 8px,#EDEBE317 0 10px,#0000 0 17px),repeating-linear-gradient(90deg,#2A2A2D 0 23px,#2A2A2D 0 41px,#2A2A2D 0 57px)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-antenna span{background:linear-gradient(90deg,#141414,#141414,#A3A3A3)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-antenna span::after{background:radial-gradient(circle at 35% 35%,#141414,#A3A3A3)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-base{background:linear-gradient(#141414,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-bezel{background:linear-gradient(#141414,#141414 55%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-glass{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-cap .d{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ikf,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-strip .dwtv-card{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ikf,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-strip .dwtv-card:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ikf,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-card img{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ikf,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-ch-num{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ikf,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-ch-title{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ikf,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-nudge{border-color:#EDEBE3;background-color:rgba(11,11,12,0.88);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ikf,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-nudge:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah) div.dwtv-ch button{color:#EDEBE3;background-color:#141414;border-color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-ctl{background:linear-gradient(#2A2A2D,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-ctl::before{background:repeating-linear-gradient(#141414 0 3px,#2A2A2D 0 5px)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-ctl::after{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-knob{background:linear-gradient(#D00000 0 0) 50% 5px/3px 11px no-repeat,radial-gradient(#141414 34%,#EDEBE3 0 40%,#0000 41%),repeating-conic-gradient(#EDEBE3 0 7deg,#2A2A2D 0 14deg)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-brand{background:linear-gradient(#141414,#EDEBE3 55%,#EDEBE3);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .dwtv-feet i{background-color:#2A2A2D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-kit li{background-color:rgba(20,20,20,0.85);border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-embed{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland) .gfs-model-spin-hint{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-model-cap{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-cert figcaption{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-reviews-overall{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-reviews-overall .out-of{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-reviews-overall .based-on{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-star-row{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-star-row .gfs-star-fill{color:#FFA41C}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-reviews-tabs button{border-color:rgba(255,255,255,0.342);background:color-mix(in srgb,#141414 4.9%,#141414);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-reviews-tabs button:hover{border-color:#FF4D4D;color:#FF4D4D;background:color-mix(in srgb,#D00000 3.9%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-reviews-tabs button[aria-selected="true"]{background-color:#D00000;border-color:#FF4D4D;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-bar{background-color:rgba(11,11,12,0.08)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-bar>span{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-bar > span{background-color:#FFA41C}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-quote-featured{border-color:rgba(255,77,77,0.28);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-quote-featured cite{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-quote-featured .gfs-feat-label{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-quote-grid .gfs-quote{background-color:rgba(20,20,20,0.85);border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-quote-grid .gfs-quote cite{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-sq-buy .buy{color:#FFFFFF!important;background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-sq-buy .buy:hover{background-color:#A30000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-sq-buy .note{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-inhouse-card{border-color:rgba(255,77,77,0.25);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card{color:#EDEBE3;background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card:hover{border-color:rgba(255,77,77,0.5)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card[aria-current="page"]{border-color:rgba(255,77,77,0.55);background:color-mix(in srgb,#D00000 2.7%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card .gfs-subj{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-westtexas .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-westtexas .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-scotland .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-scotland .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-rsu .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-rsu .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-kilkee .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-kilkee .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-ikf .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-ikf .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-ainsa .gfs-other-card .sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-ainsa .gfs-other-card .all{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card.gfs-other-hub{border-color:rgba(255,77,77,0.35);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card .price{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card .price .from{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card .price .gfs-money-alts{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-other-card.gfs-other-ask{border-color:rgba(255,255,255,0.365);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-hero-kicker{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-hero-facts .run-line .tag{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-week-card .where{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-transect{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-transect .arrow{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-transect .end{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-sq-buy .run{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-reviews-overall{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-reviews-overall .out-of{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-reviews-overall .based-on{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-bar{background-color:rgba(11,11,12,0.08)}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-bar > span{background-color:#FFA41C}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-quote-featured{border-color:rgba(255,77,77,0.28);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-quote-featured cite{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-quote-featured .gfs-feat-label{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-quote-grid .gfs-quote{background-color:rgba(20,20,20,0.85);border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-utah .gfs-quote-grid .gfs-quote cite{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-town-ad{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-town-ad-media{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-town-ad-kicker{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-town-ad-body > p{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-town-ad-cta a{color:#FF4D4D;border-bottom-color:rgba(255,77,77,0.35)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-town-ad-cta a:hover{border-bottom-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-town-ad-credit{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-photo-strip .gfs-lb-thumb:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-photo-lb,#gfs-ikf-photo-lb,#gfs-kilkee-photo-lb,#gfs-rsu-photo-lb,#gfs-sandiego-photo-lb,#gfs-scotland-photo-lb,#gfs-westtexas-photo-lb){background-color:rgba(11,11,12,0.92)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-photo-lb,#gfs-ikf-photo-lb,#gfs-kilkee-photo-lb,#gfs-rsu-photo-lb,#gfs-sandiego-photo-lb,#gfs-scotland-photo-lb,#gfs-westtexas-photo-lb) .gfs-lb-stage img{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-photo-lb,#gfs-ikf-photo-lb,#gfs-kilkee-photo-lb,#gfs-rsu-photo-lb,#gfs-sandiego-photo-lb,#gfs-scotland-photo-lb,#gfs-westtexas-photo-lb) .gfs-lb-cap{color:rgba(255,255,255,0.82)}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-photo-lb,#gfs-ikf-photo-lb,#gfs-kilkee-photo-lb,#gfs-rsu-photo-lb,#gfs-sandiego-photo-lb,#gfs-scotland-photo-lb,#gfs-westtexas-photo-lb) .gfs-lb-close{background-color:rgba(255,255,255,0.12);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-photo-lb,#gfs-ikf-photo-lb,#gfs-kilkee-photo-lb,#gfs-rsu-photo-lb,#gfs-sandiego-photo-lb,#gfs-scotland-photo-lb,#gfs-westtexas-photo-lb) .gfs-lb-close:hover{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-photo-lb,#gfs-ikf-photo-lb,#gfs-kilkee-photo-lb,#gfs-rsu-photo-lb,#gfs-sandiego-photo-lb,#gfs-scotland-photo-lb,#gfs-westtexas-photo-lb) .gfs-lb-nav{background-color:rgba(255,255,255,0.12);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-ainsa-photo-lb,#gfs-ikf-photo-lb,#gfs-kilkee-photo-lb,#gfs-rsu-photo-lb,#gfs-sandiego-photo-lb,#gfs-scotland-photo-lb,#gfs-westtexas-photo-lb) .gfs-lb-nav:hover{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-reg-soon,html[data-gfs-theme=dark] #gfs-sandiego-sticky .gfs-reg-soon{background-color:#141414;color:#FF4D4D;border-color:rgba(255,77,77,0.28);border-left-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-kilkee,#gfs-sq-landing-westtexas) .gfs-pricing-duo .gfs-duo-card{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-card-rating{border-color:rgba(255,255,255,0.181);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-card-rating:hover,html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-card-rating:focus-visible{border-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-card-rating .score{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-card-rating .n{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-card-rating.is-empty .msg{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-rev-arch::before{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-rev-arch-fill>i{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-rev-arch-fill > i{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-utah,#gfs-sq-landing-rsu,#gfs-sq-landing-sandiego,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) .gfs-rev-empty{border-color:rgba(255,255,255,0.181);background-color:#141414;color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego h1,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego h2,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego h3{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-label{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-intro{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-fine{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-note{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-sec{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-card{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-hero{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-hero-bg::after{background-color:rgba(11,11,12,0.72)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-hero-copy{color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-hero h1{color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-partners{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-partners a{background:transparent}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-kicker{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-lede{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-face-link{color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-face-link img{border-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-hero a.gfs-card-rating{color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-hero a.gfs-card-rating .score,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-hero a.gfs-card-rating .n{color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-glance{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-g-eyebrow{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-g-sub{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-g-price{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-per{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-save{background-color:#141414;color:#FFFFFF;border-left-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-save-h b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-save-x{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-n{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-fix{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-fix span{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-method{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-day{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-dd{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-dd b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-dx{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-ph{background:color-mix(in srgb,#141414 13.9%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-more{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-more>summary::after{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-not{background:color-mix(in srgb,#D00000 3.9%,#141414);border-color:rgba(255,77,77,0.3)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-ticks li::before{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-face{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-role{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-vid{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-play{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-cert img{border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] .gfs-cmp-box table.gfs-cmp-ptbl{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-box table.gfs-cmp-ptbl caption{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-box table.gfs-cmp-ptbl th,html[data-gfs-theme=dark] .gfs-cmp-box table.gfs-cmp-ptbl td{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] .gfs-cmp-box table.gfs-cmp-ptbl thead th:last-child,html[data-gfs-theme=dark] .gfs-cmp-box table.gfs-cmp-ptbl tbody td:last-child{color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-cmp-box table.gfs-cmp-ptbl .gfs-cmp-q{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #sample-model .gfs-embed{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v2-excl{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-h2{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-lead{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-fine{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-h3{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-spec{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-spec>div{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-spec dt{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-spec dd{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-skills{border-top-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-skill{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-sn{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-skill h3{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-tag{border-color:rgba(255,255,255,0.181);color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-pair dt{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-pair dd{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-skillnote{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week thead th{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tbody th,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tbody td{border-bottom-color:rgba(255,255,255,0.181);color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-day{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-day b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-stop{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-walk b{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-walk.v3-hard b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-hardrow td,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-hardrow th{background:color-mix(in srgb,#D00000 2.9%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-weeknotes{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-roles{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-roles>div{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-roles dt{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-roles dd{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-not{background:color-mix(in srgb,#D00000 3.9%,#141414);border-color:rgba(255,77,77,0.3)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-lead-card{background-color:#141414;border-color:rgba(255,255,255,0.181);border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-lead-head img{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-role{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-once{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-quote{border-left-color:#FF4D4D;background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-quote cite{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-lead-card.v3-co{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-lead-card.v3-co .v3-lead-head img{border-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-arrive th,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-arrive td{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-person{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-person img{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-person p.v3-bio{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-partner{border-left-color:#FF4D4D;background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-fieldstaff{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-get{background-color:#141414;border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-get svg{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-get p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-get.v3-get-star{border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-certimg img{border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-certimg p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-certimg p.v3-fine{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-rsum{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-rsum .big{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-rsum .of{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-rsum p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-rsum .co{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-r{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-r blockquote{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-r figcaption,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-r cite{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-r .av{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-r .who b{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-dl{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-dl>div{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-dl dt{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-dl dd{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-hazards li{border-color:rgba(255,255,255,0.181);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-ap{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-ap h3{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-ap p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-ap a{color:#FF4D4D}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr{border-color:rgba(255,255,255,0.181);background-color:#141414}}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tbody th{background-color:#141414}}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week td::before{color:#FF4D4D}}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-hardrow{border-color:rgba(255,77,77,0.45)}}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-hardrow th{background-color:#141414}}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-hardrow td{background:color-mix(in srgb,#D00000 2.9%,#141414)}}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-arrive th{background-color:#141414}}
+@media (max-width:859px){html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-week tr.v3-arrive td{background-color:#141414}}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-stats{border-top-color:rgba(255,255,255,0.28)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-stats b{color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-stats span{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-book,html[data-gfs-theme=dark] #gfs-sandiego-sticky .gfs-book{border-color:#FF4D4D;background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-book:hover,html[data-gfs-theme=dark] #gfs-sandiego-sticky .gfs-book:hover{background-color:#A30000;border-color:#FF4D4D;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-book:focus-visible,html[data-gfs-theme=dark] #gfs-sandiego-sticky .gfs-book:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-faqfold{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-faqfold>summary{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-faqfold>summary::after{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-faqfold>summary:hover{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-faqn{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-faqfold[open]>summary{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-faqlist details,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-acc.gfs-faq.v3-faqlist details{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .gfs-other-card .when{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-lede{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-avail{border-left-color:#FF4D4D;background:color-mix(in srgb,#141414 3.6%,#141414);color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-hint{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-k{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-h{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-p a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-fine,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-credit{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-sq{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-ico{background:color-mix(in srgb,#3E6482 12%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-blur{background-color:rgba(20,20,20,0.9)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-tile{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-tile:hover{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-tile:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-tk{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-th{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-tp{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-tm{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-nudge{border-color:rgba(255,255,255,0.181);background-color:rgba(20,20,20,0.96);color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-nudge:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego dialog.lx-dlg{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego dialog.lx-dlg::backdrop{background-color:rgba(11,11,12,0.62)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-dh{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-x{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-x:hover{background:color-mix(in srgb,#141414 7.8%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-x:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-sf figcaption{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-dl>div{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-dl dt{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-dl dd{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-details{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-es-who img{box-shadow:0 0 0 3px #141414,0 0 0 5px #FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-langs li{border-color:rgba(255,255,255,0.181);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-es-line{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-vt{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-vt:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .lx-cap{background-color:rgba(11,11,12,0.86);color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-tv{background-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-antenna span{background-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-antenna span::after{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-base{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-bezel{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-glass{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-cap .d{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-strip .dwtv-card{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-strip .dwtv-card:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-card img{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-ch-num{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-ch-title{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-nudge{border-color:#EDEBE3;background-color:rgba(11,11,12,0.88);color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-nudge:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-ctl{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-ctl::before{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-ctl::after{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-knob{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-brand{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-feet i{background-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #team :is(.r60-feature,.r60-staff-card){border-color:#2A2A2D;background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #team .r60-feature{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r61-role{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-tv{background-color:#141414;border-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-bezel{background-color:#141414;border-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv :is(.dwtv-cap,.dwtv-ch-title){color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-ch-num{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-card{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-card-cap{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-nudge{background-color:#141414;color:#FFFFFF;border-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-nudge:disabled{color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-brand{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego #tv .dwtv-feet i{background-color:#141414}
+html[data-gfs-theme=dark] .gfs-amz-star{color:#FFA41C}
+html[data-gfs-theme=dark] #gfs-sq-landing-ikf .dwtv-brand{text-shadow:0 1px 0 rgba(20,20,20,0.5)}
+html[data-gfs-theme=dark] #gfs-sq-landing-ikf .gfs-amz-star{color:#FFA41C}
+html[data-gfs-theme=dark] .dwtv .dwtv-brand{text-shadow:0 1px 0 rgba(20,20,20,0.5)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-staff-details{border-color:#2A2A2D;border-top-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-staff-glance img{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-disclose{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-staff-body{border-top:1px solid color-mix(in srgb,#EDEBE3 13.9%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-languages{border-top:1px solid color-mix(in srgb,#EDEBE3 13.9%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-metrics{border-left-color:#FF4D4D;background:color-mix(in srgb,#141414 4.1%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-scrollhint{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-week-controls button{border-color:#7A9CB8;background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-day{border-color:#2A2A2D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-day h3{border-bottom-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-day .v3-day{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-day h4{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-get{border:1px solid color-mix(in srgb,#EDEBE3 13.9%,#2A2A2D);border-top-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-get.r53-certificate{background:color-mix(in srgb,#141414 4.1%,#141414)}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-payment li{border:1px solid color-mix(in srgb,#EDEBE3 13.9%,#2A2A2D);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-payment li:before{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-tv{background-color:#2A2A2D;border-color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-bezel{border-color:#A3A3A3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-glass{border-color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-ctl{border-color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-ctl:before{border-color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-knob{border-color:#A3A3A3;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-knob:after{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-feet i{background-color:#141414;border-color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .dwtv-brand{background-color:#141414;border-color:#EDEBE3;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-h2{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-h2:before,html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v3-h2:after{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx .gfs-fx-bar:after{background-color:#141414!important}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego :is(summary,.r53-week-rail,button):focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .r53-day .v3-day b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v4-outline{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v4-outline:hover{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-sandiego .v4-who{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-ainsa,#gfs-sq-landing-ikf,#gfs-sq-landing-kilkee,#gfs-sq-landing-scotland,#gfs-sq-landing-westtexas) #faq-sec #faq-h{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-public-landing .gfs-sample-video video{background-color:#141414}
+html[data-gfs-theme=dark] .gfs-public-landing .gfs-sample-cap{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-public-landing .gfs-sample-cap a{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-public-landing .gfs-sample-cap a:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-public-landing .gfs-sample-video{background:color-mix(in srgb,#141414 4.8%,#141414);border-color:rgba(255,255,255,0.48)}
+html[data-gfs-theme=dark] .gfs-public-landing .gfs-sample-video.has-video{background-color:#141414}
+html[data-gfs-theme=dark] .gfs-public-landing .gfs-sample-ph{color:#EDEBE3}
+html[data-gfs-theme=dark] button.gfs-cmp-pill{border-color:rgba(255,255,255,0.595)!important;background-color:#141414!important;color:#EDEBE3!important}
+html[data-gfs-theme=dark] button.gfs-cmp-pill:hover{border-color:#EDEBE3!important}
+html[data-gfs-theme=dark] button.gfs-cmp-pill:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] [data-gfs-card-bg] button.gfs-cmp-pill{background-color:rgba(11,11,12,0.66)!important;color:#FFFFFF!important;border-color:rgba(42,42,45,0.8)!important}
+html[data-gfs-theme=dark] [data-gfs-card-bg] button.gfs-cmp-pill:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] .gfs-cmp-wrap{background-color:rgba(11,11,12,0.45)}
+html[data-gfs-theme=dark] .gfs-cmp-box{border-color:rgba(255,255,255,0.204);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-box .gfs-cmp-title{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-box li{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-box p{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-box a{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-box a:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-cmp-box .gfs-cmp-disc{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-x{border-color:rgba(255,255,255,0.204);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-cmp-x:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-dn-btn{border-color:#FF4D4D;background-color:#141414;color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-dn-btn:hover,html[data-gfs-theme=dark] .gfs-dn-btn[aria-expanded="true"]{background-color:#A30000;color:#FFFFFF}
+html[data-gfs-theme=dark] .gfs-dn-btn:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-dn-wrap{background-color:rgba(11,11,12,0.45)}
+html[data-gfs-theme=dark] .gfs-dn-box{border-color:rgba(255,255,255,0.204);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-dn-title{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-dn-text{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-dn-x{border-color:rgba(255,255,255,0.204);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-dn-x:focus-visible{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-cancellation,#gfs-sq-landing-courses) .gfs-linkbtn{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-cancellation th,html[data-gfs-theme=dark] #gfs-sq-cancellation td{border:1px solid color-mix(in srgb,#EDEBE3 13.9%,#2A2A2D)}
+html[data-gfs-theme=dark] #gfs-sq-cancellation th{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-intro h1{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-intro h1 em{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-facts li{background:color-mix(in srgb,#141414 3.3%,#141414);border-color:rgba(255,255,255,0.181);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-facts b{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seg{border-color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seg button{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seg button + button{border-left-color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seg button[aria-pressed="true"]{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-legend{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-dot{border-color:#FF4D4D;background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-dot.is-soon{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-dot.is-req{background-color:#3E6482;border-color:#7A9CB8}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-dot.is-req{background-color:#141414;border-color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-mapbox{border-color:rgba(255,255,255,0.181);background:color-mix(in srgb,#141414 10.7%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-map-note{color:#EDEBE3;background:color-mix(in srgb,#141414 3.3%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-mapbox.is-idle:not(.is-down) .gfs-map-note.is-load{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pin button{border-color:#2A2A2D;background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pin.is-soon button{background-color:#141414;border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-pin.is-req button{background-color:#3E6482}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-pin.is-req button{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pin span{background-color:rgba(11,11,12,0.88);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop-x{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop-x:hover{background-color:rgba(11,11,12,0.08)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop-st{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop-w{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop-d{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop-n b{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-pop-go{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-list{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row > button{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row > button:hover{background:color-mix(in srgb,#141414 3.3%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row.is-sel > button{background:color-mix(in srgb,#D00000 3.9%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row-w{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row-d{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row-d b{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-row-sub{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seats{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seats .gfs-pill{background:color-mix(in srgb,#141414 3.3%,#141414);border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seats .is-low{background:color-mix(in srgb,#D00000 3.9%,#141414);border-color:rgba(255,77,77,0.4);color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seats .is-out{background-color:#141414;border-color:#EDEBE3;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-seats .is-go{background:color-mix(in srgb,#0E7A3B 8.4%,#141414);border-color:rgba(14,122,59,0.45);color:#0E7A3B}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-arch{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-arch-fill .gfs-arch{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-rating-t{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-rating-t span{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-card.is-flash{outline-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-photo{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-st,html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-chip{background-color:rgba(11,11,12,0.72);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-st .gfs-dot.is-soon{border-color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-card-st .gfs-dot.is-req{background-color:#3E6482;border-color:#7A9CB8}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-card-st .gfs-dot.is-req{background-color:#141414;border-color:#2A2A2D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-chip.is-excl{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-title{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-w{color:rgba(255,255,255,0.78)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-sub{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-hl{border-top-color:rgba(255,255,255,0.18)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-arch{background-color:rgba(20,20,20,0.28)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-arch-fill .gfs-arch{background-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-rating-t{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-rating-t span{color:rgba(255,255,255,0.72)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-save{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-cols{border-top-color:rgba(255,255,255,0.18)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cc-h{color:rgba(255,255,255,0.66)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card-sec p{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-chip{border-color:rgba(255,255,255,0.4);background-color:rgba(255,255,255,0.1);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-chip:hover,html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-chip[aria-expanded="true"]{background-color:rgba(20,20,20,0.22);border-color:#2A2A2D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-chip:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-learn li{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-learn li::before{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-person img{border-color:rgba(42,42,45,0.85);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-person b{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-person span{color:rgba(255,255,255,0.76)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-person .gfs-pflag{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-person .gfs-ptip{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-with a{background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-analog{border-color:rgba(255,255,255,0.22);border-top-color:#FF4D4D;background-color:rgba(255,255,255,0.06)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trips{border-top-color:rgba(255,255,255,0.18)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip + .gfs-trip{border-top-color:rgba(255,255,255,0.22)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip-date{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip-price{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip-price small{color:rgba(255,255,255,0.72)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip-note{color:rgba(255,255,255,0.78)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip-status{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip.is-booked .gfs-trip-date{color:rgba(255,255,255,0.7)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-trip.is-booked .gfs-trip-status{color:rgba(255,255,255,0.7)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-btn-ghost{color:#FFFFFF!important;border-color:rgba(42,42,45,0.75)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-btn-ghost:hover{background-color:rgba(255,255,255,0.14)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-seats{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-seats .gfs-pill{background-color:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.4);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-seats .is-low{background-color:rgba(208,0,0,0.3);border-color:#FF4D4D;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-seats .is-out{background-color:#141414;border-color:#2A2A2D;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-card .gfs-seats .is-go{background-color:rgba(14,122,59,0.3);border-color:rgba(42,42,45,0.7);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-money:focus-visible{outline-color:#2A2A2D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-money .gfs-fx-chip{border-color:rgba(42,42,45,0.5);background-color:rgba(255,255,255,0.12);color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-money:hover .gfs-fx-chip,html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-money.is-open .gfs-fx-chip{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-money-alts{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-money-alts .gfs-fx-l b{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cc-fly{border-top-color:rgba(255,255,255,0.18)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-fly-into{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-flight-avg{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-flight-pulled{color:rgba(255,255,255,0.66)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-fx-disclaimer{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-card-foot{border-top-color:rgba(255,255,255,0.2);color:#FFFFFF!important;background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-card-foot:hover{background-color:#A30000}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-card-foot{border-top-color:rgba(255,255,255,0.2);color:#FFFFFF!important;background-color:rgba(0,0,0,0.28)}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-card-foot:hover{background-color:rgba(0,0,0,0.5)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-pop,html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-pop[data-gfs-disc-pop]{background-color:#141414;color:#EDEBE3;border-color:rgba(255,255,255,0.181);border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-pop-hd{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-pop-body{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-disc-pop-close{border-color:rgba(255,255,255,0.181);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cmp-h{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cmp-i{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cmp-l{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cmp-p > span + span{color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cmp-p small{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cmp-v i{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cmp-s{color:#FF4D4D;border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cal-bar button{border-color:#EDEBE3;background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cal-bar button:hover:not(:disabled){background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-month{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-month.is-empty{background:color-mix(in srgb,#141414 3.3%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-grid i{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-day{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-day.is-open{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-day.is-soon{background:color-mix(in srgb,#D00000 8.7%,#141414);color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-day.is-booked{background:repeating-linear-gradient(135deg,color-mix(in srgb,#141414 10.8%,#141414),color-mix(in srgb,#141414 10.8%,#141414) 4px,color-mix(in srgb,#141414 4.8%,#141414) 4px,color-mix(in srgb,#141414 4.8%,#141414) 8px);color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-month-none{color:#A3A3A3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cal-foot{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-band{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-band h2{color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-band p{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-band .gfs-btn-ghost{color:#FFFFFF!important;box-shadow:inset 0 0 0 1.5px #141414}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-band .gfs-btn-ghost:hover{background-color:#141414;color:#EDEBE3!important}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-band .gfs-247{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-steps li{border-color:rgba(255,255,255,0.181);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-steps li::before{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-steps b{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-fine{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-fine strong{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-sw.is-open{background-color:#D00000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-sw.is-soon{background:color-mix(in srgb,#D00000 8.7%,#141414)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-sw.is-booked{background:repeating-linear-gradient(135deg,color-mix(in srgb,#141414 10.8%,#141414),color-mix(in srgb,#141414 10.8%,#141414) 3px,color-mix(in srgb,#141414 4.8%,#141414) 3px,color-mix(in srgb,#141414 4.8%,#141414) 6px)}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-hero h1{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-hero h1 em{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-proof li{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-proof b{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-proof li > span{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-clients{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-why li{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-why p{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-why .gfs-more{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-why .gfs-fine{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-next-none{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-all h3{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-all ul{border-top-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-all li{border-bottom-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-all a{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-all span{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-247{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-band .gfs-btn-ghost{color:#FFFFFF!important;box-shadow:inset 0 0 0 1.5px #141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-band .gfs-btn-ghost:hover{background-color:#141414;color:#EDEBE3!important}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-proof li.is-lead{border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-cl-pop{border:1px solid rgba(11,11,12,0.12);background:rgba(255,255,255,0.86);box-shadow:0 10px 30px rgba(11,11,12,0.16)}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-cl-lab{color:#2A2A2D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-cl-it{color:#0B0B0C}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-cl-vrgs{color:#0B0B0C}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-cl-txt{color:#0B0B0C}
+@media (forced-colors:active){html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-cl-pop{border:1px solid CanvasText;background:Canvas}}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav{background-color:rgba(20,20,20,0.97);border-color:rgba(255,255,255,0.181)}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav-a{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav-a:hover{color:#FF4D4D;border-bottom-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav-a[aria-current="true"]{color:#FF4D4D;border-bottom-color:#FF4D4D}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav-cta{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav-cta:hover{background-color:#A30000}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav a:focus-visible,html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-whyus,#gfs-sq-landing-courses) .gfs-subnav button:focus-visible{outline-color:#EDEBE3;box-shadow:0 0 0 5px #141414}
+html[data-gfs-theme=dark] .gfs-form-pop{background-color:#141414!important;color:#EDEBE3!important;border-color:rgba(255,255,255,0.204)!important}
+html[data-gfs-theme=dark] .gfs-form-pop label{color:#A3A3A3}
+html[data-gfs-theme=dark] .gfs-form-pop input,html[data-gfs-theme=dark] .gfs-form-pop textarea{border-color:rgba(255,255,255,0.227);color:#EDEBE3;background-color:#141414}
+html[data-gfs-theme=dark] .gfs-form-pop .gfs-form-close{background:color-mix(in srgb,#141414 3.3%,#141414);color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-form-pop #gfs-form-version-choices label{color:#EDEBE3!important}
+html[data-gfs-theme=dark] #gfs-form-pop .gfs-fx-bar:after{background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-flight-trigger{border-color:rgba(42,42,45,0.65);background-color:rgba(255,255,255,0.1);color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-flight-trigger:hover,html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-flight-trigger[aria-expanded="true"]{background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-flight-pop{border-color:rgba(255,255,255,0.35);border-top-color:#FF4D4D;background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-flight-close{background-color:#141414;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-outlines-links{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-outlines-links a{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-outlines-links a:hover,html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-outlines-links a:focus-visible{background:color-mix(in srgb,#D00000 3.9%,#141414);color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-card button.wu-go{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-vendor{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-left-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-btn{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-btn:hover{background-color:#A30000}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-link{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-fold{border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-fold>summary::after{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-quotes figure{background-color:#141414;border:1px solid color-mix(in srgb,#EDEBE3 11.1%,#2A2A2D);border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-quotes figcaption{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-quotes figcaption b{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-quote-note{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-whyus .wu-k.wu-k-plain{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-gsa-strip .gs-p:hover{background-color:#A30000}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-hero-cred{color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cc-facts{background:color-mix(in srgb,#141414 3.3%,#141414);border-left-color:#FF4D4D;color:#EDEBE3}
+html[data-gfs-theme=dark] :is(#gfs-sq-landing-home,#gfs-sq-landing-courses) .gfs-cc-facts a{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-howmini li{border-color:rgba(255,255,255,0.181);background-color:#141414}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-howmini b{background-color:#D00000;color:#FFFFFF}
+html[data-gfs-theme=dark] #gfs-sq-landing-courses .gfs-howmini-more a{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-quotes figure{background-color:#141414;border-color:rgba(255,255,255,0.181);border-top-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-quotes figcaption{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-quotes figcaption b{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-tm a{border-color:rgba(255,255,255,0.181);background-color:#141414;color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-tm a:hover,html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-tm a:focus-visible{border-color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-tm a b{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-tm b::after{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-sq-landing-home .gfs-tm a span{color:#A3A3A3}
+html[data-gfs-theme=dark] #gfs-gsa-strip{border-color:rgba(255,255,255,0.181);border-left-color:#FF4D4D;background-color:#141414}
+html[data-gfs-theme=dark] #gfs-gsa-strip .gs-eye{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-gsa-strip .gs-t{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-gsa-strip .gs-l{color:#EDEBE3}
+html[data-gfs-theme=dark] #gfs-gsa-strip .gs-p{background-color:#D00000;color:#FFFFFF!important}
+html[data-gfs-theme=dark] #gfs-gsa-strip .gs-s{border-color:rgba(255,255,255,0.307);color:#EDEBE3!important}
+html[data-gfs-theme="dark"][data-gfs-theme=dark] #gfs-gsa-strip{background-color:#141414;border-color:rgba(237,235,227,0.16);border-left-color:#FF4D4D}
+html[data-gfs-theme="dark"][data-gfs-theme=dark] #gfs-gsa-strip .gs-t{color:#EDEBE3}
+html[data-gfs-theme="dark"][data-gfs-theme=dark] #gfs-gsa-strip .gs-l{color:#A3A3A3}
+html[data-gfs-theme="dark"][data-gfs-theme=dark] #gfs-gsa-strip .gs-s{color:#EDEBE3!important;border-color:rgba(237,235,227,0.3)}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx{border-top-color:#FF4D4D!important}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx #gfs-form-pop-title:before{background-color:#D00000}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx input[readonly]{background:color-mix(in srgb,#141414 5.3%,#141414)!important}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx input:focus,html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx textarea:focus{border-color:#FF4D4D!important}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx [data-gfs-form-submit]:hover:not(:disabled){background-color:#A30000!important}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx button:focus-visible{outline-color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-fx-spin{border-color:rgba(255,255,255,0.4);border-top-color:#2A2A2D}
+html[data-gfs-theme=dark] .gfs-fx-bar:after{background:linear-gradient(90deg,transparent,#141414 50%,transparent)}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx #gfs-form-status{background:color-mix(in srgb,#141414 5.3%,#141414)}
+html[data-gfs-theme=dark] #gfs-form-pop.gfs-fx #gfs-form-status a{color:#FF4D4D}
+html[data-gfs-theme=dark] #gfs-form-pop.is-warn #gfs-form-status{background-color:#141414;color:#FF4D4D!important}
+html[data-gfs-theme=dark] #gfs-form-pop.is-err #gfs-form-status{background:color-mix(in srgb,#D00000 7.4%,#141414)}
+html[data-gfs-theme=dark] .gfs-fx-done h3{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-fx-done p{color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-fx-done .gfs-fx-course{color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-fx-done button{border-color:#EDEBE3}
+html[data-gfs-theme=dark] .gfs-fx-toast{background-color:#141414;color:#FFFFFF;border-left-color:#FF4D4D}
+html[data-gfs-theme=dark] .gfs-fx-toast a{color:#FFFFFF}
+html[data-gfs-theme=dark] .gfs-fx-toast button{color:#FFFFFF}
+html[data-gfs-theme=dark] .gfs-form-pop.gfs-fx .gfs-fx-kept{background-color:#141414;color:#FF4D4D}
+</style>
+<!-- ==== GFS DARK MODE v1.4 · END ==== -->
