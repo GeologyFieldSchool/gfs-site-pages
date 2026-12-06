@@ -40,7 +40,7 @@
 #gfs-sq-landing-home .h-proof span{display:block;font-size:.86rem;line-height:1.4;color:var(--stone);margin-top:.35rem}
 
 /* two doors */
-#gfs-sq-landing-home #doors{padding-top:0}
+#gfs-sq-landing-home #doors{padding-top:0;padding-bottom:clamp(2rem,4vw,3rem)}
 #gfs-sq-landing-home .h-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
 #gfs-sq-landing-home .h-door{position:relative;display:flex;flex-direction:column;min-height:360px;padding:clamp(1.5rem,3vw,2.2rem);border-radius:24px;overflow:hidden}
 #gfs-sq-landing-home .h-door p{margin:.7rem 0 0;max-width:46ch}
@@ -106,6 +106,8 @@
 #gfs-sq-landing-home .h-mini-red:hover{background:var(--ember);border-color:var(--ember);color:#FFFFFF}
 #gfs-sq-landing-home .h-mini-line{background:transparent}
 #gfs-sq-landing-home .h-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 0;padding:0;list-style:none}
+#gfs-sq-landing-home .h-door .h-chips li{padding:0;margin:0}
+#gfs-sq-landing-home .h-door .h-chips li::before{display:none}
 #gfs-sq-landing-home .h-chip{display:inline-flex;align-items:center;min-height:34px;padding:.3rem .85rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#FFFFFF;
   font:500 .8rem/1 Inter,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .2s,border-color .2s}
 #gfs-sq-landing-home .h-chip:hover,#gfs-sq-landing-home .h-chip[aria-pressed="true"]{background:rgba(255,255,255,.92);border-color:#FFFFFF;color:var(--ink)}
@@ -187,8 +189,8 @@
 </style>
 <div id="gfs-sq-landing-home" data-gfs-pasty-version="14">
 <section class="h-sec" id="intro" aria-labelledby="h-title"><div class="h-wrap">
- <h1 id="h-title">Find your way back to the field.<span class="gfs-tmk" aria-hidden="true">™</span></h1>
- <p class="h-lede">Field courses for working geoscientists in the US and Europe. Led by the people who wrote the science, with every price on the page.</p>
+ <h1 id="h-title">Industry field courses for working geoscientists</h1>
+ <p class="h-lede">Eight field schools in the US and Europe. Led by the people who wrote the science, with every price on the page.</p>
  <ul class="h-proof" aria-label="Our record">
   <li><b>213</b><span>Industry field courses personally run, and counting</span></li>
   <li><b>4.76</b><span>Average course rating out of 5, from 137 reviews</span></li>
