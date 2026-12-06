@@ -85,7 +85,8 @@
 #gfs-sq-landing-home .h-key i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.35rem;vertical-align:baseline}
 #gfs-sq-landing-home .h-atlas{font-size:.86rem;color:rgba(237,235,227,.8)}
 #gfs-sq-landing-home .h-atlas b{color:#FFFFFF;font-weight:600}
-#gfs-sq-landing-home .h-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#gfs-sq-landing-home .h-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);display:flex;flex-direction:column}
+#gfs-sq-landing-home .h-row.is-match{order:-1}
 #gfs-sq-landing-home .h-list li{border-bottom:1px solid var(--line)}
 #gfs-sq-landing-home .h-row{padding:.85rem .5rem .9rem .2rem;border-radius:12px;transition:background-color .2s,opacity .25s}
 #gfs-sq-landing-home .h-row.is-hot{background:rgba(208,0,0,.04)}
@@ -299,7 +300,7 @@ function hot(id,on){Array.prototype.forEach.call(root.querySelectorAll('[data-pi
 Array.prototype.forEach.call(root.querySelectorAll("[data-pin],li[data-course]"),function(e){var id=e.getAttribute("data-pin")||e.getAttribute("data-course");
 ["mouseenter","focus"].forEach(function(ev){e.addEventListener(ev,function(){hot(id,true)})});["mouseleave","blur"].forEach(function(ev){e.addEventListener(ev,function(){hot(id,false)})})});
 var bar=root.querySelector(".h-filter"),lab=bar&&bar.querySelector("b");
-function filt(k,name){var on=!!k;Array.prototype.forEach.call(root.querySelectorAll("li.h-row"),function(r){var hit=!on||(" "+r.getAttribute("data-plays")+" ").indexOf(" "+k+" ")>=0;r.classList.toggle("is-dim",!hit);
+function filt(k,name){var on=!!k;Array.prototype.forEach.call(root.querySelectorAll("li.h-row"),function(r){var hit=!on||(" "+r.getAttribute("data-plays")+" ").indexOf(" "+k+" ")>=0;r.classList.toggle("is-dim",!hit);r.classList.toggle("is-match",on&&hit);
 var pin=root.querySelector('[data-pin="'+r.getAttribute("data-course")+'"]');if(pin)pin.style.opacity=hit?"":".25"});
 Array.prototype.forEach.call(root.querySelectorAll(".h-chip"),function(b){b.setAttribute("aria-pressed",String(on&&b.getAttribute("data-play")===k))});
 if(bar){bar.classList.toggle("is-on",on);if(lab)lab.textContent=name||""}}
