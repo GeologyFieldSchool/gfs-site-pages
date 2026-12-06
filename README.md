@@ -30,13 +30,13 @@ Pastes into Squarespace load files from this repo by commit, through `raw.github
 | Pages / Shop | v10 | v10 |
 | Pages / Why us | v27 | v27 |
 | Pages / Why us hero | v3 | not live |
-| Pages / Artist GeoMagpie | v4 | not recorded |
-| Pages / GSA field trip FT27RM406 | v2 | not recorded |
-| Pages / Home title | v9 | not recorded |
+| Pages / Artist GeoMagpie | v4 | not live (no /geomagpie page in Squarespace; checked 2026-12-06) |
+| Pages / GSA field trip FT27RM406 | v3 | v3 |
+| Pages / Home title | v9 | v9 |
 | Site-wide / Footer logos | v6 | v6 |
 | Site-wide / Header CSS | v5.7 | v5.7 |
-| Site-wide / Dark mode | v1.3 | not recorded |
-| Site-wide / Header script | v5.5 | not recorded |
+| Site-wide / Dark mode | v1.3 | v1.3 |
+| Site-wide / Header script | v5.5 | v5.5 |
 
 ## Atlas (since 2026-12-05)
 
