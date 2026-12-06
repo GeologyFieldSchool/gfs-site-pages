@@ -1,9 +1,9 @@
-<!-- Geology Field School — 3D Outcrop Atlas · v94 · 2026-12-06 -->
+<!-- Geology Field School — 3D Outcrop Atlas · v98 · 2026-12-06 -->
 <!-- Built by Workshop/atlas/tools/build_atlas.py from outcrop-catalog.xlsx (198 sites). Paste into the /atlas Code Block. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<div id="gfs-atlas" data-gfs-pasty-version="94" lang="en">
+<div id="gfs-atlas" data-gfs-pasty-version="98" lang="en">
 <style>
 /* style-guide pool (2026-12-03): Signal red for all UI red (the logo image stays Arch red), Navy family as second color, neutrals; opacity per the guide's steps */
 #gfs-atlas{--red:#D00000;--red-t:#D00000;--red-d:#A30000;--red-tint:rgba(208,0,0,.08);--ink:#0B0B0C;--text:#2E3134;--gray:#6B655E;--line:#E4E2DF;--soft:rgba(228,226,223,.4);--white:#FFFFFF;--card:var(--white);--slate:#14213D;--slate-tint:rgba(20,33,61,.08);--green:#0E7A3B;--amber:#500000;--steel:#3E6482;--dk-surface:#141414;--dk-line:#2A2A2D;--dk-text:#EDEBE3;--dk-muted:#A3A3A3;--dk-red-h:#FF4D4D;--dk-slate:#7A9CB8;--r:14px;--sh:0 1px 2px rgba(11,11,12,.06),0 8px 28px rgba(11,11,12,.10);
@@ -395,6 +395,11 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas[data-focus="m"] .pin,#gfs-atlas[data-focus="s"] .mk.sph:not(.pano),#gfs-atlas[data-focus="p"] .mk.sph.pano{--mk:var(--mkf)}
 #gfs-atlas .stats b{display:block;font:500 22px/1 var(--fd);color:var(--ink)}
 #gfs-atlas .stats span{display:block;margin-top:4px;font-size:11px;line-height:1.2;color:var(--gray)}
+#gfs-atlas .stats .key{display:flex;justify-content:center;align-items:center;gap:6px;height:24px;margin-top:6px;font-style:normal}   /* v95: map key under each count */
+#gfs-atlas .stats .key span{margin:0;color:inherit;font-size:inherit}
+#gfs-atlas .stats .key .mk{position:static;transform:none;width:20px;height:20px;cursor:inherit}
+#gfs-atlas .stats .key .kclu{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--white);font:500 9.5px/1 var(--fd);box-shadow:0 0 0 2.5px var(--red),0 0 0 3.5px var(--white)}
+#gfs-atlas .stats .key .cflag{font-size:15px;line-height:1}
 #gfs-atlas .bar{min-height:42px}
 #gfs-atlas .crumb{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap;min-width:0;line-height:1.3}
 #gfs-atlas .crumb b{color:var(--ink);font-weight:600}
@@ -528,6 +533,34 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas .fpills .fpop .sw.vid::after{content:"";position:absolute;left:8px;top:6px;border-left:8px solid var(--white);border-top:5px solid transparent;border-bottom:5px solid transparent}
 #gfs-atlas .fslot .fpills .fpop{position:static;box-shadow:none;padding:6px 0 4px;max-height:none;background:none}
 #gfs-atlas .fslot .fpills .fp[open]{flex-basis:100%}
+/* v96: search and filters as one slim bar; full-screen button with its name on it */
+@media (min-width:821px){
+  #gfs-atlas .topbar .filters{flex:0 1 760px;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 5px;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 6px 24px rgba(0,0,0,.28),0 0 0 1px rgba(11,11,12,.06)}
+  #gfs-atlas .topbar .frow{flex:1 1 auto;min-width:0}
+  #gfs-atlas .topbar .fpills{flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:4px;margin:0;padding-left:8px;border-left:1px solid rgba(11,11,12,.12)}
+  #gfs-atlas .topbar .fpills .fpop{top:calc(100% + 10px);border-radius:16px}
+}
+@media (min-width:821px) and (max-width:1279px){   /* not room for one line: search on top, filters under it, softer corners */
+  #gfs-atlas .topbar .filters{flex-wrap:wrap;border-radius:22px;padding:5px 6px 6px}
+  #gfs-atlas .topbar .frow{flex-basis:100%}
+  #gfs-atlas .topbar .fpills{padding:2px 0 0;border-left:0;border-top:1px solid rgba(11,11,12,.1);flex-basis:100%;padding-top:5px}
+}
+#gfs-atlas .topbar .frow .search input{height:40px;border:0;border-radius:999px;background:transparent;font-size:14.5px;padding-left:40px}
+#gfs-atlas .topbar .frow .search input:focus{outline:none;background:rgba(11,11,12,.05)}
+#gfs-atlas .topbar .frow .search svg{color:var(--ink);opacity:.7}
+#gfs-atlas .topbar .fpills .fp>summary{height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;font:500 14px/1 var(--fd);letter-spacing:.04em;color:var(--ink);transition:background .15s,color .15s}
+#gfs-atlas .topbar .fpills .fp>summary::after{width:5px;height:5px;border-width:0 1.6px 1.6px 0;opacity:.55}
+#gfs-atlas .topbar .fpills .fp>summary:hover{background:rgba(11,11,12,.07)}
+#gfs-atlas .topbar .fpills .fp[open]>summary{background:var(--ink);color:var(--white)}
+#gfs-atlas .topbar .fpills .fp.on>summary{background:var(--red);color:var(--white)}
+#gfs-atlas .topbar .fpills .fp.on>summary .fcount{background:var(--white);color:var(--red-t)}
+#gfs-atlas .topbar .fclear{height:34px;padding:0 10px;font-size:12.5px;color:var(--gray);text-decoration:none}
+#gfs-atlas .topbar .fclear:hover{color:var(--red-t);text-decoration:underline}
+#gfs-atlas .topbar .fsbtn{flex:0 0 auto;width:auto;height:44px;margin:0 0 0 auto;padding:0 16px 0 13px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--ink);color:var(--white);font:500 14.5px/1 var(--fd);letter-spacing:.05em;text-transform:uppercase;box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.85)}
+#gfs-atlas .topbar .fsbtn:hover{background:var(--red);color:var(--white)}
+#gfs-atlas .topbar .fsbtn svg{width:19px;height:19px}
+@media (max-width:820px){#gfs-atlas .topbar .fsbtn{height:40px;padding:0 11px}#gfs-atlas .topbar .fsbtn span{display:none}}
+
 #gfs-atlas .legrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px;margin:10px 0 0}
 #gfs-atlas .legrow .legal{flex:0 1 auto;margin:0}
 #gfs-atlas .legrow .reqpill{flex:0 0 auto;order:2}
@@ -589,6 +622,38 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 @media (max-width:820px){#gfs-atlas .skey{bottom:auto;top:60px;left:12px;max-width:calc(100% - 24px);font-size:11px;padding:6px 8px}}
 #gfs-atlas .cst.sm{padding:0;width:18px;height:18px;justify-content:center;border-radius:50% 50% 50% 2px;transform:translate(-20%,-125%);box-shadow:0 0 0 1.5px var(--white),0 1px 3px rgba(0,0,0,.4);z-index:4}
 #gfs-atlas .cst.sm::before{font-size:10px}
+
+/* ---------- v98: clean-UI pass ---------- */
+#gfs-atlas .stats{border-color:rgba(11,11,12,.08);border-radius:14px;background:var(--white)}
+#gfs-atlas .stats button,#gfs-atlas .stats>div{border-left-color:rgba(11,11,12,.07);padding:10px 4px 9px}
+#gfs-atlas .stats b{font-size:23px;letter-spacing:.01em}
+#gfs-atlas .stats span{font-size:10.5px;letter-spacing:.02em}
+#gfs-atlas .stats .key{gap:5px;height:22px;margin-top:7px}
+#gfs-atlas .stats .ki{position:relative;display:grid;place-items:center;flex:0 0 auto;width:20px;height:20px;border-radius:50%;font-style:normal;line-height:1}
+#gfs-atlas .stats .ki svg{width:66%;height:66%}
+#gfs-atlas .stats .kpin{background:var(--c);color:var(--white);box-shadow:0 0 0 1.5px var(--white),0 0 0 2.5px rgba(11,11,12,.25)}
+#gfs-atlas .stats .kclu{width:22px;height:22px;background:radial-gradient(circle at 35% 30%,#2E3134,var(--ink) 72%);color:var(--white);font:500 9.5px/1 var(--fd);isolation:isolate;box-shadow:0 0 0 1.5px var(--white),0 0 0 2.5px rgba(11,11,12,.25)}
+#gfs-atlas .stats .kclu::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ring);z-index:-1;-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%);mask:radial-gradient(circle,transparent 60%,#000 62%)}
+#gfs-atlas .stats .ksph,#gfs-atlas .stats .kvid{background:var(--white);color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--white),0 0 0 4px rgba(11,11,12,.15)}
+#gfs-atlas .stats .kvid{color:var(--red-t)}
+#gfs-atlas .stats .kvid svg{margin-left:10%}
+#gfs-atlas .stats .kflag{width:18px;height:18px;border-radius:50% 50% 50% 2px;background:var(--red-t);color:var(--white);font-size:10px;box-shadow:0 0 0 1.5px var(--white),0 0 0 2.5px rgba(11,11,12,.25)}
+#gfs-atlas .stats button[aria-pressed="true"] .ki{box-shadow:0 0 0 1.5px var(--white)}
+/* the bar over the map: slimmer */
+@media (min-width:821px){#gfs-atlas .topbar .filters{flex-basis:640px;gap:4px;padding:3px 4px 3px 3px;box-shadow:0 4px 16px rgba(0,0,0,.22),0 0 0 1px rgba(11,11,12,.06)}}
+@media (min-width:821px) and (max-width:1279px){#gfs-atlas .topbar .filters{border-radius:18px;padding:3px 4px 4px}#gfs-atlas .topbar .fpills{padding-top:3px}}
+#gfs-atlas .topbar .frow .search input{height:34px;font-size:13.5px;padding-left:36px}
+#gfs-atlas .topbar .frow .search svg{left:12px;width:16px;height:16px}
+#gfs-atlas .topbar .fpills .fp>summary{height:28px;padding:0 9px;font-size:13px;gap:5px}
+#gfs-atlas .topbar .fclear{height:28px;padding:0 8px;font-size:12px}
+#gfs-atlas .topbar .fsbtn{height:36px;padding:0 13px 0 11px;gap:7px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 1.5px rgba(255,255,255,.8)}
+#gfs-atlas .topbar .fsbtn svg{width:16px;height:16px}
+#gfs-atlas .navback{height:36px!important;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.22)!important;font-size:13px}
+/* map key and first-visit tips: same glass as the bar */
+#gfs-atlas .skey{padding:7px 12px 8px;border-radius:14px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 4px 16px rgba(0,0,0,.22),0 0 0 1px rgba(11,11,12,.06);gap:3px 8px}
+#gfs-atlas .skey i{width:11px;height:11px;box-shadow:0 0 0 1.5px var(--white),0 0 0 2.5px rgba(11,11,12,.15)}
+#gfs-atlas .tips{border-radius:16px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.25);padding:14px 16px 12px;font-size:13.5px;max-width:310px}
+#gfs-atlas .tips .ok{border-radius:999px;padding:6px 14px;font:500 13px/1 var(--fd);letter-spacing:.04em}
 /* 360 photo spheres (atlas spheres module, v25) */
 #gfs-atlas .sph{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;height:26px;padding:0 8px 0 6px;border-radius:999px;border:0;background:var(--white);color:var(--ink);
   font:500 12px/1 var(--fd);letter-spacing:.03em;cursor:pointer;box-shadow:0 0 0 1.5px var(--ink),0 2px 8px rgba(0,0,0,.5);z-index:3;white-space:nowrap;transition:transform .12s}
@@ -1045,6 +1110,9 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas .pedib{display:flex;gap:8px;align-items:center;margin-top:6px}
 #gfs-atlas .pedib .mbtn{height:30px;padding:0 12px;font-size:13px;background:#D00000;color:#fff}#gfs-atlas .pedib .mbtn.ghost{background:#fff;color:#111;border:1px solid #ccc}
 
+/* v96: 360, panorama and video pins wear the system color of the nearest 3D model as their rim */
+#gfs-atlas .mk.sph,#gfs-atlas .mk.sph.pano,#gfs-atlas .mk.vpin{box-shadow:0 0 0 2.5px var(--sc,var(--ink)),0 0 0 3.5px var(--white),0 1px 4px rgba(0,0,0,.4)}
+
 </style>
 
 <div class="tabs" role="tablist" aria-label="Show">
@@ -1074,7 +1142,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
     <details class="legal"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Flown legally, with care</summary><p>We fly with respect for the land, the people and the rules. Every flight uses a registered aircraft flown by an FAA-licensed pilot, with waivers, permits and military clearance where required. Where rules have since tightened, as in parts of California, our flights came first.</p></details>
     </div>
     <p class="ainote">© Geology Field School. Some notes and data are AI (or SI, if you're into that) contributions and could be wrong. Our team will get around to verifying all of them; <button type="button" class="linkbtn" data-gfs-form="interest" data-gfs-course="Atlas feedback">send us a note</button> if you have feedback.</p>
-    <!-- 3D Outcrop Atlas v94 · 2026-12-06 -->
+    <!-- 3D Outcrop Atlas v98 · 2026-12-06 -->
   </div>
   </div>
 
@@ -1193,6 +1261,11 @@ var OTHER=PAL.muted;
 function topicOf(s){var pri=D.tpri,sel=Object.keys(state.topics);if(sel.length){for(var i=0;i<pri.length;i++)if(state.topics[pri[i]]&&s.t.indexOf(pri[i])>=0)return pri[i]}
   for(var j=0;j<pri.length;j++)if(s.t.indexOf(pri[j])>=0)return pri[j];return ""}
 function colorOf(s){var k=topicOf(s);return k?D.tcol[k]:OTHER}
+/* v96: 360s, panoramas and videos take the system of the nearest 3D model within about 10 km: same pin color, same System filter */
+var SYSN={};function sysSite(la,lo){var k=(+la).toFixed(3)+","+(+lo).toFixed(3);if(k in SYSN)return SYSN[k];var best=null,bd=0.0081;
+  SITES.forEach(function(s){if(s.grp||s.la==null)return;var dy=s.la-la,dx=(s.lo-lo)*Math.cos(la*Math.PI/180),d=dy*dy+dx*dx;if(d<bd){bd=d;best=s}});return SYSN[k]=best}
+function sysCol(la,lo){var s=sysSite(la,lo);return s&&topicOf(s)?D.tcol[topicOf(s)]:""}
+function sysShow(la,lo){if(!Object.keys(state.topics).length)return true;var s=sysSite(la,lo);return !!s&&(s.t||[]).some(function(t){return state.topics[t]})}
 function p4url(s){if(!s.p4)return "";try{var k="gfs-atlas",b=atob(s.p4[1]),o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return "https://cloud.pix4d.com/dataset/"+s.p4[0]+"/model?shareToken="+o}catch(e){return ""}}
 function hasModel(s){return !!(s.gv||s.su||s.p4)}
 var SITES=D.sites.map(function(s){TX.forEach(function(k){s[k]=D.texts[s[k]]||""});s.R=D.regions[s.r]||{label:s.r,short:s.r,area:"Other",color:PAL.muted};s.view=!!(s.sk||s.yt||s.p4);
@@ -1283,7 +1356,7 @@ function filtersOn(){return !!(state.q||state.only3d||state.play||state.bas||Obj
 /* map key: click a system to filter the map to it (click again to undo); the header folds the key away and the choice is remembered */
 function paintKey(){var k=$("[data-skey]");if(!k)return;var used={};SITES.forEach(function(s){(s.t||[]).forEach(function(t){used[t]=1})});
   var shut=store.get("gfsAtlasSKey")==="0"||(store.get("gfsAtlasSKey")!=="1"&&window.matchMedia("(max-width:820px)").matches);k.toggleAttribute("data-closed",shut);
-  k.innerHTML='<button type="button" class="skh" data-skeyt aria-expanded="'+!shut+'" title="'+(shut?'Show':'Hide')+' the key">3D models by system</button>'+Object.keys(D.topics).filter(function(t){return used[t]}).map(function(t){return '<button type="button" class="skt" data-skt="'+t+'" aria-pressed="'+!!state.topics[t]+'" title="Show only '+esc(D.topics[t])+' (click again to undo)"><i style="--c:'+D.tcol[t]+'"></i>'+esc(D.topics[t])+'</button>'}).join("")}
+  k.innerHTML='<button type="button" class="skh" data-skeyt aria-expanded="'+!shut+'" title="'+(shut?'Show':'Hide')+' the key">Pins by system</button>'+Object.keys(D.topics).filter(function(t){return used[t]}).map(function(t){return '<button type="button" class="skt" data-skt="'+t+'" aria-pressed="'+!!state.topics[t]+'" title="Show only '+esc(D.topics[t])+' (click again to undo)"><i style="--c:'+D.tcol[t]+'"></i>'+esc(D.topics[t])+'</button>'}).join("")}
 root.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-skt]");if(t){toggle(state.topics,t.getAttribute("data-skt"));return}
   if(e.target.closest&&e.target.closest("[data-skeyt]")){var k=$("[data-skey]"),c=!k.hasAttribute("data-closed");store.set("gfsAtlasSKey",c?"0":"1");paintKey()}});
 function pillCounts(){var n={sys:Object.keys(state.topics).length+(state.play?1:0)+(state.bas?1:0),age:Object.keys(state.ages).length+Object.keys(state.per).length,area:Object.keys(state.areas).length,
@@ -1296,7 +1369,7 @@ function apply(fit){
   $("[data-reset]").hidden=!filtersOn();
   pillCounts();
   renderList();
-  if(MAP.ready){MAP.redraw();if(fit)MAP.fit(current,!!state.q)}   /* a search shows every match, even far-flung ones */
+  if(MAP.ready){MAP.redraw();if(fit)MAP.fit(current,!!state.q)}if(SPHX&&SPHX.redraw)SPHX.redraw();if(VIDX&&VIDX.redraw)VIDX.redraw();   /* v96: the System filter applies to 360s and videos too */   /* a search shows every match, even far-flung ones */
 }
 
 /* ---------- explorer: areas, what is in view on the map, search results ---------- */
@@ -1362,8 +1435,11 @@ function setFocus(f){FOCUS=FOCUS===f?"":f;root.setAttribute("data-focus",FOCUS);
 root.addEventListener("click",function(e){var b=e.target.closest("[data-stats] [data-focus]");if(b)setFocus(b.getAttribute("data-focus"))});
 function stats(){var el=$("[data-stats]");if(!el)return;var ns=SPHX?SPHX.list.filter(function(p){return !p.k}).length:0,np=SPHX?SPHX.list.length-ns:0,na=0,nc=0,nv=(D.videos||[]).filter(function(v){return v.la!=null}).length;for(var k in AREAS)na++;
   for(var c in D.courses)if((D.careas||[]).some(function(x){return x.k===c}))nc++;
-  var fb=function(f,n,l){return '<button type="button" data-focus="'+f+'" aria-pressed="'+(FOCUS===f)+'" title="Show '+l+' on top of the other layers (click again to undo)"><b>'+n+'</b><span>'+l+'</span></button>'};
-  el.innerHTML=fb("m",SITES.filter(function(x){return !x.grp}).length,"3D models")+(ns?fb("s",ns,"360° photos"):'')+(nv?fb("v",nv,"videos"):'')+(nc?fb("c",nc,"field courses"):'');
+  var sw=function(k){var c=$('[data-lyr="'+k+'"]'),s=c&&c.parentNode.querySelector(".lsw");return s?s.innerHTML:""};   /* v95: the map key sits under each count, from the Layers menu's own swatches */
+  var fb=function(f,n,l,key){return '<button type="button" data-focus="'+f+'" aria-pressed="'+(FOCUS===f)+'" title="Show '+l+' on top of the other layers (click again to undo)"><b>'+n+'</b><span>'+l+'</span>'+(key?'<i class="key" aria-hidden="true">'+key+'</i>':'')+'</button>'};
+  var tk=Object.keys(D.tcol||{}),ring=tk.length?"conic-gradient("+tk.map(function(k,i){return D.tcol[k]+" "+(i*360/tk.length).toFixed(1)+"deg "+((i+1)*360/tk.length).toFixed(1)+"deg"}).join(",")+")":"var(--red)";   /* v98: the key draws the same markers as the map */
+  var KI={m:'<i class="ki kpin" style="--c:'+(D.tcol[tk[0]]||"var(--red)")+'">'+GLY.cube+'</i><i class="ki kclu" style="--ring:'+ring+'">12</i>',s:'<i class="ki ksph">'+GLY.globe+'</i>',v:'<i class="ki kvid">'+GLY.play+'</i>',c:'<i class="ki kflag">⚑</i>'};
+  el.innerHTML=fb("m",SITES.filter(function(x){return !x.grp}).length,"3D models",KI.m)+(ns?fb("s",ns,"360° photos",KI.s):'')+(nv?fb("v",nv,"videos",KI.v):'')+(nc?fb("c",nc,"field courses",KI.c):'');
   el.style.gridTemplateColumns="repeat("+el.children.length+",1fr)"}
 function renderList(){
   if(!AREAS){buildAreas();stats()}
@@ -1640,7 +1716,7 @@ function initMap(){
         OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     function native(){return document.fullscreenElement||document.webkitFullscreenElement}
     function on(){return native()===R||R.classList.contains("fs")}
-    function paint(){var o=on();b.innerHTML=o?OUT:IN;b.setAttribute("aria-label",o?"Exit full screen":"Full screen");b.title=o?"Exit full screen":"Full screen atlas";b.setAttribute("aria-pressed",String(o))}
+    function paint(){var o=on();b.innerHTML=(o?OUT:IN)+'<span>'+(o?"Exit full screen":"Full screen")+'</span>';b.setAttribute("aria-label",o?"Exit full screen":"Full screen");b.title=o?"Exit full screen":"Full screen atlas";b.setAttribute("aria-pressed",String(o))}
     function pseudo(v){R.classList.toggle("fs",v);document.documentElement.classList.toggle("gfs-atlas-fs",v);paint()}
     b.addEventListener("click",function(){
       if(on()){if(native()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else pseudo(false);return}
@@ -1650,7 +1726,7 @@ function initMap(){
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&R.classList.contains("fs")&&!R.querySelector("dialog[open]"))pseudo(false)});
     var x=document.createElement("button");x.type="button";x.className="fsx";x.setAttribute("aria-label","Exit full screen");x.innerHTML=OUT;
     x.addEventListener("click",function(){if(on())b.click()});var tb=R.querySelector(".tabs");if(tb)tb.appendChild(x);   /* phones: the List view hides the map button, so the tab bar gets an exit too */
-    paint();map.controls[g.ControlPosition.RIGHT_BOTTOM].push(b)})();
+    paint();var tbar=R.querySelector("[data-topbar]");if(tbar)tbar.appendChild(b);else map.controls[g.ControlPosition.RIGHT_BOTTOM].push(b)})();   /* v96: top right of the map, with its name */
   function Layer(){this.div=null}
   Layer.prototype=new g.OverlayView();
   Layer.prototype.onAdd=function(){this.div=document.createElement("div");this.div.style.position="absolute";this.getPanes().overlayMouseTarget.appendChild(this.div);
@@ -1801,7 +1877,7 @@ var SPH=(D.spheres||[]).concat((D.panos||[]).map(function(p){p.k="p";return p}))
 if(!SPH.length||!BASE)return;
 var SB={};SPH.forEach(function(s){SB[s.id]=s});
 var on=store.get("gfsAtlas360")!=="0",pon=store.get("gfsAtlasPanos")!=="0";
-function vis(p){return p.k?pon:on}
+function vis(p){return (p.k?pon:on)&&sysShow(p.la,p.lo)}
 function kind(p){return p.k?"Photo panorama":"360° photo"}
 var I360='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12c0 2 3.8 3.4 8.5 3.4s8.5-1.4 8.5-3.4"/><path d="m17.6 13.6 2.9 1.2-1.4 2.6"/></svg>';
 var IPAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.2c6.3 1.9 12.7 1.9 19 0v9.6c-6.3-1.9-12.7-1.9-19 0z"/><path d="m6 14.6 3.6-3.4 2.8 2.6 1.9-1.7 3.4 2.8"/></svg>';
@@ -1969,7 +2045,7 @@ function initPins(){var g=google.maps,map=MAP.map;
       if(gp){gp.m.push(s);gp.x=(gp.x*(gp.m.length-1)+p.x)/gp.m.length;gp.y=(gp.y*(gp.m.length-1)+p.y)/gp.m.length}else groups.push({x:p.x,y:p.y,m:[s],k:!!s.k})});
     if(map.getZoom()<6&&!/^[sp]$/.test(root.getAttribute("data-focus")||""))groups=[];   /* shown at every zoom when brought to the front */   /* continent scale: the 3D model clusters carry the map; photos and panoramas appear from zoom 6 */
     this.div.innerHTML=groups.map(function(gp){var one=gp.m.length===1,s=gp.m[0],h=gp.m.some(function(x){return x.id===hot}),P=gp.k,nm=P?"panoramas":"360° views";
-      return '<button type="button" class="mk sph'+(P?' pano':'')+(one?'':' multi')+(h?' hot':'')+'" data-sids="'+gp.m.map(function(x){return x.id}).join(",")+'" style="left:'+gp.x+'px;top:'+gp.y+'px" aria-label="'+(one?esc(s.t)+', '+kind(s):gp.m.length+' '+nm+' here, zoom in')+'">'+(P?GLY.pano:GLY.globe)+(one&&!P&&s.vw&&s.vw[3]!=null?'<i class="vdir" style="--b:'+s.vw[3]+'deg"></i>':'')+(one?'':'<span class="n">'+gp.m.length+'</span>')+'<span class="tip">'+(one?esc(s.t):gp.m.length+' '+nm+' · '+esc(s.t))+'</span></button>'}).join("")};
+      return '<button type="button" class="mk sph'+(P?' pano':'')+(one?'':' multi')+(h?' hot':'')+'" data-sids="'+gp.m.map(function(x){return x.id}).join(",")+'" style="left:'+gp.x+'px;top:'+gp.y+'px;--sc:'+(sysCol(s.la,s.lo)||"var(--ink)")+'" aria-label="'+(one?esc(s.t)+', '+kind(s):gp.m.length+' '+nm+' here, zoom in')+'">'+(P?GLY.pano:GLY.globe)+(one&&!P&&s.vw&&s.vw[3]!=null?'<i class="vdir" style="--b:'+s.vw[3]+'deg"></i>':'')+(one?'':'<span class="n">'+gp.m.length+'</span>')+'<span class="tip">'+(one?esc(s.t):gp.m.length+' '+nm+' · '+esc(s.t))+'</span></button>'}).join("")};
   LAYER=new L();LAYER.setMap(map);map.addListener("zoom_changed",function(){LAYER.draw()});
 }
 var tries=0;(function wait(){if(MAP.ready&&MAP.map&&window.google){initPins();return}if(++tries<600)setTimeout(wait,250)})();
@@ -1996,7 +2072,7 @@ var EDIT=/[#&]edit(-videos)?\b/.test(location.hash)||/[?&]atlasedit\b/.test(loca
 var EBOX=/[#&]edit-videos\b/.test(location.hash);   /* the old local-only video panel; ?atlasedit now moves and hides videos in the Move pins panel */
 var KEY="gfsAtlasVidPos",mine={};try{mine=JSON.parse(store.get(KEY)||"{}")||{}}catch(e){mine={}}
 if(EBOX)VALL.forEach(function(v){var p=mine[v.id];if(p){v.la=p[0];v.lo=p[1];v.ed=1}});
-function placed(){return VALL.filter(function(v){return v.la!=null})}
+function placed(){return VALL.filter(function(v){return v.la!=null&&(EDIT||sysShow(v.la,v.lo))})}
 var on=store.get("gfsAtlasLyrVideos")!=="0";
 var IPLAY=GLY.play;
 function chName(v){return (CH[v.ch]&&CH[v.ch].name)||""}
@@ -2045,7 +2121,7 @@ function initPins(){var g=google.maps,map=MAP.map;
       if(R)for(var i=0;i<groups.length;i++){if(Math.abs(groups[i].x-p.x)<R&&Math.abs(groups[i].y-p.y)<R*.7){gp=groups[i];break}}
       if(gp){gp.m.push(v);gp.x=(gp.x*(gp.m.length-1)+p.x)/gp.m.length;gp.y=(gp.y*(gp.m.length-1)+p.y)/gp.m.length}else groups.push({x:p.x,y:p.y,m:[v]})});
     this.div.innerHTML=groups.map(function(gp){var one=gp.m.length===1,v=gp.m[0];
-      return '<button type="button" class="mk vid vpin'+(one?'':' multi')+(EDIT?' edit'+(v.ed?' moved':v.fx?' fixed':''):'')+(gp.m.some(function(x){return x.id===hot})?' hot':'')+'" data-vids="'+gp.m.map(function(x){return x.id}).join(",")+'" style="left:'+gp.x+'px;top:'+gp.y+'px" aria-label="'+(one?'Video: '+esc(v.t):gp.m.length+' videos here')+'">'+IPLAY+(one?'':'<span class="n">'+gp.m.length+'</span>')+'<span class="tip">'+(one?esc(v.t)+(chName(v)?' · '+esc(chName(v)):''):gp.m.length+' videos · '+esc(v.t))+'</span></button>'}).join("")};
+      return '<button type="button" class="mk vid vpin'+(one?'':' multi')+(EDIT?' edit'+(v.ed?' moved':v.fx?' fixed':''):'')+(gp.m.some(function(x){return x.id===hot})?' hot':'')+'" data-vids="'+gp.m.map(function(x){return x.id}).join(",")+'" style="left:'+gp.x+'px;top:'+gp.y+'px;--sc:'+(sysCol(v.la,v.lo)||"var(--ink)")+'" aria-label="'+(one?'Video: '+esc(v.t):gp.m.length+' videos here')+'">'+IPLAY+(one?'':'<span class="n">'+gp.m.length+'</span>')+'<span class="tip">'+(one?esc(v.t)+(chName(v)?' · '+esc(chName(v)):''):gp.m.length+' videos · '+esc(v.t))+'</span></button>'}).join("")};
   LAYER=new L();LAYER.setMap(map);map.addListener("zoom_changed",function(){LAYER.draw()});
   if(EBOX)map.addListener("click",function(e){if(!pick)return;var v=pick;pick=null;setPos(v,e.latLng.lat(),e.latLng.lng());$("[data-vedit]").classList.remove("picking")});
 }
