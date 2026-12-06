@@ -19,7 +19,7 @@ Pastes into Squarespace load files from this repo by commit, through `raw.github
 | Courses / Scotland | v54 | v54 |
 | Courses / West Texas | v54 | v54 |
 | Outcrops / Ainsa Quarry | v10 | v10 |
-| Pages / Atlas | loader L1 + app v73 | loader L1 + app v73 (via Cloudflare) |
+| Pages / Atlas | loader L2 + app v75 | loader L2 + app v75 (via gfs-atlas-site) |
 | Pages / Courses | v10 | v10 |
 | Pages / E-Rocks | v12 | v12 |
 | Pages / Geo-Hikes | v12 | v12 |
@@ -40,7 +40,7 @@ Pastes into Squarespace load files from this repo by commit, through `raw.github
 
 ## Atlas (since 2026-12-05)
 
-/atlas holds only the loader (`Pages/Atlas/Page - Atlas loader vNN.html`: a short script and the plain outcrop list for search engines). The atlas code and base data live in `Pages/Atlas/app/` and are served by the gfs-atlas-spheres Worker, which reads them by commit. Which version is live is set in that Worker's R2 manifest (`atlas/manifest.json`), not by pasting. Edit-mode changes go live with the Publish button. See `claude/ATLAS-PUBLISH-PROCEDURE.md`.
+/atlas holds only the loader (`Pages/Atlas/Page - Atlas loader vNN.html`: a short script and the plain outcrop list for search engines). The atlas code and base data live in `Pages/Atlas/app/` and are served by the gfs-atlas-site Worker (Atlas chat), which reads them by commit. Which version is live is set in its R2 bucket gfs-atlas-site (`atlas/manifest.json`), not by pasting. Edit-mode changes go live with the Publish button. See `claude/ATLAS-PUBLISH-PROCEDURE.md`.
 
 ## Adding a version
 
