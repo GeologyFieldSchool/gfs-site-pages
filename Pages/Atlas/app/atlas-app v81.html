@@ -1,9 +1,9 @@
-<!-- Geology Field School — 3D Outcrop Atlas · v80 · 2026-12-05 -->
+<!-- Geology Field School — 3D Outcrop Atlas · v81 · 2026-12-05 -->
 <!-- Built by Workshop/atlas/tools/build_atlas.py from outcrop-catalog.xlsx (198 sites). Paste into the /atlas Code Block. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<div id="gfs-atlas" data-gfs-pasty-version="80" lang="en">
+<div id="gfs-atlas" data-gfs-pasty-version="81" lang="en">
 <style>
 /* style-guide pool (2026-12-03): Signal red for all UI red (the logo image stays Arch red), Navy family as second color, neutrals; opacity per the guide's steps */
 #gfs-atlas{--red:#D00000;--red-t:#D00000;--red-d:#A30000;--red-tint:rgba(208,0,0,.08);--ink:#0B0B0C;--text:#2E3134;--gray:#6B655E;--line:#E4E2DF;--soft:rgba(228,226,223,.4);--white:#FFFFFF;--card:var(--white);--slate:#14213D;--slate-tint:rgba(20,33,61,.08);--green:#0E7A3B;--amber:#500000;--steel:#3E6482;--dk-surface:#141414;--dk-line:#2A2A2D;--dk-text:#EDEBE3;--dk-muted:#A3A3A3;--dk-red-h:#FF4D4D;--dk-slate:#7A9CB8;--r:14px;--sh:0 1px 2px rgba(11,11,12,.06),0 8px 28px rgba(11,11,12,.10);
@@ -1045,7 +1045,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
     <details class="legal"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Flown legally, with care</summary><p>We fly with respect for the land, the people and the rules. Every flight uses a registered aircraft flown by an FAA-licensed pilot, with waivers, permits and military clearance where required. Where rules have since tightened, as in parts of California, our flights came first.</p></details>
     </div>
     <p class="ainote">© Geology Field School. Some notes and data are AI (or SI, if you're into that) contributions and could be wrong. Our team will get around to verifying all of them; <button type="button" class="linkbtn" data-gfs-form="interest" data-gfs-course="Atlas feedback">send us a note</button> if you have feedback.</p>
-    <!-- 3D Outcrop Atlas v80 · 2026-12-05 -->
+    <!-- 3D Outcrop Atlas v81 · 2026-12-05 -->
   </div>
   </div>
 
@@ -2087,6 +2087,7 @@ function gfsLeafletMaps(){
       this._mtbar=bar;this._ctl("bottomcenter",bar);this._paintMT()}
     function redrawAll(){self.overlays.slice().forEach(function(ov){try{ov.draw()}catch(e){}})}
     m.on("zoomend viewreset resize",redrawAll);
+    m.on("resize",function(){var pf=self._pendingFit;if(pf){var sz=m.getSize();if(sz.x&&sz.y)self.fitBounds(pf[0],pf[1])}});
     setTimeout(function(){m.fire("moveend")},0)}   /* Google fires idle once the map is up; listeners added right after creation expect it */
   Map.prototype._ctl=function(pos,node){var m=this.L,c;
     if(pos==="bottomcenter"){var host=m.getContainer().querySelector(".gfs-bc");if(!host){host=document.createElement("div");host.className="gfs-bc leaflet-bottom";m.getContainer().querySelector(".leaflet-control-container").appendChild(host)}
@@ -2104,7 +2105,7 @@ function gfsLeafletMaps(){
   Map.prototype.panBy=function(x,y){this.L.panBy([x,y],{animate:false})};
   Map.prototype.getBounds=function(){return wrapB(this.L.getBounds())};
   Map.prototype.getDiv=function(){return this.L.getContainer()};
-  Map.prototype.fitBounds=function(b,pad){if(!b||!b.b)return;var o={animate:false};
+  Map.prototype.fitBounds=function(b,pad){if(!b||!b.b)return;var sz=this.L.getSize();if(!sz.x||!sz.y){this._pendingFit=[b,pad];return}this._pendingFit=null;var o={animate:false};
     if(typeof pad==="number")o.padding=[pad,pad];else if(pad)o={animate:false,paddingTopLeft:[pad.left||0,pad.top||0],paddingBottomRight:[pad.right||0,pad.bottom||0]};
     var lb=b.b;if(lb.getNorthEast().equals(lb.getSouthWest())){this.L.setView(lb.getCenter(),Math.min(this.L.getMaxZoom(),17),{animate:false});return}
     this.L.fitBounds(lb,o)};
@@ -2137,7 +2138,7 @@ function gfsLeafletMaps(){
   Polygon.prototype.addListener=function(name,fn){var t=EV[name]||name,h=function(e){L.DomEvent.stop(e);fn(wrapE(e))};this._ls.push([t,h]);if(this.poly)this.poly.on(t,h);return {remove:function(){}}};
   var event={addListener:function(o,n,f){return o.addListener(n,f)},
     addListenerOnce:function(o,n,f){if(o.L){var t=EV[n]||n;o.L.once(t,function(e){f(wrapE(e))})}},
-    trigger:function(o,n){if(n==="resize"&&o.L)o.L.invalidateSize()}};
+    trigger:function(o,n){if(n==="resize"&&o.L){o.L.invalidateSize({pan:false});var pf=o._pendingFit;if(pf){var sz=o.L.getSize();if(sz.x&&sz.y)o.fitBounds(pf[0],pf[1])}}}};   /* a fit asked for while the map was hidden (phone list view) runs once it has a size */
   window.google=window.google||{};
   google.maps={__leaflet:true,Map:Map,OverlayView:OverlayView,Polygon:Polygon,LatLng:LL,LatLngBounds:Bounds,Point:function(x,y){this.x=x;this.y=y},event:event,
     ControlPosition:(function(){var o={};Object.keys(POS).forEach(function(k){o[k]=k});return o})(),MapTypeControlStyle:{HORIZONTAL_BAR:1,DROPDOWN_MENU:2,DEFAULT:0}};
