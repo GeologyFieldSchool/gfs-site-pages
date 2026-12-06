@@ -1,9 +1,9 @@
-<!-- Geology Field School — 3D Outcrop Atlas · v81 · 2026-12-05 -->
+<!-- Geology Field School — 3D Outcrop Atlas · v85 · 2026-12-05 -->
 <!-- Built by Workshop/atlas/tools/build_atlas.py from outcrop-catalog.xlsx (198 sites). Paste into the /atlas Code Block. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<div id="gfs-atlas" data-gfs-pasty-version="81" lang="en">
+<div id="gfs-atlas" data-gfs-pasty-version="85" lang="en">
 <style>
 /* style-guide pool (2026-12-03): Signal red for all UI red (the logo image stays Arch red), Navy family as second color, neutrals; opacity per the guide's steps */
 #gfs-atlas{--red:#D00000;--red-t:#D00000;--red-d:#A30000;--red-tint:rgba(208,0,0,.08);--ink:#0B0B0C;--text:#2E3134;--gray:#6B655E;--line:#E4E2DF;--soft:rgba(228,226,223,.4);--white:#FFFFFF;--card:var(--white);--slate:#14213D;--slate-tint:rgba(20,33,61,.08);--green:#0E7A3B;--amber:#500000;--steel:#3E6482;--dk-surface:#141414;--dk-line:#2A2A2D;--dk-text:#EDEBE3;--dk-muted:#A3A3A3;--dk-red-h:#FF4D4D;--dk-slate:#7A9CB8;--r:14px;--sh:0 1px 2px rgba(11,11,12,.06),0 8px 28px rgba(11,11,12,.10);
@@ -166,6 +166,7 @@
 #gfs-atlas .gfs-mtype button[aria-pressed="true"]{color:#000;font-weight:600}
 #gfs-atlas .leaflet-control-attribution{font-size:10px;line-height:1.3;max-width:60vw}
 #gfs-atlas .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;font-size:20px;color:#666}
+#gfs-atlas .refs .free{font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--green,#2E7D32);white-space:nowrap}
 #gfs-atlas .fsbtn{width:40px;height:40px;margin:10px;display:grid;place-items:center;padding:0;border:0;border-radius:2px;background:#fff;color:#666;box-shadow:rgba(0,0,0,.3) 0 1px 4px -1px;cursor:pointer}
 #gfs-atlas .fsbtn:hover{color:#333}
 #gfs-atlas .fsbtn svg{width:22px;height:22px}
@@ -1016,6 +1017,23 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas .pedit .pehealth{margin:6px 0 0;font-size:12px;color:var(--muted,#666)}
 #gfs-atlas .pedit .pehealth.bad{color:#fff;background:#D00000;padding:6px 8px;border-radius:4px;font-weight:600}
 
+/* v83: public text editor in edit mode */
+#gfs-atlas .petxt{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+#gfs-atlas .petbox{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#111;border-radius:10px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.45 var(--fb,Inter,system-ui,sans-serif)}
+#gfs-atlas .peth{margin:0 0 12px;color:#555}#gfs-atlas .peth b{color:#111}
+#gfs-atlas .petf{display:block;margin:0 0 14px}
+#gfs-atlas .petl{display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 6px}
+#gfs-atlas .petl em{margin-left:auto;font-style:normal;font-weight:400;color:#777;font-size:12px}
+#gfs-atlas .petf textarea{width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;padding:10px;font:inherit;resize:vertical;color:#111;background:#fff}
+#gfs-atlas .petf textarea:focus{outline:2px solid #D00000;outline-offset:0;border-color:transparent}
+#gfs-atlas .petf small{display:block;color:#666;margin-top:4px}
+#gfs-atlas .pemic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1px solid #ccc;background:#fff;color:#333;cursor:pointer;padding:0}
+#gfs-atlas .pemic.on{background:#D00000;border-color:#D00000;color:#fff;animation:pemic 1.2s ease-in-out infinite}
+@keyframes pemic{50%{box-shadow:0 0 0 6px rgba(208,0,0,.18)}}
+#gfs-atlas .petn{color:#666;font-size:12.5px;margin:4px 0 12px}
+#gfs-atlas .petb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#gfs-atlas .petb .mbtn{background:#D00000;color:#fff}#gfs-atlas .petb .mbtn.ghost{background:#fff;color:#111;border:1px solid #ccc}
+
 </style>
 
 <div class="tabs" role="tablist" aria-label="Show">
@@ -1045,7 +1063,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
     <details class="legal"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Flown legally, with care</summary><p>We fly with respect for the land, the people and the rules. Every flight uses a registered aircraft flown by an FAA-licensed pilot, with waivers, permits and military clearance where required. Where rules have since tightened, as in parts of California, our flights came first.</p></details>
     </div>
     <p class="ainote">© Geology Field School. Some notes and data are AI (or SI, if you're into that) contributions and could be wrong. Our team will get around to verifying all of them; <button type="button" class="linkbtn" data-gfs-form="interest" data-gfs-course="Atlas feedback">send us a note</button> if you have feedback.</p>
-    <!-- 3D Outcrop Atlas v81 · 2026-12-05 -->
+    <!-- 3D Outcrop Atlas v85 · 2026-12-05 -->
   </div>
   </div>
 
@@ -1483,7 +1501,7 @@ function select(id,fromList){
   var meta=[];if(!s.p)meta.push("approximate location");
   var facts=[["Age",s.ag],["Rock units",s.un||s.fm],["Reservoir archetype",s.ar],["Setting",s.se],["Feature type",s.ty],["Area",s.gr],["Place",s.pl]].filter(function(f){return f[1]});
   var factsH=facts.length?'<div class="sec"><h3>Key facts</h3><dl class="facts">'+facts.map(function(f){return '<dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd>'}).join("")+'</dl></div>':"";
-  var refsH=s.x?"":s.rf&&s.rf.length?'<details class="tech"><summary>Further reading</summary><ul class="refs">'+s.rf.slice(0,3).map(function(r){var t=Array.isArray(r)?r[0]:r,u=Array.isArray(r)?r[1]:"";return '<li>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t))+'</li>'}).join("")+'</ul></details>':"";
+  var refsH=s.x?"":s.rf&&s.rf.length?'<details class="tech"><summary>Further reading</summary><ul class="refs">'+s.rf.slice(0,3).map(function(r){var t=Array.isArray(r)?r[0]:r,u=Array.isArray(r)?r[1]:"";return '<li>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t))+(Array.isArray(r)&&r[3]?' <span class="free">free to read</span>':'')+'</li>'}).join("")+'</ul></details>':"";
   $("[data-dscroll]").innerHTML='<div class="hero" data-hero><img alt="Satellite view of '+esc(s.n)+'" src="'+thumb(s,800,450)+'"/>'+(s.p4&&!s.su?'<span class="tag">Full-resolution 3D model</span>':s.sk?'<span class="tag">3D model available</span>':s.k?'<span class="tag">Drone-mapped</span>':'')+'<span class="credit">Imagery: Esri, Maxar, Earthstar Geographics</span></div>'+
     '<div class="dbody" style="--c:'+colorOf(s)+'"><h2>'+esc(s.n)+'</h2>'+(s.s?'<p class="dsub">'+esc(s.s)+'</p>':'')+'<p class="dmeta"><span class="sw"></span>'+(topicOf(s)?esc(D.topics[topicOf(s)])+' · ':'')+esc(s.R.label)+(meta.length?" · "+esc(meta.join(" · ")):"")+'</p>'+
     '<div class="acts">'+acts+'</div>'+(SPHX?(function(){var nv=SPHX.near(s.la,s.lo,3),np=nv.filter(function(p){return p.k}).length;return sphStrip(nv,!np?"360° photos here":np===nv.length?"Panoramas here":"360° photos and panoramas here")})():"")+(VIDX?(function(){var vv=VIDX.near(s.la,s.lo,3).filter(function(v){return v.id!==s.yt});if(!vv.length)return "";
@@ -1565,7 +1583,10 @@ setView(NARROW()?"list":"map");
 if(!store.get("gfsAtlasTips")){$("[data-tips]").hidden=false;var mk1=$("[data-mkey]");if(mk1)mk1.hidden=true}   /* the tips box and the map key share a corner: the key waits until the tips are closed */
 $("[data-tipsok]").onclick=hideTips;
 
-/* ---------- map (Leaflet with open map tiles since v79; the code keeps the Google Maps calls, served by gmaps-leaflet.js) ---------- */
+/* ---------- map: Google Maps (Chris, 5 Dec: the main atlas map may use the Google API; other maps stay open-source). src/gmaps-leaflet.js can stand in for it if that changes ---------- */
+var MAPS_KEY="AIzaSyDrM_CvINFTYU__3ovucjjXU8xmGCkqeu8";
+window.gm_authFailure=function(){mapFail()};
+window.__gfsAtlasMapReady=function(){try{initMap()}catch(e){mapFail()}};
 $("[data-world]").onclick=function(){navPush();if(filtersOn())resetFilters();if(state.sel)closeDetail();closeMore();if(MAP.ready)MAP.fit(SITES,true)};
 function NARROW(){return window.matchMedia("(max-width:820px)").matches}
 function mapFail(msg){var m=$("[data-mapmsg]");m.hidden=false;m.textContent=msg||"The map could not load right now. You can still browse every site in the list.";setView("list")}
@@ -1582,7 +1603,10 @@ function loadMaps(){
   if(mapGate()){askForMap();return}
   realLoad()}
 function realLoad(){
-  loadLeaflet().then(function(){gfsLeafletMaps();try{initMap()}catch(e){try{console.error(e)}catch(_){}mapFail()}}).catch(function(){mapFail()});
+  if(window.google&&google.maps&&google.maps.Map){initMap();return}
+  var s=document.createElement("script");
+  s.src="https://maps.googleapis.com/maps/api/js?key="+MAPS_KEY+"&v=weekly&loading=async&callback=__gfsAtlasMapReady";
+  s.async=true;s.onerror=function(){mapFail()};document.head.appendChild(s);
   setTimeout(function(){if(!MAP.ready)mapFail()},15000);
 }
 function initMap(){
@@ -2044,110 +2068,6 @@ VIDX={list:VALL,redraw:function(){if(LAYER)LAYER.draw()},on:function(){return on
   near:function(la,lo,km){return placed().map(function(v){return [dist({la:la,lo:lo},v),v]}).filter(function(p){return p[0]<km}).sort(function(a,b){return a[0]-b[0]}).map(function(p){return p[1]})}};
 })();
 
-/* ---------- map engine: Leaflet with open map tiles (v79) ----------
-   The atlas map code was written for Google Maps. Chris wants no Google Maps API on the public atlas, so this installs a small
-   stand-in for the part of google.maps the atlas uses (Map, OverlayView, Polygon, LatLng, LatLngBounds, events, controls),
-   built on Leaflet. The map code above and in spheres.js and pinedit.js runs on it unchanged.
-   Base maps: Satellite = Esri World Imagery with Esri place labels; Terrain = OpenTopoMap; Map = OpenStreetMap. */
-function gfsLeafletMaps(){
-  if(window.google&&google.maps&&google.maps.__leaflet)return;
-  var L=window.L;
-  function LL(a,b){if(!(this instanceof LL))return new LL(a,b);if(a&&typeof a==="object"){b=typeof a.lng==="function"?a.lng():a.lng;a=typeof a.lat==="function"?a.lat():a.lat}this._a=+a;this._b=+b}
-  LL.prototype.lat=function(){return this._a};LL.prototype.lng=function(){return this._b};LL.prototype.toJSON=function(){return {lat:this._a,lng:this._b}};
-  function toL(p){return p instanceof LL?L.latLng(p._a,p._b):L.latLng(typeof p.lat==="function"?p.lat():p.lat,typeof p.lng==="function"?p.lng():p.lng)}
-  function fromL(l){return new LL(l.lat,l.lng)}
-  function Bounds(){this.b=null}
-  Bounds.prototype.extend=function(p){var l=toL(p);if(this.b)this.b.extend(l);else this.b=L.latLngBounds(l,l);return this};
-  Bounds.prototype.getNorthEast=function(){return fromL(this.b.getNorthEast())};Bounds.prototype.getSouthWest=function(){return fromL(this.b.getSouthWest())};
-  Bounds.prototype.getCenter=function(){return fromL(this.b.getCenter())};Bounds.prototype.isEmpty=function(){return !this.b};
-  Bounds.prototype.contains=function(p){return !!this.b&&this.b.contains(toL(p))};
-  function wrapB(lb){var b=new Bounds();b.b=lb;return b}
-  var EV={zoom_changed:"zoomend",idle:"moveend",click:"click",bounds_changed:"move",center_changed:"move",dragstart:"dragstart",dragend:"dragend"};
-  function wrapE(e){var o={};if(e&&e.latlng)o.latLng=fromL(e.latlng);o.domEvent=e&&e.originalEvent;return o}
-  var POS={RIGHT_BOTTOM:"bottomright",BOTTOM_RIGHT:"bottomright",LEFT_BOTTOM:"bottomleft",BOTTOM_LEFT:"bottomleft",RIGHT_TOP:"topright",TOP_RIGHT:"topright",LEFT_TOP:"topleft",TOP_LEFT:"topleft",BOTTOM_CENTER:"bottomcenter",TOP_CENTER:"topright"};
-  var BASE={
-    hybrid:{label:"Satellite",layers:function(){return [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:19,maxZoom:20,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"}),
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:19,maxZoom:20,pane:"gfslabels"})]}},
-    terrain:{label:"Terrain",layers:function(){return [L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{subdomains:"abc",maxNativeZoom:17,maxZoom:20,attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, SRTM · style &copy; <a href=\"https://opentopomap.org\">OpenTopoMap</a> (CC-BY-SA)"})]}},
-    roadmap:{label:"Map",layers:function(){return [L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxNativeZoom:19,maxZoom:20,attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"})]}}};
-  function Map(el,o){o=o||{};var self=this;
-    var m=this.L=L.map(el,{center:toL(o.center||{lat:0,lng:0}),zoom:o.zoom||3,minZoom:o.minZoom||2,maxZoom:o.maxZoom||20,zoomControl:false,attributionControl:true,worldCopyJump:true,
-      tap:false,preferCanvas:false,zoomSnap:1,wheelPxPerZoomLevel:90});
-    m.attributionControl.setPrefix(false);
-    m.createPane("gfslabels").style.zIndex=250;m.getPane("gfslabels").style.pointerEvents="none";
-    m.createPane("gfsov").style.zIndex=640;m.createPane("gfstop").style.zIndex=660;
-    this.overlays=[];this._base=null;this._baseLayers=[];
-    this.controls={};Object.keys(POS).forEach(function(k){var pos=POS[k];self.controls[k]={push:function(node){self._ctl(pos,node)}}});
-    if(o.zoomControl!==false)L.control.zoom({position:"bottomright"}).addTo(m);
-    var ids=(o.mapTypeControlOptions&&o.mapTypeControlOptions.mapTypeIds)||["hybrid","terrain","roadmap"];
-    this.setMapTypeId(o.mapTypeId&&BASE[o.mapTypeId]?o.mapTypeId:"hybrid");
-    if(o.mapTypeControl!==false){var bar=document.createElement("div");bar.className="gfs-mtype";bar.setAttribute("role","group");bar.setAttribute("aria-label","Base map");
-      ids.forEach(function(id){if(!BASE[id])return;var b=document.createElement("button");b.type="button";b.textContent=BASE[id].label;b.setAttribute("data-mt",id);bar.appendChild(b)});
-      bar.addEventListener("click",function(e){var b=e.target.closest("[data-mt]");if(b)self.setMapTypeId(b.getAttribute("data-mt"))});
-      this._mtbar=bar;this._ctl("bottomcenter",bar);this._paintMT()}
-    function redrawAll(){self.overlays.slice().forEach(function(ov){try{ov.draw()}catch(e){}})}
-    m.on("zoomend viewreset resize",redrawAll);
-    m.on("resize",function(){var pf=self._pendingFit;if(pf){var sz=m.getSize();if(sz.x&&sz.y)self.fitBounds(pf[0],pf[1])}});
-    setTimeout(function(){m.fire("moveend")},0)}   /* Google fires idle once the map is up; listeners added right after creation expect it */
-  Map.prototype._ctl=function(pos,node){var m=this.L,c;
-    if(pos==="bottomcenter"){var host=m.getContainer().querySelector(".gfs-bc");if(!host){host=document.createElement("div");host.className="gfs-bc leaflet-bottom";m.getContainer().querySelector(".leaflet-control-container").appendChild(host)}
-      node.classList.add("leaflet-control");host.appendChild(node);L.DomEvent.disableClickPropagation(node);return}
-    c=L.control({position:pos});c.onAdd=function(){L.DomEvent.disableClickPropagation(node);return node};c.addTo(m)};
-  Map.prototype.setMapTypeId=function(id){var m=this.L;if(!BASE[id]||this._base===id)return;this._baseLayers.forEach(function(l){m.removeLayer(l)});
-    this._baseLayers=BASE[id].layers();this._baseLayers.forEach(function(l){l.addTo(m)});this._base=id;this._paintMT();try{store.set("gfsAtlasBase",id)}catch(e){}};
-  Map.prototype.getMapTypeId=function(){return this._base};
-  Map.prototype._paintMT=function(){var id=this._base;if(this._mtbar)Array.prototype.forEach.call(this._mtbar.children,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mt")===id))})};
-  Map.prototype.getZoom=function(){return this.L.getZoom()};
-  Map.prototype.setZoom=function(z){this.L.setZoom(Math.round(z),{animate:false})};
-  Map.prototype.getCenter=function(){return fromL(this.L.getCenter())};
-  Map.prototype.setCenter=function(c){this.L.setView(toL(c),this.L.getZoom(),{animate:false})};
-  Map.prototype.panTo=function(c){this.L.setView(toL(c),this.L.getZoom(),{animate:false})};   /* instant, so a setZoom right after keeps this center (as on Google) */
-  Map.prototype.panBy=function(x,y){this.L.panBy([x,y],{animate:false})};
-  Map.prototype.getBounds=function(){return wrapB(this.L.getBounds())};
-  Map.prototype.getDiv=function(){return this.L.getContainer()};
-  Map.prototype.fitBounds=function(b,pad){if(!b||!b.b)return;var sz=this.L.getSize();if(!sz.x||!sz.y){this._pendingFit=[b,pad];return}this._pendingFit=null;var o={animate:false};
-    if(typeof pad==="number")o.padding=[pad,pad];else if(pad)o={animate:false,paddingTopLeft:[pad.left||0,pad.top||0],paddingBottomRight:[pad.right||0,pad.bottom||0]};
-    var lb=b.b;if(lb.getNorthEast().equals(lb.getSouthWest())){this.L.setView(lb.getCenter(),Math.min(this.L.getMaxZoom(),17),{animate:false});return}
-    this.L.fitBounds(lb,o)};
-  Map.prototype.addListener=function(name,fn){var t=EV[name]||name,h=function(e){fn(wrapE(e))};this.L.on(t,h);var m=this.L;return {remove:function(){m.off(t,h)}}};
-  Map.prototype.setOptions=function(){};
-  /* OverlayView: a div in one of our panes; draw() places things in layer pixels, like Google's div pixels */
-  function OverlayView(){}
-  OverlayView.prototype.setMap=function(map){var self=this;
-    if(this._map&&this._map!==map){this.onRemove&&this.onRemove();var i=this._map.overlays.indexOf(this);if(i>=0)this._map.overlays.splice(i,1);this._map=null}
-    if(map&&!this._map){this._map=map;map.overlays.push(this);this.onAdd&&this.onAdd();setTimeout(function(){if(self._map)self.draw()},0)}};
-  OverlayView.prototype.getMap=function(){return this._map||null};
-  OverlayView.prototype.getPanes=function(){var m=this._map.L,top=m.getPane("gfstop"),low=m.getPane("gfsov");low.style.pointerEvents="none";
-    return {overlayMouseTarget:top,overlayLayer:low,floatPane:top,markerLayer:top,overlayImage:top}};
-  OverlayView.prototype.getProjection=function(){var m=this._map&&this._map.L;if(!m)return null;
-    return {fromLatLngToDivPixel:function(p){var q=m.latLngToLayerPoint(toL(p));return {x:q.x,y:q.y}},
-            fromDivPixelToLatLng:function(pt){return fromL(m.layerPointToLatLng(L.point(pt.x,pt.y)))},
-            fromLatLngToContainerPixel:function(p){var q=m.latLngToContainerPoint(toL(p));return {x:q.x,y:q.y}}}};
-  OverlayView.prototype.draw=function(){};
-  OverlayView.preventMapHitsAndGesturesFrom=function(el){L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el);el.classList.add("leaflet-zoom-hide")};
-  function Polygon(o){o=o||{};this.o={};this.poly=null;this._ls=[];this.setOptions(o);if(o.map)this.setMap(o.map)}
-  Polygon.prototype._style=function(){var o=this.o;return {color:o.strokeColor,opacity:o.strokeOpacity==null?1:o.strokeOpacity,weight:o.strokeWeight==null?2:o.strokeWeight,fillColor:o.fillColor,fillOpacity:o.fillOpacity==null?.2:o.fillOpacity}};
-  Polygon.prototype.setOptions=function(o){var self=this;Object.keys(o).forEach(function(k){if(k!=="map")self.o[k]=o[k]});
-    if(this.poly){this.poly.setStyle(this._style());if(o.zIndex!=null){if(o.zIndex>2)this.poly.bringToFront();else this.poly.bringToBack()}}};
-  Polygon.prototype.setMap=function(map){var self=this;
-    if(!map){if(this.poly&&this._map)this._map.L.removeLayer(this.poly);this._map=null;return}
-    if(!this.poly){var p=this.o.paths||[],rings=(p.length&&!Array.isArray(p[0]))?[p]:p;
-      this.poly=L.polygon(rings.map(function(r){return r.map(toL)}),Object.assign({interactive:this.o.clickable!==false},this._style()));
-      this._ls.forEach(function(x){self.poly.on(x[0],x[1])})}
-    this._map=map;this.poly.addTo(map.L)};
-  Polygon.prototype.addListener=function(name,fn){var t=EV[name]||name,h=function(e){L.DomEvent.stop(e);fn(wrapE(e))};this._ls.push([t,h]);if(this.poly)this.poly.on(t,h);return {remove:function(){}}};
-  var event={addListener:function(o,n,f){return o.addListener(n,f)},
-    addListenerOnce:function(o,n,f){if(o.L){var t=EV[n]||n;o.L.once(t,function(e){f(wrapE(e))})}},
-    trigger:function(o,n){if(n==="resize"&&o.L){o.L.invalidateSize({pan:false});var pf=o._pendingFit;if(pf){var sz=o.L.getSize();if(sz.x&&sz.y)o.fitBounds(pf[0],pf[1])}}}};   /* a fit asked for while the map was hidden (phone list view) runs once it has a size */
-  window.google=window.google||{};
-  google.maps={__leaflet:true,Map:Map,OverlayView:OverlayView,Polygon:Polygon,LatLng:LL,LatLngBounds:Bounds,Point:function(x,y){this.x=x;this.y=y},event:event,
-    ControlPosition:(function(){var o={};Object.keys(POS).forEach(function(k){o[k]=k});return o})(),MapTypeControlStyle:{HORIZONTAL_BAR:1,DROPDOWN_MENU:2,DEFAULT:0}};
-}
-function loadLeaflet(){return new Promise(function(ok,no){
-  if(window.L&&L.map){ok();return}
-  if(!document.querySelector('link[data-gfsleaflet]')){var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";l.setAttribute("data-gfsleaflet","1");document.head.appendChild(l)}
-  var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";s.async=true;s.onload=function(){ok()};s.onerror=function(){no(new Error("leaflet"))};document.head.appendChild(s)})}
-
 /* ---------- edit mode (?atlasedit or #edit in the address): move 3D model, 360° photo and panorama pins ----------
    Drag a handle, or press Move in the list and click the map. Moves wait in this browser until you press Confirm,
    which writes them to the atlas_pin columns of the Master Outcrop Database v3 sheet (Models, Spheres, Panoramas)
@@ -2163,11 +2083,16 @@ function done(x){return !!x.conf&&!mine.hasOwnProperty(x.key)}
 var hideDone=store.get("gfsAtlasPinHideDone2")==="1";   /* off by default: done pins stay on the map in green, so everyone editing sees what's covered */
 var VK="gfsAtlasPinView",pv={},VWS={};try{pv=JSON.parse(store.get(VK)||"{}")||{}}catch(e){pv={}}   /* starting views of 360° photos and panoramas: pending, and as the sheet has them */
 /* status for the color system: td to do, wt waiting to confirm, dn done (in the sheet), hd hidden */
-function st(x){if(x.key in mine||x.key in ph||x.key in pv||x.key in pn)return "wt";if(HID[x.key])return "hd";if(x.conf||VWS[x.key])return "dn";return "td"}
+function st(x){if(x.key in mine||x.key in ph||x.key in pv||x.key in pn||x.key in pt)return "wt";if(HID[x.key])return "hd";if(x.conf||VWS[x.key])return "dn";return "td"}
 var STL={td:"Not done",wt:"Not saved: press Confirm",dn:"Done",hd:"Done: hidden"};
 var NK="gfsAtlasPinName",pn={},NMS={};try{pn=JSON.parse(store.get(NK)||"{}")||{}}catch(e){pn={}}   /* model names: pending, and as the sheet has them (Models atlas_name) */
 function setName(x,n){x.t=n;x.o.n=n}
-function pend(){return Object.keys(mine).length+Object.keys(ph).length+Object.keys(pv).length+Object.keys(pn).length}
+/* v83: public text. Experts rewrite the description (and, for 3D models, "why it matters") here; it goes to the sheet's atlas_text / atlas_why on Confirm
+   (every change is logged in Atlas_Text_Log) and to the public atlas on Publish. Pending texts wait in this browser like moves. */
+var TK="gfsAtlasPinText",pt={},TXS={};try{pt=JSON.parse(store.get(TK)||"{}")||{}}catch(e){pt={}}
+function curText(x){var w=x.c==="m"?((D.why||{})[String(x.id)]||""):"";return {d:(x.c==="m"?x.o.hs:x.o.cap)||"",w:w}}
+function applyText(x,t){if(!x.tx0)x.tx0=curText(x);var o=t||x.tx0;if(x.c==="m"){x.o.hs=o.d;if(o.w){D.why=D.why||{};D.why[String(x.id)]=o.w}}else x.o.cap=o.d}
+function pend(){return Object.keys(mine).length+Object.keys(ph).length+Object.keys(pv).length+Object.keys(pn).length+Object.keys(pt).length}
 function isHid(x){return ph[x.key]?ph[x.key].hide:!!HID[x.key]}
 var SK="gfsAtlasPinSheet",SH={};try{SH=JSON.parse(store.get(SK)||"{}")||{}}catch(e){SH={}}
 if(!SH.url&&D.pinSheet)SH.url=D.pinSheet;
@@ -2176,7 +2101,7 @@ function linked(){return !!(SH.url&&SH.key)}
 function items(){if(ALL)return ALL;ALL=SITES.filter(function(s){return !s.grp}).map(function(s){return {key:"m:"+s.id,c:"m",id:String(s.id),t:s.n,sub:(s.R&&(s.R.short||s.R.label))||"",o:s}});
   if(SPHX)SPHX.list.forEach(function(p){var c=p.k?"p":"s";ALL.push({key:c+":"+p.id,c:c,id:p.id,t:p.t,sub:p.r||"",o:p})});
   if(VIDX)VIDX.list.forEach(function(v){ALL.push({key:"v:"+v.id,c:"v",id:v.id,t:v.t,sub:((D.vch||{})[v.ch]||{}).name||"",o:v})});
-  ALL.forEach(function(x){x.home=[x.o.la,x.o.lo];x.vw0=x.o.vw||null;x.t0=x.t;if(x.key in pn&&pn[x.key])setName(x,pn[x.key]);var m=mine[x.key];if(m){x.o.la=m[0];x.o.lo=m[1]}if(x.key in pv)x.o.vw=pv[x.key]});return ALL}
+  ALL.forEach(function(x){x.home=[x.o.la,x.o.lo];x.vw0=x.o.vw||null;x.t0=x.t;if(x.key in pn&&pn[x.key])setName(x,pn[x.key]);var m=mine[x.key];if(m){x.o.la=m[0];x.o.lo=m[1]}if(x.key in pv)x.o.vw=pv[x.key];if(x.key in pt)applyText(x,pt[x.key])});return ALL}
 /* the type checkboxes switch the real map layers too; the visitor's own layer settings are put back when edit mode closes */
 var LK=["gfsAtlasLyrModels","gfsAtlas360","gfsAtlasPanos","gfsAtlasLyrVideos"],LKV=LK.map(function(k){return store.get(k)});
 function restoreLayers(){LK.forEach(function(k,i){if(LKV[i]==null){try{localStorage.removeItem(k)}catch(e){}}else store.set(k,LKV[i])})}
@@ -2222,25 +2147,63 @@ function loadSheet(){if(!linked())return;$("[data-pesheet]",box).textContent="Re
     NMS={};Object.keys(j.names||{}).forEach(function(g){Object.keys(j.names[g]).forEach(function(id){NMS[GC[g]+":"+id]=j.names[g][id]})});
     items().forEach(function(x){if(!(x.key in pn)&&NMS[x.key])setName(x,NMS[x.key])});
     VWS={};Object.keys(j.views||{}).forEach(function(g){Object.keys(j.views[g]).forEach(function(id){VWS[GC[g]+":"+id]=j.views[g][id]})});
+    TXS={};Object.keys(j.texts||{}).forEach(function(g){Object.keys(j.texts[g]).forEach(function(id){TXS[GC[g]+":"+id]=j.texts[g][id]})});
+    items().forEach(function(x){if(!(x.key in pt)&&TXS[x.key]){var t=TXS[x.key],c=curText(x);applyText(x,{d:t.d||c.d,w:t.w||c.w})}});
     canHide=!!j.hidden;HID={};Object.keys(j.hidden||{}).forEach(function(g){Object.keys(j.hidden[g]).forEach(function(id){HID[GC[g]+":"+id]=j.hidden[g][id]})});
     items().forEach(function(x){var c=CONF[x.key];x.conf=c||null;x.conf0=!!c;if(!(x.key in pv)&&VWS[x.key])x.o.vw=VWS[x.key];if(c&&!mine[x.key]){x.o.la=c[0];x.o.lo=c[1]}});
     $("[data-pesheet]",box).textContent="Connected to Master Outcrop Database v3 · "+Object.keys(CONF).length+(Object.keys(CONF).length===1?" pin":" pins")+" done, "+Object.keys(HID).length+" hidden";redraw();paint()})
   .catch(function(){$("[data-pesheet]",box).textContent="Could not reach the sheet. Check the web app URL."})}
 function confirmMoves(){var ks=Object.keys(mine);if(!pend()||busy)return;
   if(Object.keys(ph).length&&!canHide){toast("Update the sheet script first: hides need the new version (see atlas-pins.gs)");return}if(!linked()){toast("Connect the sheet first");showConnect(true);return}
-  busy=true;paint();var moves=ks.map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),la:mine[k]?mine[k][0]:null,lo:mine[k]?mine[k][1]:null}}).concat(Object.keys(ph).map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),hide:ph[k].hide,note:ph[k].note||""}})).concat(Object.keys(pv).map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),view:pv[k]}})).concat(Object.keys(pn).map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),name:pn[k]||null}}));
+  busy=true;paint();var moves=ks.map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),la:mine[k]?mine[k][0]:null,lo:mine[k]?mine[k][1]:null}}).concat(Object.keys(ph).map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),hide:ph[k].hide,note:ph[k].note||""}})).concat(Object.keys(pv).map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),view:pv[k]}})).concat(Object.keys(pn).map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),name:pn[k]||null}})).concat(Object.keys(pt).map(function(k){return {g:GRP[k.charAt(0)],id:k.slice(2),text:pt[k]||null}}));
   fetch(SH.url,{method:"POST",body:JSON.stringify({key:SH.key,who:"Chris · atlas edit mode",moves:moves})}).then(function(r){return r.json()}).then(function(j){busy=false;
     if(!j.ok){toast(j.error==="key"?"The sheet refused the key":"The sheet returned an error");paint();return}
-    (j.saved||[]).forEach(function(s){if(s.indexOf("name|")===0){s=s.slice(5);var kn=GC[s.slice(0,s.indexOf(":"))]+":"+s.slice(s.indexOf(":")+1);if(kn in pn){if(pn[kn])NMS[kn]=pn[kn];else delete NMS[kn];delete pn[kn]}return}
+    (j.saved||[]).forEach(function(s){if(s.indexOf("text|")===0){s=s.slice(5);var kt=GC[s.slice(0,s.indexOf(":"))]+":"+s.slice(s.indexOf(":")+1);if(kt in pt){if(pt[kt])TXS[kt]=pt[kt];else delete TXS[kt];delete pt[kt]}return}
+      if(s.indexOf("name|")===0){s=s.slice(5);var kn=GC[s.slice(0,s.indexOf(":"))]+":"+s.slice(s.indexOf(":")+1);if(kn in pn){if(pn[kn])NMS[kn]=pn[kn];else delete NMS[kn];delete pn[kn]}return}
       var hv=s.indexOf("view|")===0;if(hv){s=s.slice(5);var kv=GC[s.slice(0,s.indexOf(":"))]+":"+s.slice(s.indexOf(":")+1);if(kv in pv){if(pv[kv])VWS[kv]=pv[kv];else delete VWS[kv];delete pv[kv]}return}
       var hd=s.indexOf("hide|")===0;if(hd)s=s.slice(5);var g=s.slice(0,s.indexOf(":")),id=s.slice(s.indexOf(":")+1),k=GC[g]+":"+id,x=byKey(k);
       if(hd){if(ph[k]){if(ph[k].hide)HID[k]=(ph[k].note?ph[k].note+" · ":"")+j.at;else delete HID[k];delete ph[k]}return}
       if(!(k in mine))return;if(mine[k]){CONF[k]=[mine[k][0],mine[k][1],j.at];if(x)x.conf=CONF[k]}else{delete CONF[k];if(x){x.conf=null;x.o.la=x.home[0];x.o.lo=x.home[1]}}delete mine[k]});
-    store.set(KEY,JSON.stringify(mine));store.set(HK,JSON.stringify(ph));store.set(VK,JSON.stringify(pv));store.set(NK,JSON.stringify(pn));HIST.forEach(function(h){h.sent=true});
+    store.set(KEY,JSON.stringify(mine));store.set(HK,JSON.stringify(ph));store.set(VK,JSON.stringify(pv));store.set(NK,JSON.stringify(pn));store.set(TK,JSON.stringify(pt));HIST.forEach(function(h){h.sent=true});
     toast((j.saved||[]).length+" saved to the sheet"+((j.missing||[]).length?" · "+j.missing.length+" not found there":""));redraw();paint()})
   .catch(function(){busy=false;toast("Could not reach the sheet");paint()})}
 function showConnect(on){var f=$("[data-pecon]",box);f.hidden=!on;if(on){$("[data-peurl]",box).value=SH.url||"";$("[data-pekey]",box).value=""}}
 function exportJSON(){var out={models:{},spheres:{},panos:{}};items().forEach(function(x){if(mine[x.key])out[GRP[x.c]][x.id]=[x.o.la,x.o.lo]});return JSON.stringify(out,null,1)}
+/* text editor with dictation (v83) */
+var REC=window.SpeechRecognition||window.webkitSpeechRecognition,recOn=null;
+function words(s){return (String(s).trim().match(/\S+/g)||[]).length}
+function textEditor(x){var old=document.querySelector(".petxt");if(old)old.remove();var c=curText(x),m=x.c==="m";
+  var ov=document.createElement("div");ov.className="petxt";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Public text for "+x.t);
+  function fld(k,lab,val,hint){return '<label class="petf"><span class="petl">'+lab+'<button type="button" class="pemic" data-pemic="'+k+'" aria-label="Dictate into '+lab+'" title="Dictate">'+MIC+'</button><em data-pewc="'+k+'"></em></span><textarea data-petx="'+k+'" rows="'+(k==="d"?8:4)+'">'+esc(val)+'</textarea><small>'+hint+'</small></label>'}
+  ov.innerHTML='<div class="petbox"><p class="peth">'+esc(KIND[x.c])+' · <b>'+esc(x.t)+'</b></p>'+
+    fld("d",m?"Description":"Caption",c.d,m?"90 to 140 words: why it is known, what you see here, why it matters underground, how we use it on a course. Plain words; no capture details.":"40 to 70 words: what you are looking at, and why it matters.")+
+    (m?fld("w","Why it matters",c.w,"One or two sentences for someone working the subsurface."):"")+
+    '<p class="petn">Saved to this browser until you press Confirm; then it goes to the sheet (old text is kept in Atlas_Text_Log) and goes public when Chris publishes.</p>'+
+    '<div class="petb"><button type="button" class="mbtn" data-petsave>Save</button><button type="button" class="mbtn ghost" data-petcancel>Cancel</button>'+(x.key in pt||TXS[x.key]?'<button type="button" class="linkbtn" data-petreset>Back to the built text</button>':'')+'</div></div>';
+  (document.getElementById("gfs-atlas")||document.body).appendChild(ov);
+  var T=function(k){return ov.querySelector('[data-petx="'+k+'"]')};
+  function wc(){["d","w"].forEach(function(k){var a=T(k),e=ov.querySelector('[data-pewc="'+k+'"]');if(a&&e)e.textContent=words(a.value)+" words"})}wc();
+  ov.addEventListener("input",wc);T("d").focus();
+  function close(){stopRec();ov.remove()}
+  ov.addEventListener("click",function(e){var b;
+    if(e.target===ov||e.target.closest("[data-petcancel]")){close();return}
+    if((b=e.target.closest("[data-pemic]"))){dictate(T(b.getAttribute("data-pemic")),b);return}
+    if(e.target.closest("[data-petreset]")){pt[x.key]=null;applyText(x,null);store.set(TK,JSON.stringify(pt));close();paint();toast("Back to the built text: press Confirm to save");return}
+    if(e.target.closest("[data-petsave]")){var n={d:T("d").value.trim(),w:m?T("w").value.trim():""};
+      if(n.d===c.d&&n.w===c.w){close();return}
+      pt[x.key]=n;applyText(x,n);store.set(TK,JSON.stringify(pt));hot=x.key;close();paint();if(typeof select==="function"&&x.c==="m"&&state.sel===x.id)select(x.id,"edit");toast("Text saved here: press Confirm to send it to the sheet")}});
+  ov.addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();close()}})}
+var MIC='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function stopRec(){if(recOn){try{recOn.r.stop()}catch(e){}recOn.b.classList.remove("on");recOn=null}}
+function dictate(ta,btn){if(!ta)return;if(recOn){var same=recOn.b===btn;stopRec();if(same)return}
+  if(!REC){toast(/Mac/.test(navigator.platform)?"This browser can't dictate here. Use the Mac's own dictation: press Fn (Globe) twice.":"This browser can't dictate here. Use Windows dictation: press Windows key + H, or use Chrome or Edge.");ta.focus();return}
+  var r=new REC();r.lang="en-US";r.continuous=true;r.interimResults=true;var start=ta.selectionStart==null?ta.value.length:ta.selectionStart,before=ta.value.slice(0,start),after=ta.value.slice(ta.selectionEnd==null?start:ta.selectionEnd),fin="";
+  if(before&&!/\s$/.test(before))before+=" ";
+  r.onresult=function(ev){var interim="";for(var i=ev.resultIndex;i<ev.results.length;i++){var t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t;else interim+=t}
+    var txt=(fin+interim).replace(/^\s+/,"");if(txt&&!/^[a-z]/.test(before.slice(-2).trim()))txt=txt.charAt(0).toUpperCase()+txt.slice(1);ta.value=before+txt+after;ta.dispatchEvent(new Event("input",{bubbles:true}))};
+  r.onerror=function(ev){stopRec();toast(ev.error==="not-allowed"?"Allow the microphone for this site to dictate":"Dictation stopped ("+ev.error+")")};
+  r.onend=function(){if(recOn&&recOn.r===r)stopRec()};
+  try{r.start();recOn={r:r,b:btn};btn.classList.add("on");toast("Listening… press the microphone again to stop")}catch(e){toast("Dictation could not start")}}
 /* handles: one small ring per item, never clustered, shown from zoom 9 so they can be told apart */
 function initOV(){var g=google.maps,map=MAP.map;
   function H(){this.div=null}H.prototype=new g.OverlayView();
@@ -2264,8 +2227,8 @@ function initOV(){var g=google.maps,map=MAP.map;
 function view(x){if(x.c==="v"){if(VIDX)VIDX.open(x.id,"edit");return}if(!SPHX)return;if(x.c==="m"){if(x.o.su||x.o.gv)SPHX.openModel(x.o,"edit");else toast("No public 3D viewer for this model")}else SPHX.open(x.id)}
 function zoomNote(){}
 var box=document.createElement("div");box.className="pedit";box.setAttribute("data-pedit","");
-box.innerHTML='<div class="veh"><b>Move pins</b><span data-pecount></span><button type="button" class="pemin" data-pemin aria-label="Fold the panel" title="Fold or open the panel"></button></div><div class="pebody">'+
-  '<details class="pehelp"><summary>How it works</summary><p class="vehelp">Drag a ring, or press Move and click the map. Only unfinished items show; zoomed out they are small dots so you can see where work is left. Click a ring to open the item; drag it to move. Red rings are 3D models, blue are 360° photos, dark red are panoramas, black are videos; green = done (saved in the sheet), yellow = not done. Changes stay yellow until you press Confirm. The person icon (bottom left) opens Street View. <b>OK here</b> records a pin that is already right. Videos not on the map are listed first: press View to watch one, then Place. In a 360° photo or panorama, turn and zoom to the view you want and press <b>Set as starting view</b>. <b>Hide</b> takes an item off the public atlas (duplicates etc.); nothing is deleted. Changes wait here until you press <b>Confirm</b>, which writes them to Master Outcrop Database v3; the next atlas build picks them up.</p></details>'+
+box.innerHTML='<div class="veh"><b>Edit the atlas</b><span data-pecount></span><button type="button" class="pemin" data-pemin aria-label="Fold the panel" title="Fold or open the panel"></button></div><div class="pebody">'+
+  '<details class="pehelp"><summary>How it works</summary><p class="vehelp"><b>Text</b> rewrites what visitors read about a 3D model, 360° photo or panorama. Press the microphone to dictate (Chrome, Edge or Safari). Find an item with the search box, press Text, write or dictate, Save, then Confirm. Chris publishes it. Drag a ring, or press Move and click the map. Only unfinished items show; zoomed out they are small dots so you can see where work is left. Click a ring to open the item; drag it to move. Red rings are 3D models, blue are 360° photos, dark red are panoramas, black are videos; green = done (saved in the sheet), yellow = not done. Changes stay yellow until you press Confirm. The person icon (bottom left) opens Street View. <b>OK here</b> records a pin that is already right. Videos not on the map are listed first: press View to watch one, then Place. In a 360° photo or panorama, turn and zoom to the view you want and press <b>Set as starting view</b>. <b>Hide</b> takes an item off the public atlas (duplicates etc.); nothing is deleted. Changes wait here until you press <b>Confirm</b>, which writes them to Master Outcrop Database v3; the next atlas build picks them up.</p></details>'+
   '<div class="pesum" data-pesum></div><p class="pezoom" data-pezoom hidden>Zoom in closer to see the rings.</p>'+
   '<div class="petypes">'+["m","s","p","v"].map(function(c){return '<label><input type="checkbox" data-pet="'+c+'" checked/><i class="'+c+'"></i>'+KIND[c]+'s</label>'}).join("")+'</div>'+
   '<label class="pedone"><input type="checkbox" data-pedone'+(hideDone?' checked':'')+'/> Hide what\'s done</label><input type="search" class="peq" data-peq placeholder="Find a pin by name or area" aria-label="Find a pin"/>'+
@@ -2279,10 +2242,11 @@ function paint(scroll){paintUndo();paintPub();var cnt={td:0,wt:0,dn:0,hd:0};item
   var qq=q.toLowerCase(),L=items().filter(function(x){return show[x.c]&&!(hideDone&&(st(x)==="dn"||st(x)==="hd")&&!qq)&&(!qq||(x.t+" "+x.sub).toLowerCase().indexOf(qq)>=0)});
   var dk=function(x){var t=st(x);return t==="dn"||t==="hd"?1:0};
   L.sort(function(a,b){return (mine[b.key]?1:0)-(mine[a.key]?1:0)||dk(a)-dk(b)||(a.o.la==null?0:1)-(b.o.la==null?0:1)||(b.key===hot)-(a.key===hot)||a.t.localeCompare(b.t)});
-  $("[data-pelist]",box).innerHTML=L.slice(0,150).map(function(x){return '<li class="st-'+st(x)+(isHid(x)?' hd':'')+(x.key===hot?' hot':'')+'"><i class="pek '+x.c+'"></i><span><b>'+esc(x.t)+'</b><em class="pest">'+STL[st(x)]+'</em><small>'+esc(KIND[x.c])+(x.sub?' · '+esc(x.sub):'')+(ph[x.key]?(ph[x.key].hide?' · hide waiting to confirm':' · unhide waiting to confirm'):HID[x.key]?' · hidden':'')+(x.key in pn?' · new name waiting to confirm':NMS[x.key]&&NMS[x.key]!==x.t0?' · renamed, was '+esc(x.t0):'')+(x.o.la==null?' · not on the map':'')+((x.key in pv)?(pv[x.key]?' · starting view waiting to confirm':' · view reset waiting to confirm'):VWS[x.key]?' · starting view set':'')+(mine[x.key]?' · waiting to confirm':x.conf?' · done'+(x.conf[2]?' '+esc(String(x.conf[2]).slice(0,10)):''):'')+'</small></span>'+
-    '<span class="peacts"><button type="button" class="linkbtn" data-peview="'+x.key+'">View</button> '+(x.c==="m"?'<button type="button" class="linkbtn" data-pename="'+x.key+'">Rename</button> ':'')+'<button type="button" class="linkbtn" data-pemove="'+x.key+'">'+(x.o.la==null?'Place':'Move')+'</button> '+(x.o.la!=null&&!done(x)&&!mine[x.key]?'<button type="button" class="linkbtn" data-peok="'+x.key+'" title="The pin is already in the right place: record it as done">OK here</button> ':'')+(x.o.la!=null?'<button type="button" class="linkbtn" data-pego="'+x.key+'">Find</button> ':'')+'<button type="button" class="linkbtn" data-pehide="'+x.key+'">'+(isHid(x)?'Unhide':'Hide')+'</button>'+(mine[x.key]?' <button type="button" class="linkbtn" data-peback="'+x.key+'">Undo</button>':x.conf&&linked()?' <button type="button" class="linkbtn" data-peclr="'+x.key+'" title="Remove this pin from the sheet; the next build puts it back at its survey location">Clear</button>':'')+'</span></li>'}).join("")+(L.length>150?'<li><small>'+(L.length-150)+' more: narrow the search</small></li>':'')+(hideDone&&!qq&&(cnt.dn+cnt.hd)?'<li class="pecol"><button type="button" class="linkbtn" data-peshowdone>✓ '+(cnt.dn+cnt.hd)+' done, tucked away. Show them</button></li>':'');
+  $("[data-pelist]",box).innerHTML=L.slice(0,150).map(function(x){return '<li class="st-'+st(x)+(isHid(x)?' hd':'')+(x.key===hot?' hot':'')+'"><i class="pek '+x.c+'"></i><span><b>'+esc(x.t)+'</b><em class="pest">'+STL[st(x)]+'</em><small>'+esc(KIND[x.c])+(x.sub?' · '+esc(x.sub):'')+(ph[x.key]?(ph[x.key].hide?' · hide waiting to confirm':' · unhide waiting to confirm'):HID[x.key]?' · hidden':'')+(x.key in pt?' · new text waiting to confirm':'')+(x.key in pn?' · new name waiting to confirm':NMS[x.key]&&NMS[x.key]!==x.t0?' · renamed, was '+esc(x.t0):'')+(x.o.la==null?' · not on the map':'')+((x.key in pv)?(pv[x.key]?' · starting view waiting to confirm':' · view reset waiting to confirm'):VWS[x.key]?' · starting view set':'')+(mine[x.key]?' · waiting to confirm':x.conf?' · done'+(x.conf[2]?' '+esc(String(x.conf[2]).slice(0,10)):''):'')+'</small></span>'+
+    '<span class="peacts"><button type="button" class="linkbtn" data-peview="'+x.key+'">View</button> '+(x.c==="m"?'<button type="button" class="linkbtn" data-pename="'+x.key+'">Rename</button> ':'')+(x.c!=="v"?'<button type="button" class="linkbtn" data-petext="'+x.key+'">Text</button> ':'')+'<button type="button" class="linkbtn" data-pemove="'+x.key+'">'+(x.o.la==null?'Place':'Move')+'</button> '+(x.o.la!=null&&!done(x)&&!mine[x.key]?'<button type="button" class="linkbtn" data-peok="'+x.key+'" title="The pin is already in the right place: record it as done">OK here</button> ':'')+(x.o.la!=null?'<button type="button" class="linkbtn" data-pego="'+x.key+'">Find</button> ':'')+'<button type="button" class="linkbtn" data-pehide="'+x.key+'">'+(isHid(x)?'Unhide':'Hide')+'</button>'+(mine[x.key]?' <button type="button" class="linkbtn" data-peback="'+x.key+'">Undo</button>':x.conf&&linked()?' <button type="button" class="linkbtn" data-peclr="'+x.key+'" title="Remove this pin from the sheet; the next build puts it back at its survey location">Clear</button>':'')+'</span></li>'}).join("")+(L.length>150?'<li><small>'+(L.length-150)+' more: narrow the search</small></li>':'')+(hideDone&&!qq&&(cnt.dn+cnt.hd)?'<li class="pecol"><button type="button" class="linkbtn" data-peshowdone>✓ '+(cnt.dn+cnt.hd)+' done, tucked away. Show them</button></li>':'');
   if(scroll){var h=$("[data-pelist] li.hot",box);if(h)h.scrollIntoView({block:"nearest"})}}
 box.addEventListener("click",function(e){var t=e.target,b;
+  if((b=t.closest("[data-petext]"))){var tr=byKey(b.getAttribute("data-petext"));if(tr)textEditor(tr);return}
   if((b=t.closest("[data-pename]"))){var r=byKey(b.getAttribute("data-pename"));if(!r)return;var nn=prompt("New public name for this 3D model.\nIt is saved to the Models tab (atlas_name) next to its processed name. Leave empty to go back to the original.",r.t);if(nn===null)return;nn=nn.trim();
     HIST.push({k:r.key,kind:"name",hadN:r.key in pn,ppn:pn[r.key],prevName:NMS[r.key]||null,sent:false});
     var base=NMS[r.key]||r.t0;if(nn===""||nn===r.t0&&!NMS[r.key]){if(NMS[r.key])pn[r.key]=null;else delete pn[r.key];setName(r,r.t0)}else if(nn===base){delete pn[r.key];setName(r,base)}else{pn[r.key]=nn;setName(r,nn)}
