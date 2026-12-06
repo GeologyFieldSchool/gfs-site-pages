@@ -1,9 +1,9 @@
-<!-- Geology Field School — 3D Outcrop Atlas · v85 · 2026-12-05 -->
+<!-- Geology Field School — 3D Outcrop Atlas · v89 · 2026-12-06 -->
 <!-- Built by Workshop/atlas/tools/build_atlas.py from outcrop-catalog.xlsx (198 sites). Paste into the /atlas Code Block. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<div id="gfs-atlas" data-gfs-pasty-version="85" lang="en">
+<div id="gfs-atlas" data-gfs-pasty-version="89" lang="en">
 <style>
 /* style-guide pool (2026-12-03): Signal red for all UI red (the logo image stays Arch red), Navy family as second color, neutrals; opacity per the guide's steps */
 #gfs-atlas{--red:#D00000;--red-t:#D00000;--red-d:#A30000;--red-tint:rgba(208,0,0,.08);--ink:#0B0B0C;--text:#2E3134;--gray:#6B655E;--line:#E4E2DF;--soft:rgba(228,226,223,.4);--white:#FFFFFF;--card:var(--white);--slate:#14213D;--slate-tint:rgba(20,33,61,.08);--green:#0E7A3B;--amber:#500000;--steel:#3E6482;--dk-surface:#141414;--dk-line:#2A2A2D;--dk-text:#EDEBE3;--dk-muted:#A3A3A3;--dk-red-h:#FF4D4D;--dk-slate:#7A9CB8;--r:14px;--sh:0 1px 2px rgba(11,11,12,.06),0 8px 28px rgba(11,11,12,.10);
@@ -1033,6 +1033,15 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
 #gfs-atlas .petn{color:#666;font-size:12.5px;margin:4px 0 12px}
 #gfs-atlas .petb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #gfs-atlas .petb .mbtn{background:#D00000;color:#fff}#gfs-atlas .petb .mbtn.ghost{background:#fff;color:#111;border:1px solid #ccc}
+#gfs-atlas .petf input.petn1{width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;padding:9px 10px;font:inherit;font-weight:600;color:#111;background:#fff}
+#gfs-atlas .petf input.petn1:focus{outline:2px solid #D00000;border-color:transparent}
+/* v87: inline editing in panels (edit mode) */
+#gfs-atlas [data-edn],#gfs-atlas [data-edw],#gfs-atlas [data-edc]{cursor:text;outline:1px dashed rgba(208,0,0,.55);outline-offset:3px;border-radius:2px}
+#gfs-atlas [data-edw]:empty::before,#gfs-atlas [data-edc]:empty::before{content:"Click to add";color:#999;font-style:italic}
+#gfs-atlas .pedi{display:block}
+#gfs-atlas .pedi input,#gfs-atlas .pedi textarea{width:100%;box-sizing:border-box;font:inherit;color:#111;background:#fff;border:1px solid #D00000;border-radius:6px;padding:6px 8px;resize:vertical}
+#gfs-atlas .pedib{display:flex;gap:8px;align-items:center;margin-top:6px}
+#gfs-atlas .pedib .mbtn{height:30px;padding:0 12px;font-size:13px;background:#D00000;color:#fff}#gfs-atlas .pedib .mbtn.ghost{background:#fff;color:#111;border:1px solid #ccc}
 
 </style>
 
@@ -1063,7 +1072,7 @@ html.gfs-atlas-fs,html.gfs-atlas-fs body{overflow:hidden!important}
     <details class="legal"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Flown legally, with care</summary><p>We fly with respect for the land, the people and the rules. Every flight uses a registered aircraft flown by an FAA-licensed pilot, with waivers, permits and military clearance where required. Where rules have since tightened, as in parts of California, our flights came first.</p></details>
     </div>
     <p class="ainote">© Geology Field School. Some notes and data are AI (or SI, if you're into that) contributions and could be wrong. Our team will get around to verifying all of them; <button type="button" class="linkbtn" data-gfs-form="interest" data-gfs-course="Atlas feedback">send us a note</button> if you have feedback.</p>
-    <!-- 3D Outcrop Atlas v85 · 2026-12-05 -->
+    <!-- 3D Outcrop Atlas v89 · 2026-12-06 -->
   </div>
   </div>
 
@@ -1503,11 +1512,11 @@ function select(id,fromList){
   var factsH=facts.length?'<div class="sec"><h3>Key facts</h3><dl class="facts">'+facts.map(function(f){return '<dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd>'}).join("")+'</dl></div>':"";
   var refsH=s.x?"":s.rf&&s.rf.length?'<details class="tech"><summary>Further reading</summary><ul class="refs">'+s.rf.slice(0,3).map(function(r){var t=Array.isArray(r)?r[0]:r,u=Array.isArray(r)?r[1]:"";return '<li>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t))+(Array.isArray(r)&&r[3]?' <span class="free">free to read</span>':'')+'</li>'}).join("")+'</ul></details>':"";
   $("[data-dscroll]").innerHTML='<div class="hero" data-hero><img alt="Satellite view of '+esc(s.n)+'" src="'+thumb(s,800,450)+'"/>'+(s.p4&&!s.su?'<span class="tag">Full-resolution 3D model</span>':s.sk?'<span class="tag">3D model available</span>':s.k?'<span class="tag">Drone-mapped</span>':'')+'<span class="credit">Imagery: Esri, Maxar, Earthstar Geographics</span></div>'+
-    '<div class="dbody" style="--c:'+colorOf(s)+'"><h2>'+esc(s.n)+'</h2>'+(s.s?'<p class="dsub">'+esc(s.s)+'</p>':'')+'<p class="dmeta"><span class="sw"></span>'+(topicOf(s)?esc(D.topics[topicOf(s)])+' · ':'')+esc(s.R.label)+(meta.length?" · "+esc(meta.join(" · ")):"")+'</p>'+
+    '<div class="dbody" style="--c:'+colorOf(s)+'"><h2'+(EDITPG&&!s.grp?' data-edn="m:'+esc(s.id)+'" title="Click to rename"':'')+'>'+esc(s.n)+'</h2>'+(s.s?'<p class="dsub">'+esc(s.s)+'</p>':'')+'<p class="dmeta"><span class="sw"></span>'+(topicOf(s)?esc(D.topics[topicOf(s)])+' · ':'')+esc(s.R.label)+(meta.length?" · "+esc(meta.join(" · ")):"")+'</p>'+
     '<div class="acts">'+acts+'</div>'+(SPHX?(function(){var nv=SPHX.near(s.la,s.lo,3),np=nv.filter(function(p){return p.k}).length;return sphStrip(nv,!np?"360° photos here":np===nv.length?"Panoramas here":"360° photos and panoramas here")})():"")+(VIDX?(function(){var vv=VIDX.near(s.la,s.lo,3).filter(function(v){return v.id!==s.yt});if(!vv.length)return "";
       return '<div class="vstrip"><h4>Videos here</h4><ul>'+vv.slice(0,6).map(function(v){return '<li><button type="button" data-vidopen="'+v.id+'"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg"/><i></i></span><span><b>'+esc(v.t)+'</b><small>'+esc((D.vch[v.ch]||{}).name||"")+'</small></span></button></li>'}).join("")+'</ul></div>'})():"")+(s.su?'<details class="mnote hov"><summary>About these 3D models</summary><p>The 3D Outcrop Atlas shows only the models we have decimated and published on Sketchfab so far, not every outcrop we have: use it as a reference and for spatial orientation. These are decimated meshes, lighter and lower resolution than our original drone data, which is what we use on our courses. Full-resolution datasets are available to license or purchase: <button type="button" class="linkbtn" data-gfs-form="license" data-gfs-site="'+esc(s.n)+'" data-gfs-course="Dataset license: '+esc(s.n)+'">ask us</button>. To get the most from the data with interpretation tools at your own workstation, we recommend <a href="https://www.vrgeoscience.com/vrgs-overview" target="_blank" rel="noopener">VRGS</a>.</p></details>':'')+note+
     (s.hs?'<div class="sec"><h3>What you are looking at</h3><p>'+esc(s.hs)+'</p></div>':'')+tscale(s.ta)+
-    ((D.why||{})[String(s.id)]?'<div class="sec"><h3>Why it matters</h3><p>'+esc(D.why[String(s.id)])+'</p></div>':'')+
+    ((D.why||{})[String(s.id)]||(EDITPG&&!s.grp)?'<div class="sec"><h3>Why it matters</h3><p'+(EDITPG&&!s.grp?' data-edw="m:'+esc(s.id)+'" title="Click to edit"':'')+'>'+esc((D.why||{})[String(s.id)]||"")+'</p></div>':'')+
     factsH+(s.x?fullH(s):"")+anaH(s)+
     (s.pe?'<div class="sec"><h3>Why it matters for oil, gas and CCS</h3><p>'+esc(s.pe)+'</p></div>':'')+
     refsH+
@@ -1825,11 +1834,12 @@ function info(o){
   var cs=self&&self.c&&D.courses[self.c]?[0,self]:nearSites(o.la,o.lo,15).filter(function(p){return p[1].c&&D.courses[p[1].c]})[0];
   if(cs){var C=D.courses[cs[1].c];h+='<a class="sphv-crs" href="'+esc(C.href)+'" target="_blank" rel="noopener" data-cname="'+esc(C.name)+'"><span class="sphv-ik">Our field course here</span><b>'+esc(C.name)+'</b><small>'+esc(C.sub)+'</small>'+(C.why?'<span class="sphv-cw">'+esc(C.why)+'</span>':'')+'<em>Dates, price and outline ↗</em></a>'}
   else{var nm=self?self.n:(o.t||"");h+='<button type="button" class="sphv-crs sphv-ask" data-gfs-form="interest" data-gfs-course="Atlas: '+esc(nm)+'"><span class="sphv-ik">No public course here yet</span><b>Want to go here and learn more?</b><small>We run private and in-house trips too. Tell us where and who, and we\'ll come back to you.</small><em>Contact us</em></button>'}   /* no course nearby: an inquiry instead */
-  h+='<p class="sphv-ik">'+esc(o.r)+'</p><h3>'+esc(o.t)+'</h3>';
+  var ek=(typeof EDITPG!=="undefined"&&EDITPG)?(self?"m:"+self.id:(o.k?"p:":"s:")+o.id):"";   /* edit mode: click the title or caption to change it (pinedit.js) */
+  h+='<p class="sphv-ik">'+esc(o.r)+'</p><h3'+(ek?' data-edn="'+esc(ek)+'" title="Click to rename"':'')+'>'+esc(o.t)+'</h3>';
   if(self&&self.s)h+='<p class="sphv-sub">'+esc(self.s)+'</p>';
-  if(cap)h+='<p class="sphv-cap">'+esc(cap)+'</p>';
+  if(cap||(ek&&!self))h+='<p class="sphv-cap"'+(ek&&!self?' data-edc="'+esc(ek)+'" title="Click to edit"':'')+'>'+esc(cap)+'</p>';
   h+=tscale(self?self.ta:o.ta);
-  var why=(D.why||{})[String(self?self.id:o.id)];if(!why&&!self&&m&&m[0]<1){var pm=prim(m[1]);why=(D.why||{})[String(pm.id)]||(D.why||{})[String(m[1].id)]}   /* a photo borrows the note of the 3D model it stands next to */if(why)h+='<div class="sphv-why"><h4>Why it matters</h4><p>'+esc(why)+'</p></div>';
+  var why=(D.why||{})[String(self?self.id:o.id)];if(!why&&!self&&m&&m[0]<1){var pm=prim(m[1]);why=(D.why||{})[String(pm.id)]||(D.why||{})[String(m[1].id)]}   /* a photo borrows the note of the 3D model it stands next to */if(self&&ek)h+='<div class="sphv-why"><h4>Why it matters</h4><p data-edw="'+esc(ek)+'" title="Click to edit">'+esc((D.why||{})[String(self.id)]||"")+'</p></div>';else if(why)h+='<div class="sphv-why"><h4>Why it matters</h4><p>'+esc(why)+'</p></div>';
   else if(!self&&m&&m[0]<3&&m[1].hs)h+='<p class="sphv-cap">'+esc(m[1].hs.length>320?m[1].hs.slice(0,m[1].hs.lastIndexOf(" ",310))+"…":m[1].hs)+'</p>';
   if(self){var fx=[["Age",self.ag],["Rock units",self.un||self.fm],["Setting",self.se]].filter(function(f){return f[1]});
     if(fx.length)h+='<dl class="sphv-facts">'+fx.map(function(f){return '<dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd>'}).join("")+'</dl>'}
@@ -2086,7 +2096,7 @@ var VK="gfsAtlasPinView",pv={},VWS={};try{pv=JSON.parse(store.get(VK)||"{}")||{}
 function st(x){if(x.key in mine||x.key in ph||x.key in pv||x.key in pn||x.key in pt)return "wt";if(HID[x.key])return "hd";if(x.conf||VWS[x.key])return "dn";return "td"}
 var STL={td:"Not done",wt:"Not saved: press Confirm",dn:"Done",hd:"Done: hidden"};
 var NK="gfsAtlasPinName",pn={},NMS={};try{pn=JSON.parse(store.get(NK)||"{}")||{}}catch(e){pn={}}   /* model names: pending, and as the sheet has them (Models atlas_name) */
-function setName(x,n){x.t=n;x.o.n=n}
+function setName(x,n){x.t=n;if(x.c==="m")x.o.n=n;else x.o.t=n}
 /* v83: public text. Experts rewrite the description (and, for 3D models, "why it matters") here; it goes to the sheet's atlas_text / atlas_why on Confirm
    (every change is logged in Atlas_Text_Log) and to the public atlas on Publish. Pending texts wait in this browser like moves. */
 var TK="gfsAtlasPinText",pt={},TXS={};try{pt=JSON.parse(store.get(TK)||"{}")||{}}catch(e){pt={}}
@@ -2169,6 +2179,26 @@ function confirmMoves(){var ks=Object.keys(mine);if(!pend()||busy)return;
   .catch(function(){busy=false;toast("Could not reach the sheet");paint()})}
 function showConnect(on){var f=$("[data-pecon]",box);f.hidden=!on;if(on){$("[data-peurl]",box).value=SH.url||"";$("[data-pekey]",box).value=""}}
 function exportJSON(){var out={models:{},spheres:{},panos:{}};items().forEach(function(x){if(mine[x.key])out[GRP[x.c]][x.id]=[x.o.la,x.o.lo]});return JSON.stringify(out,null,1)}
+function rename(r,nn){nn=String(nn).trim();if(nn===r.t)return;   /* v86: models, 360° photos and panoramas */
+  HIST.push({k:r.key,kind:"name",hadN:r.key in pn,ppn:pn[r.key],prevName:NMS[r.key]||null,sent:false});
+  var base=NMS[r.key]||r.t0;if(nn===""||nn===r.t0&&!NMS[r.key]){if(NMS[r.key])pn[r.key]=null;else delete pn[r.key];setName(r,r.t0)}else if(nn===base){delete pn[r.key];setName(r,base)}else{pn[r.key]=nn;setName(r,nn)}
+  store.set(NK,JSON.stringify(pn));hot=r.key;redraw();paint();paintUndo()}
+/* v87: in edit mode, click a name, "why it matters" or a caption in the open panel to change it right there (mic included) */
+document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-edn],[data-edw],[data-edc]");if(!el||el.querySelector(".pedi"))return;
+  if(e.target.closest(".pedi"))return;e.preventDefault();e.stopPropagation();inlineEdit(el)},true);
+function inlineEdit(el){var kind=el.hasAttribute("data-edn")?"n":el.hasAttribute("data-edw")?"w":"c",key=el.getAttribute(kind==="n"?"data-edn":kind==="w"?"data-edw":"data-edc"),x=byKey(key);if(!x)return;
+  var c=curText(x),val=kind==="n"?x.t:kind==="w"?c.w:c.d,old=el.innerHTML;
+  el.innerHTML='<span class="pedi">'+(kind==="n"?'<input type="text" maxlength="120" value="'+esc(val)+'"/>':'<textarea rows="'+(kind==="w"?3:4)+'">'+esc(val)+'</textarea>')+
+    '<span class="pedib"><button type="button" class="pemic" data-pemic2 title="Dictate" aria-label="Dictate">'+MIC+'</button><button type="button" class="mbtn" data-pedok>Save</button><button type="button" class="mbtn ghost" data-pedx>Cancel</button></span></span>';
+  var f=el.querySelector("input,textarea");f.focus();f.setSelectionRange(f.value.length,f.value.length);
+  function done(save){stopRec();var v=f.value.trim();
+    if(save&&v!==val){if(kind==="n")rename(x,v);else{var t=curText(x);var n={d:kind==="c"?v:t.d,w:kind==="w"?v:t.w};pt[x.key]=n;applyText(x,n);store.set(TK,JSON.stringify(pt));paint()}
+      toast((kind==="n"?"Name":"Text")+" saved here: press Confirm to send it to the sheet")}
+    el.textContent=save?(v||(kind==="n"?x.t:"")):"";if(!save)el.innerHTML=old}
+  el.querySelector("[data-pedok]").onclick=function(ev){ev.stopPropagation();done(true)};
+  el.querySelector("[data-pedx]").onclick=function(ev){ev.stopPropagation();done(false)};
+  el.querySelector("[data-pemic2]").onclick=function(ev){ev.stopPropagation();dictate(f,this)};
+  f.addEventListener("keydown",function(ev){ev.stopPropagation();if(ev.key==="Escape"){done(false)}else if(ev.key==="Enter"&&(kind==="n"||ev.ctrlKey||ev.metaKey)){ev.preventDefault();done(true)}})}
 /* text editor with dictation (v83) */
 var REC=window.SpeechRecognition||window.webkitSpeechRecognition,recOn=null;
 function words(s){return (String(s).trim().match(/\S+/g)||[]).length}
@@ -2176,6 +2206,7 @@ function textEditor(x){var old=document.querySelector(".petxt");if(old)old.remov
   var ov=document.createElement("div");ov.className="petxt";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Public text for "+x.t);
   function fld(k,lab,val,hint){return '<label class="petf"><span class="petl">'+lab+'<button type="button" class="pemic" data-pemic="'+k+'" aria-label="Dictate into '+lab+'" title="Dictate">'+MIC+'</button><em data-pewc="'+k+'"></em></span><textarea data-petx="'+k+'" rows="'+(k==="d"?8:4)+'">'+esc(val)+'</textarea><small>'+hint+'</small></label>'}
   ov.innerHTML='<div class="petbox"><p class="peth">'+esc(KIND[x.c])+' · <b>'+esc(x.t)+'</b></p>'+
+    '<label class="petf"><span class="petl">Name</span><input type="text" class="petn1" data-petname maxlength="120" value="'+esc(x.t)+'"/><small>The title visitors see. Clear it to go back to the original'+(x.t0&&x.t0!==x.t?' ('+esc(x.t0)+')':'')+'.</small></label>'+
     fld("d",m?"Description":"Caption",c.d,m?"90 to 140 words: why it is known, what you see here, why it matters underground, how we use it on a course. Plain words; no capture details.":"40 to 70 words: what you are looking at, and why it matters.")+
     (m?fld("w","Why it matters",c.w,"One or two sentences for someone working the subsurface."):"")+
     '<p class="petn">Saved to this browser until you press Confirm; then it goes to the sheet (old text is kept in Atlas_Text_Log) and goes public when Chris publishes.</p>'+
@@ -2189,8 +2220,9 @@ function textEditor(x){var old=document.querySelector(".petxt");if(old)old.remov
     if(e.target===ov||e.target.closest("[data-petcancel]")){close();return}
     if((b=e.target.closest("[data-pemic]"))){dictate(T(b.getAttribute("data-pemic")),b);return}
     if(e.target.closest("[data-petreset]")){pt[x.key]=null;applyText(x,null);store.set(TK,JSON.stringify(pt));close();paint();toast("Back to the built text: press Confirm to save");return}
-    if(e.target.closest("[data-petsave]")){var n={d:T("d").value.trim(),w:m?T("w").value.trim():""};
-      if(n.d===c.d&&n.w===c.w){close();return}
+    if(e.target.closest("[data-petsave]")){var n={d:T("d").value.trim(),w:m?T("w").value.trim():""},nm=ov.querySelector("[data-petname]").value.trim(),nmc=nm!==x.t;
+      if(nmc)rename(x,nm);
+      if(n.d===c.d&&n.w===c.w){close();if(nmc)toast("New name saved here: press Confirm to send it to the sheet");return}
       pt[x.key]=n;applyText(x,n);store.set(TK,JSON.stringify(pt));hot=x.key;close();paint();if(typeof select==="function"&&x.c==="m"&&state.sel===x.id)select(x.id,"edit");toast("Text saved here: press Confirm to send it to the sheet")}});
   ov.addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();close()}})}
 var MIC='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -2243,14 +2275,11 @@ function paint(scroll){paintUndo();paintPub();var cnt={td:0,wt:0,dn:0,hd:0};item
   var dk=function(x){var t=st(x);return t==="dn"||t==="hd"?1:0};
   L.sort(function(a,b){return (mine[b.key]?1:0)-(mine[a.key]?1:0)||dk(a)-dk(b)||(a.o.la==null?0:1)-(b.o.la==null?0:1)||(b.key===hot)-(a.key===hot)||a.t.localeCompare(b.t)});
   $("[data-pelist]",box).innerHTML=L.slice(0,150).map(function(x){return '<li class="st-'+st(x)+(isHid(x)?' hd':'')+(x.key===hot?' hot':'')+'"><i class="pek '+x.c+'"></i><span><b>'+esc(x.t)+'</b><em class="pest">'+STL[st(x)]+'</em><small>'+esc(KIND[x.c])+(x.sub?' · '+esc(x.sub):'')+(ph[x.key]?(ph[x.key].hide?' · hide waiting to confirm':' · unhide waiting to confirm'):HID[x.key]?' · hidden':'')+(x.key in pt?' · new text waiting to confirm':'')+(x.key in pn?' · new name waiting to confirm':NMS[x.key]&&NMS[x.key]!==x.t0?' · renamed, was '+esc(x.t0):'')+(x.o.la==null?' · not on the map':'')+((x.key in pv)?(pv[x.key]?' · starting view waiting to confirm':' · view reset waiting to confirm'):VWS[x.key]?' · starting view set':'')+(mine[x.key]?' · waiting to confirm':x.conf?' · done'+(x.conf[2]?' '+esc(String(x.conf[2]).slice(0,10)):''):'')+'</small></span>'+
-    '<span class="peacts"><button type="button" class="linkbtn" data-peview="'+x.key+'">View</button> '+(x.c==="m"?'<button type="button" class="linkbtn" data-pename="'+x.key+'">Rename</button> ':'')+(x.c!=="v"?'<button type="button" class="linkbtn" data-petext="'+x.key+'">Text</button> ':'')+'<button type="button" class="linkbtn" data-pemove="'+x.key+'">'+(x.o.la==null?'Place':'Move')+'</button> '+(x.o.la!=null&&!done(x)&&!mine[x.key]?'<button type="button" class="linkbtn" data-peok="'+x.key+'" title="The pin is already in the right place: record it as done">OK here</button> ':'')+(x.o.la!=null?'<button type="button" class="linkbtn" data-pego="'+x.key+'">Find</button> ':'')+'<button type="button" class="linkbtn" data-pehide="'+x.key+'">'+(isHid(x)?'Unhide':'Hide')+'</button>'+(mine[x.key]?' <button type="button" class="linkbtn" data-peback="'+x.key+'">Undo</button>':x.conf&&linked()?' <button type="button" class="linkbtn" data-peclr="'+x.key+'" title="Remove this pin from the sheet; the next build puts it back at its survey location">Clear</button>':'')+'</span></li>'}).join("")+(L.length>150?'<li><small>'+(L.length-150)+' more: narrow the search</small></li>':'')+(hideDone&&!qq&&(cnt.dn+cnt.hd)?'<li class="pecol"><button type="button" class="linkbtn" data-peshowdone>✓ '+(cnt.dn+cnt.hd)+' done, tucked away. Show them</button></li>':'');
+    '<span class="peacts"><button type="button" class="linkbtn" data-peview="'+x.key+'">View</button> '+(x.c!=="v"?'<button type="button" class="linkbtn" data-pename="'+x.key+'">Rename</button> ':'')+(x.c!=="v"?'<button type="button" class="linkbtn" data-petext="'+x.key+'">Text</button> ':'')+'<button type="button" class="linkbtn" data-pemove="'+x.key+'">'+(x.o.la==null?'Place':'Move')+'</button> '+(x.o.la!=null&&!done(x)&&!mine[x.key]?'<button type="button" class="linkbtn" data-peok="'+x.key+'" title="The pin is already in the right place: record it as done">OK here</button> ':'')+(x.o.la!=null?'<button type="button" class="linkbtn" data-pego="'+x.key+'">Find</button> ':'')+'<button type="button" class="linkbtn" data-pehide="'+x.key+'">'+(isHid(x)?'Unhide':'Hide')+'</button>'+(mine[x.key]?' <button type="button" class="linkbtn" data-peback="'+x.key+'">Undo</button>':x.conf&&linked()?' <button type="button" class="linkbtn" data-peclr="'+x.key+'" title="Remove this pin from the sheet; the next build puts it back at its survey location">Clear</button>':'')+'</span></li>'}).join("")+(L.length>150?'<li><small>'+(L.length-150)+' more: narrow the search</small></li>':'')+(hideDone&&!qq&&(cnt.dn+cnt.hd)?'<li class="pecol"><button type="button" class="linkbtn" data-peshowdone>✓ '+(cnt.dn+cnt.hd)+' done, tucked away. Show them</button></li>':'');
   if(scroll){var h=$("[data-pelist] li.hot",box);if(h)h.scrollIntoView({block:"nearest"})}}
 box.addEventListener("click",function(e){var t=e.target,b;
   if((b=t.closest("[data-petext]"))){var tr=byKey(b.getAttribute("data-petext"));if(tr)textEditor(tr);return}
-  if((b=t.closest("[data-pename]"))){var r=byKey(b.getAttribute("data-pename"));if(!r)return;var nn=prompt("New public name for this 3D model.\nIt is saved to the Models tab (atlas_name) next to its processed name. Leave empty to go back to the original.",r.t);if(nn===null)return;nn=nn.trim();
-    HIST.push({k:r.key,kind:"name",hadN:r.key in pn,ppn:pn[r.key],prevName:NMS[r.key]||null,sent:false});
-    var base=NMS[r.key]||r.t0;if(nn===""||nn===r.t0&&!NMS[r.key]){if(NMS[r.key])pn[r.key]=null;else delete pn[r.key];setName(r,r.t0)}else if(nn===base){delete pn[r.key];setName(r,base)}else{pn[r.key]=nn;setName(r,nn)}
-    store.set(NK,JSON.stringify(pn));hot=r.key;redraw();paint();paintUndo();return}
+  if((b=t.closest("[data-pename]"))){var r=byKey(b.getAttribute("data-pename"));if(!r)return;var nn=prompt("New public name for this "+KIND[r.c].toLowerCase()+".\nIt is saved to the sheet (atlas_name) next to the original name. Leave empty to go back to the original.",r.t);if(nn===null)return;rename(r,nn);return}
   if((b=t.closest("[data-peok]"))){var ok=byKey(b.getAttribute("data-peok"));if(ok){hot=ok.key;setPos(ok,ok.o.la,ok.o.lo,true);toast("Marked OK: press Confirm to save")}return}
   if((b=t.closest("[data-pemove]"))){pick=byKey(b.getAttribute("data-pemove"));box.classList.add("picking");toast("Click the map where this pin belongs");return}
   if((b=t.closest("[data-pego]"))){var x=byKey(b.getAttribute("data-pego"));if(x&&MAP.map){hot=x.key;MAP.map.setCenter({lat:x.o.la,lng:x.o.lo});MAP.map.setZoom(16);paint()}return}
@@ -2317,22 +2346,22 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en
 #gfs-form-pop.gfs-fx #gfs-form-pop-title{font-family:Oswald,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.06em!important;font-size:1.2rem!important;margin-bottom:.8rem!important}
 #gfs-form-pop.gfs-fx #gfs-form-pop-title:before{content:"";display:block;width:2.1rem;height:3px;background:#D00000;margin:0 0 .5rem}
 #gfs-form-pop.gfs-fx input[type=text], #gfs-form-pop.gfs-fx input[type=email], #gfs-form-pop.gfs-fx textarea{border-radius:8px!important;padding:.55rem .65rem!important;transition:border-color .15s,box-shadow .15s}
-#gfs-form-pop.gfs-fx input[readonly]{background:#F7F7F7!important;border-color:transparent!important;font-weight:600}
+#gfs-form-pop.gfs-fx input[readonly]{background:rgba(11,11,12,.04)!important;border-color:transparent!important;font-weight:600}
 #gfs-form-pop.gfs-fx input:focus, #gfs-form-pop.gfs-fx textarea:focus{outline:0;border-color:#D00000!important;box-shadow:0 0 0 3px #FF0000}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]{min-height:42px!important;padding:.5rem 1.15rem!important;border-radius:6px!important;font-size:.8rem!important;gap:.5rem;transition:background .15s,transform .1s}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]:hover:not(:disabled){background:#A30000!important}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]:active:not(:disabled){transform:translateY(1px)}
 #gfs-form-pop.gfs-fx [data-gfs-form-submit]:disabled{opacity:.92;cursor:progress}
 #gfs-form-pop.gfs-fx button:focus-visible{outline:2px solid #0B0B0C;outline-offset:2px}
-.gfs-fx-spin{width:14px;height:14px;border:2px solid #6B6B6B;border-top-color:#fff;border-radius:50%;animation:gfsfxspin .8s linear infinite;flex:none}
+.gfs-fx-spin{width:14px;height:14px;border:2px solid #6B655E;border-top-color:#fff;border-radius:50%;animation:gfsfxspin .8s linear infinite;flex:none}
 .gfs-fx-bar{position:absolute;left:0;right:0;top:-4px;height:4px;overflow:hidden;border-radius:14px 14px 0 0;display:none}
 .gfs-fx-bar:after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,#fff 50%,transparent);opacity:.75;animation:gfsfxbar 1.3s ease-in-out infinite}
 #gfs-form-pop.is-sending .gfs-fx-bar{display:block}
-#gfs-form-pop.gfs-fx #gfs-form-status{padding:.6rem .7rem;border-radius:8px;background:#F7F7F7;font-size:.86rem!important}
+#gfs-form-pop.gfs-fx #gfs-form-status{padding:.6rem .7rem;border-radius:8px;background:rgba(11,11,12,.04);font-size:.86rem!important}
 #gfs-form-pop.gfs-fx #gfs-form-status[hidden]{display:none}
 #gfs-form-pop.gfs-fx #gfs-form-status a{color:#D00000;font-weight:600}
-#gfs-form-pop.is-warn #gfs-form-status{background:#F7F7F7;color:#2A2A2D!important}
-#gfs-form-pop.is-err #gfs-form-status{background:#F7F7F7}
+#gfs-form-pop.is-warn #gfs-form-status{background:rgba(11,11,12,.04);color:#2E3134!important}
+#gfs-form-pop.is-err #gfs-form-status{background:rgba(11,11,12,.04)}
 #gfs-form-pop .gfs-fx-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .gfs-fx-done{display:none;text-align:center;padding:.6rem .2rem .2rem}
 #gfs-form-pop.is-done .gfs-fx-done{display:block}
@@ -2340,7 +2369,7 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en
 .gfs-fx-done svg{width:58px;height:58px;display:block;margin:.2rem auto .7rem}
 .gfs-fx-done svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:gfsfxdraw .6s .1s ease-out forwards}
 .gfs-fx-done h3{font:500 1.25rem/1.2 Oswald,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .45rem;color:#0B0B0C}
-.gfs-fx-done p{margin:0 auto .5rem;max-width:30ch;font-size:.92rem;line-height:1.45;color:#26231F}
+.gfs-fx-done p{margin:0 auto .5rem;max-width:30ch;font-size:.92rem;line-height:1.45;color:#2E3134}
 .gfs-fx-done .gfs-fx-course{font:600 .74rem/1 Oswald,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D00000;margin-bottom:.9rem}
 .gfs-fx-done button{margin-top:.5rem;min-height:40px;padding:.45rem 1.2rem;border:1.5px solid #0B0B0C;border-radius:6px;background:transparent;font:500 .74rem Oswald,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .gfs-fx-toast{position:fixed;z-index:2147483647;left:50%;bottom:1rem;transform:translateX(-50%);width:min(420px,calc(100vw - 1.5rem));box-sizing:border-box;background:#0B0B0C;color:#fff;border-left:4px solid #D00000;border-radius:10px;padding:.75rem 2.4rem .75rem .9rem;font:400 .88rem/1.4 Inter,Helvetica,Arial,sans-serif;box-shadow:0 12px 30px rgba(11,11,12,.3)}
@@ -2354,7 +2383,7 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en
  .gfs-fx-done svg path{animation:none;stroke-dashoffset:0}
  #gfs-form-pop.gfs-fx *{transition:none!important}
 }
-.gfs-form-pop.gfs-fx .gfs-fx-kept{margin:0 0 .55rem;padding:.45rem .6rem;border-radius:8px;background:#F7F7F7;color:#2A2A2D;font-size:.85rem;line-height:1.35}
+.gfs-form-pop.gfs-fx .gfs-fx-kept{margin:0 0 .55rem;padding:.45rem .6rem;border-radius:8px;background:rgba(11,11,12,.04);color:#2E3134;font-size:.85rem;line-height:1.35}
 .gfs-fx-toast a.gfs-fx-resume{display:inline-block;margin-left:.25rem;text-decoration:underline}
 .gfs-fx-ghost{position:fixed!important;right:12px;bottom:12px;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
 </style>
