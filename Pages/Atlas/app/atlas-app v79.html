@@ -2100,8 +2100,8 @@ function gfsLeafletMaps(){
   Map.prototype.setZoom=function(z){this.L.setZoom(Math.round(z),{animate:false})};
   Map.prototype.getCenter=function(){return fromL(this.L.getCenter())};
   Map.prototype.setCenter=function(c){this.L.setView(toL(c),this.L.getZoom(),{animate:false})};
-  Map.prototype.panTo=function(c){this.L.panTo(toL(c))};
-  Map.prototype.panBy=function(x,y){this.L.panBy([x,y])};
+  Map.prototype.panTo=function(c){this.L.setView(toL(c),this.L.getZoom(),{animate:false})};   /* instant, so a setZoom right after keeps this center (as on Google) */
+  Map.prototype.panBy=function(x,y){this.L.panBy([x,y],{animate:false})};
   Map.prototype.getBounds=function(){return wrapB(this.L.getBounds())};
   Map.prototype.getDiv=function(){return this.L.getContainer()};
   Map.prototype.fitBounds=function(b,pad){if(!b||!b.b)return;var o={animate:false};
