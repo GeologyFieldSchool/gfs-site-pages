@@ -1,0 +1,20 @@
+
+#gfs-hdr-explore.gfs-strat{padding:0 !important;width:380px;height:392px;min-width:380px !important;overflow:hidden;border-radius:16px;background:var(--gfs-hdr-panel-bg,#FBF8F2) !important}
+.gfs-strat .gfs-strat-art{position:absolute;left:0;top:0;display:block}
+.gfs-strat .gst-beds{position:absolute;inset:0;margin:0;padding:0;list-style:none;display:block !important}
+.gfs-strat .gst-b{position:absolute;left:0;margin:0}
+.gfs-strat .gst-sand{top:20px;height:92px;width:352px}
+.gfs-strat .gst-cong{top:114px;height:92px;width:374px}
+.gfs-strat .gst-lime{top:208px;height:92px;width:338px}
+.gfs-strat .gst-b a{display:flex !important;flex-direction:column;justify-content:center;box-sizing:border-box;height:100%;width:100%;padding:0 150px 0 20px !important;margin:0 !important;border-radius:0 !important;background:none !important;text-decoration:none !important;color:#22180F !important;transition:background-color .2s}
+.gfs-strat .gst-lime a{padding-right:110px !important}
+.gfs-strat .gst-b a b{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-size:19px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase}
+.gfs-strat .gst-b a small{display:block;margin-top:4px;font:500 12px/1.35 Inter,Arial,sans-serif;color:#3D2E20 !important;letter-spacing:0;text-transform:none}
+.gfs-strat .gst-b a:hover,.gfs-strat .gst-b a:focus-visible{background:rgba(255,255,255,.22) !important}
+.gfs-strat .gst-b a:hover b{color:#A30000}
+.gfs-strat .gst-follow{position:absolute;left:0;top:302px;width:296px;height:90px;box-sizing:border-box;padding:14px 20px;display:flex;flex-direction:column;gap:8px;color:#EDEBE3}
+.gfs-strat .gst-follow>span{font:600 11px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9BFC2}
+.gfs-strat .gst-follow div{display:flex;gap:16px}
+.gfs-strat .gst-follow a{display:inline-flex !important;align-items:center;gap:7px;padding:0 !important;background:none !important;color:#F4F1EA !important;text-decoration:none !important;font:500 13.5px/1 Inter,Arial,sans-serif;text-transform:none;letter-spacing:0}
+.gfs-strat .gst-follow a svg{width:18px;height:18px;fill:currentColor}
+.gfs-strat .gst-follow a:hover{color:#FF4D4D !important}
