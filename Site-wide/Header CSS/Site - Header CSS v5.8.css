@@ -830,9 +830,9 @@ html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel.gfs-strat { min-wi
 }
 #header .gfs-strat .gst-b a:hover, #header .gfs-strat .gst-b a:focus-visible { background: rgba(255,255,255,0.18) !important; }
 #header .gfs-strat .gst-b a:hover b, #header .gfs-strat .gst-b a[aria-current] b { color: #A30000; }
-#header .gfs-strat .gst-follow { position: absolute; left: 0; top: 304px; width: 200px; height: 88px; box-sizing: border-box; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+#header .gfs-strat .gst-follow { position: absolute; left: 0; top: 304px; width: 214px; height: 88px; box-sizing: border-box; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
 #header .gfs-strat .gst-follow > span { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 19px; font-weight: 600; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; color: #F2F4EE; }
-#header .gfs-strat .gst-follow div { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+#header .gfs-strat .gst-follow div { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 14px; }   /* Instagram and LinkedIn side by side, clear of the bottom edge */
 #header .gfs-strat .gst-follow a { min-height: 0 !important; height: auto !important; display: inline-flex !important; align-items: center; gap: 7px; padding: 0 !important; background: none !important; color: #E6ECE0 !important; text-decoration: none !important; font-family: Inter, Arial, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 #header .gfs-strat .gst-follow a svg { width: 16px; height: 16px; fill: currentColor; }
 #header .gfs-strat .gst-follow a:hover { color: #FF4D4D !important; }
