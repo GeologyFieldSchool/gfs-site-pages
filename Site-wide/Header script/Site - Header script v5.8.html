@@ -270,9 +270,9 @@
   var BAG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 8.5h13.6l-1.1 11.2a1.5 1.5 0 0 1-1.5 1.3H7.8a1.5 1.5 0 0 1-1.5-1.3L5.2 8.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var ER_MARK = '<svg class="gfs-er-ico" viewBox="0 0 24 14" aria-hidden="true" focusable="false"><path d="M0 14 7.5 3.5l3.6 5 3-3.6L24 14z" fill="currentColor"/><path d="M19 1.2l.55 1.6 1.65.05-1.3 1 .45 1.6-1.35-.95-1.35.95.45-1.6-1.3-1 1.65-.05z" fill="currentColor"/></svg>';
-  /* the Community dropdown's artwork: four fossil beds, youngest on top (dinosaur, ammonite, crinoid, trilobite), drawn for the site (v5.8).
+  /* the Community dropdown's artwork: four fossil beds, youngest on top, made from public-domain plates: Buckland 1824 (Megalosaurus jaw), Haeckel 1904 (ammonite, trilobite), Wachsmuth & Springer 1897 (crinoids).
      It is a separate file, fetched the first time someone points at Community (or a few seconds after the page settles), so pages stay light. */
-  var STRAT_SRC = "https://cdn.jsdelivr.net/gh/GeologyFieldSchool/gfs-site-pages@790f39090fbe134bb269c11712b5a714b470ee52/Site-wide/Header%20art/community-strat-v1.svg";
+  var STRAT_SRC = "https://cdn.jsdelivr.net/gh/GeologyFieldSchool/gfs-site-pages@bce81171c46d7e54064d80f5829bdfa78f9c2ee7/Site-wide/Header%20art/community-strat-v2.svg";
   var STRAT = '<img class="gfs-strat-art" alt="" width="380" height="392" decoding="async" data-src="' + STRAT_SRC + '">';
   function soonItem(name) {   /* plain text, no link, skipped by Tab */
     return '<li class="gfs-hdr-soonitem">' + esc(name) + ' <span class="gfs-hdr-soon-tag">Coming soon</span><span class="gfs-hdr-vh">, not yet available</span></li>';
@@ -463,7 +463,7 @@
       }
       var xhtml = '<ul aria-label="' + esc(S.explore.text) + '">' + S.explore.items.map(exploreLink).join("") + "</ul>" + follow;
       if (S.explore.strat) {
-        var BEDS = ["dino", "ammo", "crin"];   /* Cretaceous dinosaur beds, Jurassic ammonite marl, Mississippian crinoid limestone; the Cambrian trilobite shale holds Follow us */
+        var BEDS = ["dino", "ammo", "crin"];   /* Middle Jurassic (Bathonian) dinosaur bed, Bajocian ammonite marl, Mississippian crinoid limestone; the Cambrian trilobite shale holds Follow us */
         xhtml = STRAT + '<ul class="gst-beds" aria-label="' + esc(S.explore.text) + '">' + S.explore.items.slice(0, 3).map(function (x, i) {
           return '<li class="gst-b gst-' + BEDS[i] + '"><a href="' + esc(x.href) + '"' + (isHere(x.href) ? ' aria-current="page"' : "") + "><b>" + esc(x.text) + "</b>" + (x.line ? "<small>" + esc(x.line) + "</small>" : "") + "</a></li>";
         }).join("") + "</ul>" + (follow ? '<div class="gst-follow">' + follow.replace('<div class="gfs-hdr-follow">', "").replace(/<\/div>$/, "").replace("<span>Follow us</span>", "<span>Follow us</span><div>") + "</div></div>" : "");
