@@ -811,8 +811,8 @@ html.gfs-hdr #header .gfs-hdr-ppl a:hover, html.gfs-hdr #header .gfs-hdr-ppl a[a
 /* Community dropdown drawn as a stratigraphic column */
 html.gfs-hdr #header .header-nav-item:hover .gfs-hdr-panel.gfs-strat,
 html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel.gfs-strat { min-width: 380px; }
-#header .gfs-hdr-panel.gfs-strat { width: 380px; height: 392px; padding: 0 !important; overflow: hidden; border-radius: 16px; background: linear-gradient(180deg, #5B4532 0, #5B4532 4%, #E2B497 4%, #E2B497 28.5%, #BCC6C0 28.5%, #BCC6C0 52.5%, #E8DBB5 52.5%, #E8DBB5 76.5%, #98A08A 76.5%) !important; }
-.gfs-strat .gfs-strat-art { position: absolute; left: 0; top: 0; display: block; }
+#header .gfs-hdr-panel.gfs-strat { width: 380px; height: 392px; padding: 0 !important; overflow: visible; border-radius: 16px; background: linear-gradient(180deg, #5B4532 0, #5B4532 4%, #E2B497 4%, #E2B497 28.5%, #BCC6C0 28.5%, #BCC6C0 52.5%, #E8DBB5 52.5%, #E8DBB5 76.5%, #98A08A 76.5%) !important; }
+.gfs-strat .gfs-strat-art { position: absolute; left: 0; top: 0; display: block; border-radius: 16px; }   /* panel keeps overflow visible so its hover bridge (::before) works */
 #header .gfs-strat ul.gst-beds { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: block !important; margin: 0; padding: 0; list-style: none; }
 #header .gfs-strat .gst-b { position: absolute; left: 0; margin: 0; padding: 0; border: 0; }
 #header .gfs-strat .gst-dino { top: 18px; height: 94px; width: 360px; }
@@ -836,4 +836,8 @@ html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel.gfs-strat { min-wi
 #header .gfs-strat .gst-follow a { min-height: 0 !important; height: auto !important; display: inline-flex !important; align-items: center; gap: 7px; padding: 0 !important; background: none !important; color: #E6ECE0 !important; text-decoration: none !important; font-family: Inter, Arial, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 #header .gfs-strat .gst-follow a svg { width: 16px; height: 16px; fill: currentColor; }
 #header .gfs-strat .gst-follow a:hover { color: #FF4D4D !important; }
+/* participants band: trip buttons on one row, right-aligned (2026-12-10) */
+html.gfs-hdr #header .gfs-hdr-panel .gfs-hdr-ppl { flex-wrap: nowrap; justify-content: flex-end; }
+html.gfs-hdr #header .gfs-hdr-ppl span { flex: 1 1 auto; min-width: 150px; max-width: 200px; margin-right: auto !important; white-space: normal; }
+html.gfs-hdr #header .gfs-hdr-ppl a { flex: none; white-space: nowrap; padding: 0 9px !important; font-size: 12px; }
 /* ==== GFS HEADER v5.8 END ==== */
