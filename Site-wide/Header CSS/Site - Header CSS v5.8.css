@@ -821,12 +821,12 @@ html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel.gfs-strat { min-wi
 #header .gfs-strat .gst-b a {
   display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start !important; box-sizing: border-box;
   width: 100%; height: 100%; margin: 0 !important; padding: 0 150px 0 20px !important; border-radius: 0 !important; text-align: left;
-  background: none !important; color: #22180F !important; text-decoration: none !important; transition: background-color .2s ease;
+  background: none !important; color: #22180F !important; text-decoration: none !important; white-space: normal !important; transition: background-color .2s ease;
 }
 #header .gfs-strat .gst-lime a { padding-right: 110px !important; }
 #header .gfs-strat .gst-b a b { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 19px; font-weight: 600; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; }
 #header .gfs-strat .gst-b a small {
-  display: block; max-width: 190px; margin-top: 4px; color: #3D2E20 !important;
+  display: block; max-width: 190px; margin-top: 4px; color: #3D2E20 !important; white-space: normal !important;
   font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-transform: none;
 }
 #header .gfs-strat .gst-b a:hover, #header .gfs-strat .gst-b a:focus-visible { background: rgba(255,255,255,0.22) !important; }
