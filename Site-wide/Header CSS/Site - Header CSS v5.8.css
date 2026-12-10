@@ -769,6 +769,7 @@ html[data-gfs-theme=dark] .gfs-er-tag { border-color: rgba(122,156,184,0.5); }
 #header .header-actions-action--cta .btn:hover { box-shadow: none !important; }
 html.gfs-hdr #header .header-display-desktop .header-actions-action--social { display: none !important; }
 #header .header-display-desktop .header-actions { gap: 12px; }
+#header .header-display-desktop .gfs-theme-toggle { order: -1; }   /* moon before Find a course */
 
 .gfs-hdr-follow {
   display: flex; align-items: center; gap: 14px; margin: 8px 6px 2px; padding: 10px 8px 4px;
@@ -793,4 +794,47 @@ html.gfs-hdr #header .header-display-desktop .header-actions-action--social { di
 }
 .gfs-hdr-ppl a { color: var(--gfs-hdr-text) !important; text-decoration: none !important; }
 .gfs-hdr-ppl a:hover, .gfs-hdr-ppl a[aria-current] { color: var(--gfs-hdr-red-dk) !important; }
+/* Courses dropdown: the For participants band */
+html.gfs-hdr #header .gfs-hdr-panel .gfs-hdr-ppl {
+  margin-top: 8px; padding: 12px 14px; border: 0; border-radius: 12px; background: #0B0B0C; color: #EDEBE3; gap: 8px 10px;
+}
+.gfs-hdr-ppl svg { width: 22px; height: 22px; flex: 0 0 auto; color: #FF4D4D; }
+html.gfs-hdr #header .gfs-hdr-ppl span { margin-right: 6px; color: rgba(237,235,227,0.75); font-family: var(--gfs-hdr-font); font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.gfs-hdr-ppl span b { display: block; font-family: var(--gfs-hdr-display); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #FFFFFF; }
+html.gfs-hdr #header .gfs-hdr-ppl a {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 12px !important; border-radius: 999px;
+  background: rgba(255,255,255,0.1); color: #FFFFFF !important; font-weight: 600;
+}
+html.gfs-hdr #header .gfs-hdr-ppl a:hover, html.gfs-hdr #header .gfs-hdr-ppl a[aria-current] { background: #D00000; color: #FFFFFF !important; }
+.gfs-hdr-date.is-booked { color: #0E7A3B; background: rgba(14,122,59,0.1); }
+
+/* Community dropdown drawn as a stratigraphic column */
+html.gfs-hdr #header .header-nav-item:hover .gfs-hdr-panel.gfs-strat,
+html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel.gfs-strat { min-width: 380px; }
+#header .gfs-hdr-panel.gfs-strat { width: 380px; height: 392px; padding: 0 !important; overflow: hidden; border-radius: 16px; }
+.gfs-strat .gfs-strat-art { position: absolute; left: 0; top: 0; display: block; }
+#header .gfs-strat ul.gst-beds { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: block !important; margin: 0; padding: 0; list-style: none; }
+#header .gfs-strat .gst-b { position: absolute; left: 0; margin: 0; padding: 0; border: 0; }
+#header .gfs-strat .gst-sand { top: 20px; height: 92px; width: 352px; }
+#header .gfs-strat .gst-cong { top: 114px; height: 92px; width: 374px; }
+#header .gfs-strat .gst-lime { top: 208px; height: 92px; width: 338px; }
+#header .gfs-strat .gst-b a {
+  display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start !important; box-sizing: border-box;
+  width: 100%; height: 100%; margin: 0 !important; padding: 0 150px 0 20px !important; border-radius: 0 !important; text-align: left;
+  background: none !important; color: #22180F !important; text-decoration: none !important; transition: background-color .2s ease;
+}
+#header .gfs-strat .gst-lime a { padding-right: 110px !important; }
+#header .gfs-strat .gst-b a b { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 19px; font-weight: 600; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; }
+#header .gfs-strat .gst-b a small {
+  display: block; max-width: 190px; margin-top: 4px; color: #3D2E20 !important;
+  font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-transform: none;
+}
+#header .gfs-strat .gst-b a:hover, #header .gfs-strat .gst-b a:focus-visible { background: rgba(255,255,255,0.22) !important; }
+#header .gfs-strat .gst-b a:hover b, #header .gfs-strat .gst-b a[aria-current] b { color: #A30000; }
+#header .gfs-strat .gst-follow { position: absolute; left: 0; top: 302px; width: 296px; height: 90px; box-sizing: border-box; padding: 14px 20px; display: flex; flex-direction: column; gap: 8px; }
+#header .gfs-strat .gst-follow > span { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: #B9BFC2; }
+#header .gfs-strat .gst-follow div { display: flex; gap: 16px; }
+#header .gfs-strat .gst-follow a { display: inline-flex !important; align-items: center; gap: 7px; padding: 0 !important; background: none !important; color: #F4F1EA !important; text-decoration: none !important; font-family: Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+#header .gfs-strat .gst-follow a svg { width: 18px; height: 18px; fill: currentColor; }
+#header .gfs-strat .gst-follow a:hover { color: #FF4D4D !important; }
 /* ==== GFS HEADER v5.8 END ==== */
