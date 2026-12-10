@@ -815,12 +815,12 @@ html.gfs-hdr #header .header-nav-item.gfs-open .gfs-hdr-panel.gfs-strat { min-wi
 .gfs-strat .gfs-strat-art { position: absolute; left: 0; top: 0; display: block; }
 #header .gfs-strat ul.gst-beds { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: block !important; margin: 0; padding: 0; list-style: none; }
 #header .gfs-strat .gst-b { position: absolute; left: 0; margin: 0; padding: 0; border: 0; }
-#header .gfs-strat .gst-dino { top: 18px; height: 94px; width: 358px; }
-#header .gfs-strat .gst-ammo { top: 114px; height: 92px; width: 328px; }
-#header .gfs-strat .gst-crin { top: 208px; height: 92px; width: 372px; }
+#header .gfs-strat .gst-dino { top: 18px; height: 94px; width: 380px; }
+#header .gfs-strat .gst-ammo { top: 114px; height: 92px; width: 380px; }
+#header .gfs-strat .gst-crin { top: 208px; height: 92px; width: 380px; }
 #header .gfs-strat .gst-b a {
   display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start !important; box-sizing: border-box;
-  width: 100%; height: 100%; margin: 0 !important; padding: 0 150px 0 18px !important; border-radius: 0 !important; text-align: left;
+  width: 100%; height: 100%; margin: 0 !important; padding: 0 170px 0 18px !important; border-radius: 0 !important; text-align: left;
   background: none !important; color: #1E130B !important; text-decoration: none !important; white-space: normal !important; transition: background-color .2s ease;
 }
 #header .gfs-strat .gst-b a b { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 19px; font-weight: 600; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255,255,255,0.35); }
