@@ -11,13 +11,13 @@ Pastes into Squarespace load files from this repo by commit, through `raw.github
 | Page | Newest here | Live on the site |
 |---|---|---|
 | Courses / Ainsa | v54 | v54 |
-| Courses / Inyan Kara | v64 | v64 |
+| Courses / Inyan Kara | v65 | v65 |
 | Courses / Kanab Utah | v32 | v32 |
 | Courses / Kilkee Ireland | v52 | v52 |
-| Courses / Rock Springs | v41 | v41 |
+| Courses / Rock Springs | v42 | v42 |
 | Courses / San Diego | v20 | v20 |
-| Courses / Scotland | v54 | v54 |
-| Courses / West Texas | v54 | v54 |
+| Courses / Scotland | v55 | v55 |
+| Courses / West Texas | v55 | v55 |
 | Outcrops / Ainsa Quarry | v10 | v10 |
 | Pages / Atlas | loader L3 + app v140 | loader L3 + app v140 (via gfs-atlas-site) |
 | Pages / Courses | v10 | v10 |
