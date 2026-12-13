@@ -19,7 +19,7 @@ Pastes into Squarespace load files from this repo by commit, through `raw.github
 | Courses / Scotland | v55 | v55 |
 | Courses / West Texas | v55 | v55 |
 | Outcrops / Ainsa Quarry | v10 | v10 |
-| Pages / Atlas | loader L3 + app v140 | loader L3 + app v140 (via gfs-atlas-site) |
+| Pages / Atlas | loader L3 + app v141 | loader L3 + app v141 (via gfs-atlas-site) |
 | Pages / Courses | v10 | v10 |
 | Pages / E-Rocks | v12 | v12 |
 | Pages / Geo-Hikes | v12 | v12 |
