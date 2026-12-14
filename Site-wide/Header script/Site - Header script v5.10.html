@@ -340,9 +340,9 @@
       var sid = ""; try { var a = new Uint8Array(8); crypto.getRandomValues(a); sid = Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); } catch (x) { sid = String(Date.now()); }
       var payload = {
         _subject: "Participant request - " + (cy || "course not given"),
-        _replyto: email, name: name, email: email, note: note,
-        "Course and year": cy || "(not given)",
-        course: "Participant request", intent: "participant",
+        _replyto: email, name: name, email: email,
+        note: "Course and year: " + (cy || "not given") + "\n\n" + note,
+        course: "Participant request" + (cy ? ": " + cy : ""), dates: "Past course (participant request)", intent: "participant",
         source: "geologyfieldschool.com " + (location.pathname || "/") + " header",
         _gfs_page: "header", _gfs_sid: sid, _gfs_ms: opened[f.id] ? Date.now() - opened[f.id] : 0,
         _gfs_hp: v("website"), _gfs_v: "1", _gfs_url: (location.origin + location.pathname).slice(0, 300)
