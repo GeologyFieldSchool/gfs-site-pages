@@ -861,4 +861,7 @@ html.gfs-hdr #header .gfs-hdr-ppl .gfs-hdr-req:hover, html.gfs-hdr #header .gfs-
 .gfs-hdr-drawer .gfs-hdr-req { display: block; width: 100%; margin: 6px 0 4px; padding: 10px 0; border: 0; background: none; color: inherit; font: 700 15px var(--gfs-hdr-font); text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .gfs-hdr-drawer .gfs-hdr-reqform { margin: 4px 0 10px; }
 .gfs-hdr-drawer .gfs-hdr-reqgrid { grid-template-columns: 1fr; }
+html.gfs-hdr #header .gfs-hdr-panel .gfs-hdr-ppl { flex-wrap: wrap; row-gap: 8px; }
+html.gfs-hdr #header .gfs-hdr-ppl .gfs-hdr-req { margin-left: auto; }
+#header .gfs-hdr-reqbar button, .gfs-hdr-drawer .gfs-hdr-reqbar button { width: auto !important; min-width: 84px !important; height: 34px !important; padding: 0 20px !important; line-height: 34px !important; flex: none; }
 /* ==== GFS HEADER v5.10 END ==== */
