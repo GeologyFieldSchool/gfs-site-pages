@@ -34,9 +34,9 @@ Pastes into Squarespace load files from this repo by commit, through `raw.github
 | Pages / GSA field trip FT27RM406 | v3 | v3 |
 | Pages / Home title | v9 | v9 |
 | Site-wide / Footer logos | v6 | v6 |
-| Site-wide / Header CSS | v5.7 | v5.7 |
+| Site-wide / Header CSS | v5.9 | v5.9 |
 | Site-wide / Dark mode | v1.5 | v1.5 |
-| Site-wide / Header script | v5.5 | v5.5 |
+| Site-wide / Header script | v5.9 | v5.9 |
 
 ## Atlas (since 2026-12-05)
 
