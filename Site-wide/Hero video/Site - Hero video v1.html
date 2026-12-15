@@ -38,6 +38,7 @@
   function size(box) {
     var r = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     var need = Math.max(r.width, r.height * 16 / 9) * dpr;     /* the video covers the box at 16:9 */
+    if (r.width < 768) return need > 1300 ? "1080" : "720";      /* phones: 1080 at most */
     return need > 2100 ? "1440" : need > 1300 ? "1080" : "720";
   }
 
