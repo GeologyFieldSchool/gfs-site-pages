@@ -1,0 +1,87 @@
+<!-- ==== GFS HERO VIDEO v1 · 2026-12-14 · START ==== -->
+<!--
+  Geology Field School: header background loops from Cloudflare (gfs-media Worker, R2 bucket gfs-site-media).
+  Replaces the YouTube player in the page's first Squarespace video background on the pages in MAP.
+  - Shows the still (poster) at once; loads the video only after the page has loaded.
+  - Picks 720, 1080 or 1440 from the section's size on screen.
+  - Pauses when the header is scrolled out of view.
+  - Phones on Data Saver, slow or cellular connections, and "reduce motion" get the still only.
+  Rollback: delete everything from START to END; the YouTube backgrounds come back by themselves.
+-->
+<style>
+.sqs-video-background.gfs-hv-on iframe,
+.sqs-video-background.gfs-hv-on #player { display: none !important; }
+.sqs-video-background.gfs-hv-on .custom-fallback-image { visibility: hidden !important; }
+.sqs-video-background .gfs-hv {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  pointer-events: none; z-index: 0; background: #0B0B0C;
+}
+</style>
+<script>
+(function () {
+  "use strict";
+  var BASE = "https://gfs-media.chris-oswalt.workers.dev/";
+  var MAP = { "/": "home", "/scotland": "scotland" };     /* page path -> clip name (hero-<name>-v3-<size>.mp4) */
+  var VER = "v3";
+  var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+  var name = MAP[path];
+  if (!name) return;
+
+  function stillOnly() {
+    try {
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (c && (c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "") || c.type === "cellular")) return true;
+    } catch (e) {}
+    return false;
+  }
+  function size(box) {
+    var r = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var need = Math.max(r.width, r.height * 16 / 9) * dpr;     /* the video covers the box at 16:9 */
+    return need > 2100 ? "1440" : need > 1300 ? "1080" : "720";
+  }
+
+  function setup() {
+    var bg = document.querySelector(".sqs-video-background");
+    if (!bg || bg.getAttribute("data-gfs-hv")) return;
+    bg.setAttribute("data-gfs-hv", "1");
+    bg.classList.add("gfs-hv-on");
+    if (getComputedStyle(bg).position === "static") bg.style.position = "absolute";
+
+    /* stop Squarespace's YouTube player, now and if it is added later */
+    function killYT() { Array.prototype.forEach.call(bg.querySelectorAll("iframe"), function (f) { try { f.src = "about:blank"; } catch (e) {} f.remove(); }); }
+    killYT();
+    if (window.MutationObserver) new MutationObserver(killYT).observe(bg, { childList: true, subtree: true });
+
+    var v = document.createElement("video");
+    v.className = "gfs-hv";
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("loop", "");
+    v.setAttribute("aria-hidden", "true"); v.setAttribute("tabindex", "-1");
+    v.preload = "none";
+    v.poster = BASE + "hero-" + name + "-" + VER + "-poster.jpg";
+    bg.insertBefore(v, bg.firstChild);
+    if (stillOnly()) return;
+
+    var started = false, visible = true;
+    function start() {
+      if (started) return; started = true;
+      v.src = BASE + "hero-" + name + "-" + VER + "-" + size(bg) + ".mp4";
+      v.preload = "auto";
+      if (visible) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (!started) return;
+        if (visible) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      }, { threshold: 0.05 }).observe(bg);
+    }
+    function later() { setTimeout(start, 400); }
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
+</script>
+<!-- ==== GFS HERO VIDEO v1 · END ==== -->
